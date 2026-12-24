@@ -451,6 +451,28 @@ People still waiting for an interview get a message that the job is filled.|म�
 Close job|काम बंद करा|काम बंद करें
 Sample job closed.|नमुना काम बंद झालं.|नमूना काम बंद हो गया।
 This is a preview, so this button isn’t connected yet.|हा नमुना आहे, हे बटण अजून चालू नाही.|यह नमूना है, यह बटन अभी चालू नहीं है।
+Something wrong?|काही चुकीचं आहे?|कुछ गलत है?
+Report this job|या कामाची तक्रार करा|इस काम की शिकायत करें
+Report this person|या व्यक्तीची तक्रार करा|इस व्यक्ति की शिकायत करें
+What’s wrong?|काय चुकीचं आहे?|क्या गलत है?
+They won’t know it was you. We’ll also hide this job from you.|तक्रार कोणी केली हे त्यांना कळणार नाही. हे काम तुम्हाला पुन्हा दिसणार नाही.|शिकायत किसने की, यह उन्हें पता नहीं चलेगा। यह काम आपको फिर नहीं दिखेगा।
+They won’t know it was you. We’ll also hide this person from you.|तक्रार कोणी केली हे त्यांना कळणार नाही. ही व्यक्ती तुम्हाला पुन्हा दिसणार नाही.|शिकायत किसने की, यह उन्हें पता नहीं चलेगा। यह व्यक्ति आपको फिर नहीं दिखेगा।
+Asked me for money|माझ्याकडे पैसे मागितले|मुझसे पैसे मांगे
+No one should pay to get a job|नोकरीसाठी कोणालाही पैसे देऊ नका|नौकरी के लिए किसी को पैसे न दें
+Before starting work|काम सुरू करण्याआधी|काम शुरू करने से पहले
+The job isn’t real|हे काम खरं नाही|यह काम असली नहीं है
+Wrong address, or no such work|चुकीचा पत्ता किंवा असं काम नाही|गलत पता या ऐसा कोई काम नहीं
+Pay or work is different|पगार किंवा काम वेगळं आहे|पगार या काम अलग है
+Not what the page said|इथे लिहिल्यासारखं नाही|यहां लिखे जैसा नहीं
+Not who they say they are|सांगतात ती व्यक्ती नाही|जो बताते हैं वह नहीं हैं
+Wrong name or wrong details|चुकीचं नाव किंवा माहिती|गलत नाम या जानकारी
+Bad behaviour|वाईट वागणूक|बुरा बर्ताव
+Rude, unsafe or harassing|उद्धट, असुरक्षित किंवा त्रासदायक|बदतमीज़ी, असुरक्षित या परेशान करना
+Something else|दुसरं काही|कुछ और
+None of these|यापैकी नाही|इनमें से नहीं
+We check every report and remove what isn’t real.|आम्ही प्रत्येक तक्रार तपासतो आणि खोटं असेल ते काढतो.|हम हर शिकायत जांचते हैं और जो झूठ हो उसे हटाते हैं।
+Send report|तक्रार पाठवा|शिकायत भेजें
+Sample report sent.|नमुना तक्रार पाठवली.|नमूना शिकायत भेजी गई।
 `;
 
 export const DICT = Object.fromEntries(LINES.trim().split('\n').map((l) => {

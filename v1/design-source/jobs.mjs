@@ -202,6 +202,8 @@ export function workers(id) {
   ${tabbar('w')}`;
 }
 
+const wrong = (id, text) => `<p class="center-link end">Something wrong? <b data-go="r-${id}">${text}</b></p>`;
+
 export function person(id) {
   const p = who(id);
   const [tone, ic, text] = p.from;
@@ -224,6 +226,7 @@ export function person(id) {
       <div class="lk-h">{{i:lock:18:white}}<span>Unlocks when they say yes</span></div>
       <div class="lk-r"><span>Phone</span><span class="mask">12••• •••••</span></div>
     </div>
+    ${wrong(id, 'Report this person')}
   </div>
   <div class="dock"><div class="btn p full" data-go="i-${id}">${ask(p)}</div><p class="cap">Free. They choose yes or no.</p>{{gesture}}</div>`;
 }
@@ -262,6 +265,7 @@ export function detail(id) {
       <div class="lk-r"><span>Exact address</span><span class="mask">•••••••• ••••</span></div>
     </div>
     <p class="refund">{{i:check:18:ink2}}<span>Booking is free. If you can’t go, cancel at least 2 hours before.</span></p>
+    ${wrong(id, 'Report this job')}
   </div>
   <div class="dock"><div class="btn p full" data-go="b-${id}">${j.day ? 'Book this work' : 'Book interview'}</div>{{gesture}}</div>`;
 }
@@ -437,6 +441,24 @@ export const close = () => {
   <div class="dock"><div class="btn p full" data-go="mine" data-say="Sample job closed.">Close job</div>{{gesture}}</div>`;
 };
 
+// The same page reports a job or a person
+export function report(id) {
+  const job = id in JOBS;
+  const money = ['Asked me for money', 'No one should pay to get a job'], rude = ['Bad behaviour', 'Rude, unsafe or harassing'], other = ['Something else', 'None of these'];
+  const why = job
+    ? [money, ['The job isn’t real', 'Wrong address, or no such work'], ['Pay or work is different', 'Not what the page said'], rude, other]
+    : [['Not who they say they are', 'Wrong name or wrong details'], ['Asked me for money', 'Before starting work'], rude, other];
+  return `{{status}}
+  ${bar(job ? 'Report this job' : 'Report this person')}
+  <div class="scroll pad">
+    <h1 class="t-title mt8">What’s wrong?</h1>
+    <p class="t-body c2 mt6">They won’t know it was you. ${job ? 'We’ll also hide this job from you.' : 'We’ll also hide this person from you.'}</p>
+    <div class="radios mt16">${why.map(([a, b], i) => `<div class="rd${i ? '' : ' on'}"><div class="tx"><b>${a}</b><span>${b}</span></div><i class="rc${i ? '' : ' on'}"></i></div>`).join('')}</div>
+    <p class="help mt16">We check every report and remove what isn’t real.</p>
+  </div>
+  <div class="dock"><div class="btn p full" data-go="${job ? 'h' : 'w'}-main" data-say="Sample report sent.">Send report</div>{{gesture}}</div>`;
+}
+
 export function step3(id) {
   const j = get(id);
   const yn = (y) => `<div class="yn"><span${y ? ' class="on"' : ''}>Yes</span><span${y ? '' : ' class="on"'}>No</span></div>`;
@@ -459,8 +481,8 @@ export const jobChips = () => Object.entries(JOBS).map(([id, j], i) => `<span cl
 
 // Screens that only the tappable version needs: every job, person and tab that the board does not already show
 export function rest(html) {
-  const job = { d: [detail, 1], b: [book, 0], k: [booked, 0], c: [change, 1], q: [step3, 1] };
-  const man = { u: [person, 1], i: [invite, 1], s: [sent, 0] };
+  const job = { d: [detail, 1], b: [book, 0], k: [booked, 0], c: [change, 1], q: [step3, 1], r: [report, 0] };
+  const man = { u: [person, 1], i: [invite, 1], s: [sent, 0], r: [report, 0] };
   let out = '';
   const add = (id, fn, tall, arg) => { if (!html.includes(`id="${id}"`)) out += `<section class="screen${tall ? ' tall' : ''}" id="${id}">${fn(arg)}</section>\n`; };
   for (const id of Object.keys(JOBS)) for (const [k, [fn, tall]] of Object.entries(job)) add(`${k}-${id}`, fn, tall, id);

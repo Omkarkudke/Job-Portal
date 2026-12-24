@@ -68,6 +68,7 @@ svg.ic{display:block;flex:none}
 .dock.plain{background:transparent;border-top:0;padding-top:0}
 .dock .cap{font-size:13px;line-height:18px;color:var(--ink3);text-align:center;margin-top:8px}
 .center-link{text-align:center;font-size:15px;line-height:20px;color:var(--ink2);padding:10px 0 12px}
+.center-link.end{padding:22px 0 0}
 .center-link b{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- name, opening, tabs ---------- */
@@ -549,6 +550,14 @@ svg.ic{display:block;flex:none}
   <div class="dock plain"><div class="center-link">Found your person? <b data-go="close">Close this job</b></div>{{gesture}}</div>
 </section>
 <section class="screen" id="close" aria-label="Close this job">{{close}}</section>
+</div>
+</div>
+
+<!-- ======================= SAFETY ======================= -->
+<div>
+<div class="row-head"><h2>Safety</h2><p>Opens from any job page or worker page. Owners get the same page to report a person.</p></div>
+<div class="row">
+<section class="screen" id="r-sales" aria-label="Report this job">{{report:sales}}</section>
 </div>
 </div>
 </div>
