@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jobs v1 screens</title>
-<meta name="claude:search" content="Phone screen designs for Jobs, powered by QuickVerse, a job portal for Beed city. Choose Marathi, Hindi or English, then I need a job or I’m hiring. Home has four colour tabs: Main jobs, One day, Office and Skilled. Also job pages, booking an interview, posting a job and the employer side. Warm paper background, real photos, red urgent and orange tomorrow labels. Also: job app mockups, UI board.">
+<meta name="claude:search" content="Phone screen designs for Jobs, powered by QuickVerse, a job portal for Beed city. Choose Marathi, Hindi or English, then I need a job or I’m hiring. Home has four colour tabs: Main jobs, One day, Office and Skilled. Also job pages, free interview booking, my bookings, change or cancel, worker pages, invites, posting a job, my jobs, today’s interviews and closing a job. Some screens in Marathi. Also: job app mockups, UI board.">
 <!--FONTS-->
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -67,7 +67,6 @@ svg.ic{display:block;flex:none}
 .dock{flex:none;background:var(--card);border-top:1px solid var(--line);padding:12px 24px 0}
 .dock.plain{background:transparent;border-top:0;padding-top:0}
 .dock .cap{font-size:13px;line-height:18px;color:var(--ink3);text-align:center;margin-top:8px}
-.dock-row{display:flex;align-items:center;gap:18px}
 .center-link{text-align:center;font-size:15px;line-height:20px;color:var(--ink2);padding:10px 0 12px}
 .center-link b{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
@@ -112,6 +111,7 @@ svg.ic{display:block;flex:none}
 .jband span{font-size:14px;font-weight:500;white-space:nowrap}
 .jband.red{background:var(--red);color:#fff}
 .jband.org{background:var(--orange);color:#fff}
+.jband.grn{background:var(--accent);color:#fff}
 .jmain{display:flex;gap:12px;padding:14px 14px 12px 16px}
 .jtx{flex:1;min-width:0;display:flex;flex-direction:column}
 .jtx h3{font-size:22px;line-height:26px;font-weight:600;letter-spacing:-.015em}
@@ -123,11 +123,28 @@ svg.ic{display:block;flex:none}
 .jfoot{margin:0 16px;padding:10px 0 12px;border-top:1px solid var(--line2);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:14px;line-height:20px;font-weight:500}
 .jfoot span{display:flex;align-items:center;gap:6px}
 
+/* the same card for people, bookings and an owner's own jobs */
+.face{width:88px;height:88px;border-radius:44px;background:var(--fill);display:flex;align-items:center;justify-content:center;font-size:29px;line-height:34px;font-weight:600;letter-spacing:-.01em;flex:none}
+.face.sm{width:56px;height:56px;border-radius:28px;font-size:18px;line-height:22px}
+.acts{display:flex;gap:8px;padding:0 14px 14px}
+.under{margin:0 16px;padding:12px 0 14px;border-top:1px solid var(--line2);text-align:center;font-size:15px;line-height:20px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.small{display:flex;gap:14px;align-items:center;padding:12px 14px}
+.small img{width:56px;height:56px;border-radius:12px;flex:none}
+.small b{display:block;font-size:17px;line-height:22px;font-weight:600}
+.small span{font-size:14px;line-height:20px;color:var(--ink2)}
+.jcard .ask{margin:0 16px 10px}
+.none{padding-top:16px;padding-bottom:22px}
+.pr{display:flex;gap:16px;align-items:center;padding-top:6px}
+.sw{width:54px;height:32px;border-radius:16px;background:var(--fill);padding:3px;display:flex;flex:none}
+.sw i{width:26px;height:26px;border-radius:13px;background:#fff;display:block}
+.sw.on{background:var(--accent);justify-content:flex-end}
+.btn.danger{color:var(--red)}
+
+.wide{padding-left:16px;padding-right:16px}
+
 /* label on a photo */
 .plate{position:absolute;height:30px;padding:0 11px 0 9px;border-radius:10px;background:rgba(255,255,255,.96);display:flex;align-items:center;gap:6px;font-size:14px;line-height:18px;font-weight:600;color:var(--ink)}
 .plate.br{right:10px;bottom:10px}
-.tag.red,.tg.red{background:var(--red);color:#fff}
-.tag.org,.tg.org{background:var(--orange);color:#fff}
 
 /* ---------- 04 detail ---------- */
 .hero{position:relative;height:320px;flex:none}
@@ -138,6 +155,9 @@ svg.ic{display:block;flex:none}
 .sheet{margin-top:-28px;position:relative;background:var(--paper);border-radius:28px 28px 0 0;padding:24px 24px 28px;flex:1}
 .tagrow{display:flex}
 .tag{display:flex;align-items:center;gap:6px;height:30px;padding:0 11px 0 9px;border-radius:10px;background:var(--fill);font-size:13px;line-height:18px;font-weight:600}
+.tag.grn{background:var(--accent);color:#fff}
+.tag.red{background:var(--red);color:#fff}
+.tag.org{background:var(--orange);color:#fff}
 .facts{margin-top:22px;display:flex;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
 .fact{width:50%;padding:14px 14px 15px 16px;display:flex;flex-direction:column}
 .fact.t{border-bottom:1px solid var(--line2)}
@@ -154,15 +174,14 @@ svg.ic{display:block;flex:none}
 .li .v.no{font-weight:500;color:var(--ink3)}
 .note{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
 .note p{margin-top:6px}
+.note.first{margin-top:0}
+.note.first p{margin-top:0}
 .locked{margin-top:30px;background:var(--ink);color:#fff;border-radius:22px;padding:18px 18px 6px}
 .lk-h{display:flex;align-items:center;gap:10px;font-size:17px;line-height:22px;font-weight:600;padding-bottom:14px}
 .lk-r{display:flex;justify-content:space-between;align-items:center;height:48px;border-top:1px solid rgba(255,255,255,.14);font-size:15px;color:rgba(255,255,255,.72)}
 .mask{color:#fff;font-weight:600;letter-spacing:.06em}
 .refund{display:flex;gap:10px;margin-top:16px;font-size:14px;line-height:20px;color:var(--ink2);padding:0 2px}
 .refund svg{margin-top:1px}
-.price{display:flex;flex-direction:column}
-.price b{font-size:24px;line-height:28px;font-weight:700}
-.price span{font-size:13px;line-height:17px;color:var(--ink3)}
 
 /* ---------- 05 book ---------- */
 .mini{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px;margin-top:4px}
@@ -243,6 +262,10 @@ svg.ic{display:block;flex:none}
 .rd.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .rc{width:22px;height:22px;border-radius:11px;border:1.5px solid var(--edge);flex:none;display:block}
 .rc.on{border:7px solid var(--ink)}
+.many .cb{background:transparent;border:1.5px solid var(--edge);margin-top:0}
+.many .cb svg{display:none}
+.many .on .cb{background:var(--ink);border-color:var(--ink)}
+.many .on .cb svg{display:block}
 .stepper{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 12px 12px 16px}
 .stepper .tx b{display:block;font-size:16px;line-height:21px;font-weight:600}
 .stepper .tx span{font-size:14px;line-height:19px;color:var(--ink2)}
@@ -273,52 +296,16 @@ svg.ic{display:block;flex:none}
 .private .input{background:var(--paper);border-color:var(--line)}
 .private .map{margin:10px 0 0}
 
-/* ---------- employer feed ---------- */
-.wcard{margin:0 16px 10px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
-.w-h{display:flex;align-items:center;gap:12px}
 .ava{width:48px;height:48px;border-radius:24px;background:var(--fill);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;flex:none}
 .ava.sm{width:40px;height:40px;border-radius:20px;font-size:14px}
-.w-id{flex:1}
-.w-id b{display:block;font-size:18px;line-height:23px;font-weight:600}
-.w-id span{font-size:14px;line-height:19px;color:var(--ink2)}
-.w-h .meta{font-size:13px;color:var(--ink3);align-self:flex-start;margin-top:3px}
-.tg.grn{background:var(--accent-soft);color:var(--accent);padding:0 10px}
-.w-tags{display:flex;gap:6px;margin-top:12px}
 .tg{height:28px;padding:0 10px 0 8px;border-radius:8px;background:var(--fill);font-size:13px;line-height:18px;font-weight:600;display:flex;align-items:center;gap:5px}
-.w-data{display:flex;gap:8px;margin-top:12px;background:var(--paper);border-radius:14px;padding:11px 14px}
-.w-data div{flex:1.15 1 0;min-width:0;display:flex;flex-direction:column}
-.w-data span{font-size:13px;line-height:17px;color:var(--ink3)}
-.w-data b{font-size:15px;line-height:21px;font-weight:600;margin-top:1px}
-.w-data div:first-child{flex-grow:1.35} .w-data div:last-child{flex-grow:.8}
-.w-about{font-size:15px;line-height:21px;color:var(--ink2);margin-top:12px}
-.wcard .btn{margin-top:14px}
+.tg.org{background:var(--orange);color:#fff}
 .tabbar{flex:none;background:var(--card);border-top:1px solid var(--line)}
 .tabs{display:flex;height:66px;padding:0 12px}
 .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;line-height:17px;font-weight:500;color:var(--ink3)}
 .tab.on{color:var(--ink);font-weight:600}
 .tplus{width:44px;height:30px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center}
 
-/* ---------- my jobs ---------- */
-.myjob{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px}
-.mj-h{display:flex;align-items:center;gap:12px}
-.mj-h img{width:56px;height:56px;border-radius:12px}
-.mj-h b{display:block;font-size:18px;line-height:23px;font-weight:600}
-.mj-h span{font-size:14px;line-height:19px;color:var(--ink2)}
-.mj-s{display:flex;margin-top:12px;border-top:1px solid var(--line2);padding:12px 4px 2px}
-.mj-s div{flex:1;display:flex;align-items:baseline;gap:5px}
-.mj-s div:first-child{flex:1.4}
-.mj-s b{font-size:18px;line-height:22px;font-weight:600}
-.mj-s span{font-size:14px;color:var(--ink3)}
-.appl{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 16px}
-.ap{display:flex;align-items:center;gap:14px;height:62px;border-bottom:1px solid var(--line2)}
-.ap-t{width:72px;display:flex;flex-direction:column}
-.ap-t b{font-size:15px;line-height:20px;font-weight:600}
-.ap-t span{font-size:13px;line-height:17px;color:var(--ink3)}
-.ap-m{flex:1;display:flex;flex-direction:column}
-.ap-m b{font-size:16px;line-height:21px;font-weight:600;letter-spacing:.04em}
-.ap-m span{font-size:13px;line-height:17px;color:var(--ink2)}
-.ap.more{height:48px;border-bottom:0;font-size:15px;font-weight:600;color:var(--ink2);gap:8px}
-.cap2{font-size:13px;line-height:18px;color:var(--ink3);text-align:center;margin-top:10px}
 
 /* ---------- applicants ---------- */
 .daytabs{display:flex;gap:8px;padding-bottom:16px;flex:none}
@@ -337,17 +324,23 @@ svg.ic{display:block;flex:none}
 .ph{font-size:19px;line-height:24px;font-weight:600;margin:12px 0 10px;letter-spacing:.01em}
 .tc .frow{gap:8px}
 .tc .tgrow{display:flex;margin-bottom:12px}
+
+/* Marathi and Hindi letters need more room above and below, and no tightening */
+.screen:lang(mr) *,.screen:lang(hi) *{letter-spacing:0}
+.screen:lang(mr) .brand b,.screen:lang(hi) .brand b{letter-spacing:-.035em}
+.screen:lang(mr) .jpay b,.screen:lang(hi) .jpay b{letter-spacing:-.025em}
+.screen:lang(mr) .role b,.screen:lang(hi) .role b{font-size:39px;line-height:1.18}
+.screen:lang(mr) .t-display,.screen:lang(hi) .t-display{font-size:36px;line-height:50px}
 </style>
 </head>
 <body>
 <div class="board">
 
-<!-- ======================= OPEN ======================= -->
+<!-- ======================= OPENING ======================= -->
 <div>
 <div class="row-head"><h2>Opening</h2><p>Choose a language, then choose one of two things.</p></div>
 <div class="row">
-
-<section class="screen" id="lang" aria-label="01 Choose language">
+<section class="screen" id="lang" aria-label="Choose language">
   {{status}}
   <div class="open">
     {{brand:big}}
@@ -355,8 +348,7 @@ svg.ic{display:block;flex:none}
   </div>
   {{gesture}}
 </section>
-
-<section class="screen" id="role" aria-label="02 I need a job or I’m hiring">
+<section class="screen" id="role" aria-label="I need a job or I’m hiring">
   {{status}}
   <div class="open">
     {{brand:big}}
@@ -367,41 +359,50 @@ svg.ic{display:block;flex:none}
   </div>
   {{gesture}}
 </section>
-
 </div>
 </div>
 
-<!-- ======================= HOME ======================= -->
+<!-- ======================= JOB SEEKER · HOME ======================= -->
 <div>
-<div class="row-head"><h2>Job seeker · Home with four tabs</h2><p>Jobs show straight away. The first tab is already open.</p></div>
+<div class="row-head"><h2>Job seeker · Home</h2><p>Jobs show straight away. The first tab is already open. The last screen is a tab with no work in it.</p></div>
 <div class="row">
-<section class="screen" id="h-main" aria-label="03 Home · Main jobs">{{home:main}}</section>
-<section class="screen" id="h-day" aria-label="04 Home · One day">{{home:day}}</section>
-<section class="screen" id="h-office" aria-label="05 Home · Office">{{home:office}}</section>
-<section class="screen" id="h-skill" aria-label="06 Home · Skilled">{{home:skill}}</section>
+<section class="screen" id="h-main" aria-label="Home · Main jobs">{{home:main}}</section>
+<section class="screen" id="h-day" aria-label="Home · One day">{{home:day}}</section>
+<section class="screen" id="h-office" aria-label="Home · Office">{{home:office}}</section>
+<section class="screen" id="h-skill" aria-label="Home · Skilled">{{home:skill}}</section>
+<section class="screen" id="empty" aria-label="Home · Nothing in this tab">{{empty}}</section>
 </div>
 </div>
 
-<!-- ======================= ONE JOB PAGE ======================= -->
+<!-- ======================= JOB SEEKER · JOB PAGE ======================= -->
 <div>
 <div class="row-head"><h2>Job seeker · Job page</h2><p>One job from each tab. The layout stays the same, so people learn it once.</p></div>
 <div class="row">
-<section class="screen tall" id="d-sales" aria-label="07 Job page · Shop salesperson">{{detail:sales}}</section>
-<section class="screen tall" id="d-cleaning" aria-label="08 Job page · Hotel cleaning">{{detail:cleaning}}</section>
-<section class="screen tall" id="d-accountant" aria-label="09 Job page · Accountant">{{detail:accountant}}</section>
-<section class="screen tall" id="d-electrician" aria-label="10 Job page · Electrician">{{detail:electrician}}</section>
+<section class="screen tall" id="d-sales" aria-label="Job page · Shop salesperson">{{detail:sales}}</section>
+<section class="screen tall" id="d-cleaning" aria-label="Job page · Hotel cleaning">{{detail:cleaning}}</section>
+<section class="screen tall" id="d-accountant" aria-label="Job page · Accountant">{{detail:accountant}}</section>
+<section class="screen tall" id="d-electrician" aria-label="Job page · Electrician">{{detail:electrician}}</section>
 </div>
 </div>
 
-<!-- ======================= BOOK ======================= -->
+<!-- ======================= JOB SEEKER · BOOK AND GO ======================= -->
 <div>
-<div class="row-head"><h2>Job seeker · Book and go</h2><p>Pay ₹29, then see the owner’s phone numbers and address. One-day work has no interview.</p></div>
+<div class="row-head"><h2>Job seeker · Book and go</h2><p>Booking is free. The owner’s phone number and address open after booking. One-day work has no interview.</p></div>
 <div class="row">
-<section class="screen" id="b-sales" aria-label="11 Book interview">{{book:sales}}</section>
-<section class="screen" id="k-sales" aria-label="12 Interview booked">{{booked:sales}}</section>
-<section class="screen" id="b-cleaning" aria-label="13 Book one-day work">{{book:cleaning}}</section>
+<section class="screen" id="b-sales" aria-label="Book interview">{{book:sales}}</section>
+<section class="screen" id="k-sales" aria-label="Interview booked">{{booked:sales}}</section>
+<section class="screen" id="b-cleaning" aria-label="Book one-day work">{{book:cleaning}}</section>
+<section class="screen" id="k-cleaning" aria-label="One-day work booked">{{booked:cleaning}}</section>
+<section class="screen tall" id="c-sales" aria-label="Change time or cancel">{{change:sales}}</section>
+</div>
+</div>
 
-<section class="screen tall" id="post" aria-label="14 Create your post (full scroll)">
+<!-- ======================= JOB SEEKER · MY BOOKINGS AND MY POST ======================= -->
+<div>
+<div class="row-head"><h2>Job seeker · My bookings and my post</h2><p>Where to go next, invites from owners, and a post that owners can find.</p></div>
+<div class="row">
+<section class="screen tall" id="visits" aria-label="My bookings">{{visits}}</section>
+<section class="screen tall" id="post" aria-label="Create your post">
   {{status}}
   <div class="appbar"><div class="l"><div class="ib" data-go="back">{{i:x:20:ink}}</div><span class="ttl">Create your post</span></div></div>
   <div class="body pad">
@@ -419,20 +420,31 @@ svg.ic{display:block;flex:none}
     <div class="field"><div class="lbl">Your name</div><div class="input">Rahul Shinde</div></div>
     <div class="field"><div class="lbl">Phone</div><div class="input">+91 12345 67892<span class="verified">{{i:shield-check:16:ink2}} Verified</span></div></div>
   </div>
-  <div class="dock"><div class="btn p full" data-go="h-main" data-say="Sample post is ready.">Post</div><p class="cap">Free. You can hide your post anytime.</p>{{gesture}}</div>
+  <div class="dock"><div class="btn p full" data-go="live">Post</div><p class="cap">Free. You can hide your post anytime.</p>{{gesture}}</div>
 </section>
-
+<section class="screen" id="live" aria-label="Post is live">{{live}}</section>
 </div>
 </div>
 
-<!-- ======================= EMPLOYER ======================= -->
+<!-- ======================= EMPLOYER · FIND PEOPLE ======================= -->
 <div>
-<div class="row-head"><h2>Employer · Find people and post a job</h2><p>The same four tabs, with people in place of jobs. Posting takes four short steps.</p></div>
+<div class="row-head"><h2>Employer · Find people</h2><p>The same four tabs, with people in place of jobs.</p></div>
 <div class="row">
-<section class="screen" id="w-main" aria-label="15 Workers · Main jobs">{{workers:main}}</section>
-<section class="screen" id="w-skill" aria-label="16 Workers · Skilled">{{workers:skill}}</section>
+<section class="screen" id="w-main" aria-label="Workers · Main jobs">{{workers:main}}</section>
+<section class="screen" id="w-day" aria-label="Workers · One day">{{workers:day}}</section>
+<section class="screen" id="w-office" aria-label="Workers · Office">{{workers:office}}</section>
+<section class="screen" id="w-skill" aria-label="Workers · Skilled">{{workers:skill}}</section>
+<section class="screen tall" id="u-rahul" aria-label="Worker page">{{person:rahul}}</section>
+<section class="screen tall" id="i-rahul" aria-label="Invite to interview">{{invite:rahul}}</section>
+<section class="screen" id="s-rahul" aria-label="Invite sent">{{sent:rahul}}</section>
+</div>
+</div>
 
-<section class="screen tall" id="p1" aria-label="17 Post a job, step 1 of 4">
+<!-- ======================= EMPLOYER · POST A JOB ======================= -->
+<div>
+<div class="row-head"><h2>Employer · Post a job</h2><p>Four short steps, and the owner sees exactly what people will see.</p></div>
+<div class="row">
+<section class="screen tall" id="p1" aria-label="Post a job, step 1 of 4">
   {{status}}
   <div class="appbar"><div class="l"><div class="ib" data-go="back">{{i:x:20:ink}}</div><span class="ttl">Post a job</span></div><span class="t-label c2">Step 1 of 4</span></div>
   <div class="prog pad"><i class="on"></i><i></i><i></i><i></i></div>
@@ -453,8 +465,7 @@ svg.ic{display:block;flex:none}
   </div>
   <div class="dock"><div class="btn p full" data-go="p2">Next</div>{{gesture}}</div>
 </section>
-
-<section class="screen tall" id="p2" aria-label="18 Post a job, step 2 of 4">
+<section class="screen tall" id="p2" aria-label="Post a job, step 2 of 4">
   {{status}}
   <div class="appbar"><div class="l"><div class="ib" data-go="back">{{i:arrow-left:20:ink}}</div><span class="ttl">Post a job</span></div><span class="t-label c2">Step 2 of 4</span></div>
   <div class="prog pad"><i class="on"></i><i class="on"></i><i></i><i></i></div>
@@ -472,67 +483,40 @@ svg.ic{display:block;flex:none}
   </div>
   <div class="dock"><div class="btn p full" data-go="q">Next</div>{{gesture}}</div>
 </section>
-
-<section class="screen tall" id="q-sales" aria-label="19 Post a job, step 3 of 4">{{step3:sales}}</section>
-
-<section class="screen tall" id="p4" aria-label="20 Post a job, step 4 of 4">
+<section class="screen tall" id="q-sales" aria-label="Post a job, step 3 of 4">{{step3:sales}}</section>
+<section class="screen tall" id="p4" aria-label="Post a job, step 4 of 4">
   {{status}}
   <div class="appbar"><div class="l"><div class="ib" data-go="back">{{i:arrow-left:20:ink}}</div><span class="ttl">Post a job</span></div><span class="t-label c2">Step 4 of 4</span></div>
   <div class="prog pad"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
   <div class="body pad">
     <h1 class="t-title">When can you meet them?</h1>
-    <p class="t-body c2 mt6">People pick a time and pay ₹29 to book it.</p>
+    <p class="t-body c2 mt6">People pick one of your times.</p>
     <div class="field"><div class="lbl">Days<span data-count>4 picked</span></div>
       <div class="wk dd"><span class="on"><em>Tue</em>22</span><span class="on"><em>Wed</em>23</span><span class="on"><em>Thu</em>24</span><span><em>Fri</em>25</span><span class="on"><em>Sat</em>26</span><span><em>Sun</em>27</span><span><em>Mon</em>28</span></div></div>
     <div class="field"><div class="lbl">Times<span data-count>5 picked</span></div>
       <div class="tgrid"><span class="on">10 AM</span><span class="on">11 AM</span><span>12 PM</span><span class="on">1 PM</span><span>2 PM</span><span class="on">3 PM</span><span class="on">4 PM</span><span>5 PM</span></div></div>
     <div class="field"><div class="stepper"><div class="tx"><b>People per time</b><span>1 keeps interviews short</span></div><div class="stp"><span class="sb" data-step="-1">{{i:minus:18:ink}}</span><b>1</b><span class="sb" data-step="1">{{i:plus:18:ink}}</span></div></div></div>
     <div class="private">
-      <div class="pv-h">{{i:lock:20:ink}}<div><b>Shown only after someone books</b><span>People who haven’t paid never see these</span></div></div>
+      <div class="pv-h">{{i:lock:20:ink}}<div><b>Shown only after someone books</b><span>Other people never see these</span></div></div>
       <div class="field sm"><div class="lbl">Business name</div><div class="input">Shree Sagar Saree Shop</div></div>
       <div class="field sm"><div class="lbl">Your phone</div><div class="input">12345 67890<span class="verified">{{i:shield-check:16:ink2}} Verified</span></div></div>
       <div class="field sm"><div class="lbl">Second number<span>Optional</span></div><div class="input">12345 67891</div></div>
       <div class="field sm"><div class="lbl">Exact address</div><div class="input area sm">Subhash Road, next to the cloth market, Beed</div><div class="map">{{map:308:96}}</div></div>
     </div>
   </div>
-  <div class="dock"><div class="btn p full" data-go="mine" data-say="Sample job posted.">Post job</div><p class="cap">Posting is free. You pay ₹100 only to see people who booked.</p>{{gesture}}</div>
+  <div class="dock"><div class="btn p full" data-go="posted">Post job</div><p class="cap">Free. You can close the job anytime.</p>{{gesture}}</div>
 </section>
-
+<section class="screen" id="posted" aria-label="Job is live">{{posted}}</section>
 </div>
 </div>
 
-<!-- ======================= MANAGE ======================= -->
+<!-- ======================= EMPLOYER · MEET AND HIRE ======================= -->
 <div>
-<div class="row-head"><h2>Employer · Meet the people who booked</h2><p>The owner pays ₹100 only to see people who already paid to come.</p></div>
+<div class="row-head"><h2>Employer · Meet and hire</h2><p>Who is coming, did they come, and who got the job.</p></div>
 <div class="row">
-
-<section class="screen tall" id="mine" aria-label="21 My jobs, names locked">
-  {{status}}
-  <div class="appbar"><h1 class="t-title">My jobs</h1><div class="r"><div class="av">SJ</div></div></div>
-  <div class="body pad">
-    <div class="myjob">
-      <div class="mj-h"><img src="img/saree-thumb.jpg" alt=""><div class="grow"><b>Shop salesperson</b><span>Urgent · posted 2 days ago</span></div></div>
-      <div class="mj-s"><div><b>342</b><span>views</span></div><div><b>6</b><span>booked</span></div><div><b>2</b><span>needed</span></div></div>
-    </div>
-    <h2 class="t-h2 mt28">6 <span>people booked an interview</span></h2>
-    <p class="t-body c2 mt4">Each one paid ₹29 to book a time with you.</p>
-    <div class="appl">
-      <div class="ap"><div class="ap-t"><b>11:00 AM</b><span>Tue 22</span></div><div class="ap-m"><b>A•••• P••••</b><span>Cloth shop · 3 years</span></div>{{i:lock:18:ink3}}</div>
-      <div class="ap"><div class="ap-t"><b>1:00 PM</b><span>Tue 22</span></div><div class="ap-m"><b>R•••• S•••••</b><span>Cloth shop · 2 years</span></div>{{i:lock:18:ink3}}</div>
-      <div class="ap"><div class="ap-t"><b>4:00 PM</b><span>Tue 22</span></div><div class="ap-m"><b>S•••• K•••</b><span>New to this work</span></div>{{i:lock:18:ink3}}</div>
-      <div class="ap more">{{i:users:18:ink2}} 3 more people</div>
-    </div>
-    <div class="btn p full mt16" data-go="people">See all 6 · ₹100</div>
-    <p class="cap2">One payment per job. Later bookings are included.</p>
-    <h3 class="t-h3 sh">Your other jobs</h3>
-    <div class="myjob"><div class="mj-h"><img src="img/office-thumb.jpg" alt=""><div class="grow"><b>Accountant, Tally</b><span>3 booked · 1 needed</span></div>{{i:chevron-right:20:ink3}}</div></div>
-    <div class="myjob mt10"><div class="mj-h"><img src="img/tailor-thumb.jpg" alt=""><div class="grow"><b>Tailor for blouses</b><span>1 booked · 1 needed</span></div>{{i:chevron-right:20:ink3}}</div></div>
-  </div>
-  {{tabbar:m}}
-</section>
-
-<section class="screen" id="people" aria-label="22 Today’s interviews, names open">
-  {{status}}
+<section class="screen tall" id="mine" aria-label="My jobs">{{mine}}</section>
+<section class="screen" id="people" aria-label="Who is coming today">
+  {{status:ink:1220}}
   <div class="appbar"><div class="l"><div class="ib" data-go="back">{{i:arrow-left:20:ink}}</div><span class="ttl">Shop salesperson</span></div><span class="t-label c2">6 booked</span></div>
   <div class="daytabs pad"><span class="on">Today · 3</span><span>Wed 23 · 2</span><span>Sat 26 · 1</span></div>
   <div class="scroll pad">
@@ -562,9 +546,9 @@ svg.ic{display:block;flex:none}
       </div>
     </div>
   </div>
-  <div class="dock plain"><div class="center-link">Found your person? <b>Close this job</b></div>{{gesture}}</div>
+  <div class="dock plain"><div class="center-link">Found your person? <b data-go="close">Close this job</b></div>{{gesture}}</div>
 </section>
-
+<section class="screen" id="close" aria-label="Close this job">{{close}}</section>
 </div>
 </div>
 </div>

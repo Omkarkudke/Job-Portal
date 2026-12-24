@@ -20,11 +20,9 @@ html,body{background:var(--paper)}
 .btn.picked{background:var(--ink);border-color:var(--ink);color:#fff}
 .say{position:fixed;left:16px;right:16px;bottom:104px;z-index:20;max-width:360px;margin:0 auto;background:var(--ink);color:#fff;border-radius:14px;padding:13px 16px;font-size:15px;line-height:21px;text-align:center;opacity:0;visibility:hidden;transition:opacity .15s}
 .say.show{opacity:1;visibility:visible}
-html:lang(mr) .screen *,html:lang(hi) .screen *{letter-spacing:0}
-html:lang(mr) .role b,html:lang(hi) .role b{font-size:clamp(33px,10vw,40px);line-height:1.18}
-html:lang(mr) .screen .jpay b,html:lang(hi) .screen .jpay b{letter-spacing:-.025em}
+html:lang(mr) .role b,html:lang(hi) .role b{font-size:clamp(33px,10vw,40px)}
 @media(max-width:379px){.pad{padding-left:18px;padding-right:18px}.t4{font-size:14px}.role b{font-size:38px;line-height:41px}.jpay b{font-size:24px}.jmain img{width:100px;height:130px}.brand.big b{font-size:64px;line-height:66px}.yn span{width:48px}}
-@media(max-width:350px){.jmain img{width:84px;height:112px}.jpay b{font-size:21px}.jtx h3{font-size:20px}.fact{padding-left:12px;padding-right:6px}.fact b{font-size:16px;white-space:normal}.tc .frow{flex-wrap:wrap}.brand span{font-size:12px;letter-spacing:-.01em}}
+@media(max-width:350px){.jmain img{width:84px;height:112px}.jpay b{font-size:21px}.jtx h3{font-size:20px}.fact{padding-left:12px;padding-right:6px}.fact b{font-size:16px;white-space:normal}.face{width:72px;height:72px;border-radius:36px;font-size:24px}.face.sm{width:56px;height:56px;border-radius:28px;font-size:18px}.tc .frow{flex-wrap:wrap}.brand span{font-size:12px;letter-spacing:-.01em}}
 @media(max-height:620px){.open{gap:28px}.lg{height:72px}.roles{height:240px}.role i{width:46px;height:46px}}
 @media(min-width:600px){html,body{background:#E2DFD8}}
 @media(prefers-reduced-motion:reduce){.say{transition:none}}
@@ -91,14 +89,17 @@ html:lang(mr) .screen .jpay b,html:lang(hi) .screen .jpay b{letter-spacing:-.025
     var d = el.dataset, up = el.parentNode;
     if (d.lang) { setLang(+d.lang); return go('role'); }
     if (el.classList.contains('brand')) return go('lang');
+    if (d.set) $$('#' + d.go + ' [data-when]').forEach(function (x) { setText(x, d.set); });
     if (d.go) { go(d.go); if (d.say) say(d.say); return; }
     if (d.day || d.slot) {
       if (/\b(off|full)\b/.test(el.className)) return;
       only(el, up);
       var s = el.closest('.screen'), id = s.id.slice(2), t = $('.day.on', s).dataset.day + ' · ' + $('.slot.on', s).dataset.slot;
-      return $$('#b-' + id + ' [data-when],#k-' + id + ' [data-when]').forEach(function (x) { setText(x, t); });
+      return $$({ b: 'bk', c: 'ck', i: 'is' }[s.id[0]].split('').map(function (k) { return '#' + k + '-' + id + ' [data-when]'; }).join()).forEach(function (x) { setText(x, t); });
     }
     if (d.step) { var b = $('b', up); b.textContent = Math.max(1, Math.min(50, +b.textContent + +d.step)); return; }
+    if (el.classList.contains('sw')) return el.classList.toggle('on');
+    if (el.classList.contains('rd') && up.matches('.many')) return el.classList.toggle('on');
     if (el.classList.contains('rd')) { only(el, up); $$('.rc', up).forEach(function (r) { r.classList.toggle('on', el.contains(r)); }); return; }
     if (up.matches('.seg,.yn,.daytabs')) { if (up.matches('.daytabs')) return say(NOTE); return only(el, up); }
     if (up.matches('.came')) { $$('.btn', up).forEach(function (x) { x.classList.toggle('picked', x === el); }); return; }
@@ -114,7 +115,7 @@ html:lang(mr) .screen .jpay b,html:lang(hi) .screen .jpay b{letter-spacing:-.025
   }
   var NOTE = 'This is a preview, so this button isn’t connected yet.';
 
-  var CAN = '[data-go],[data-lang],[data-day],[data-slot],[data-step],.brand,.rd,.seg>span,.yn>span,.daytabs>span,.picks>span,.wk>span,.tgrid>span,.btn,.ib,.circ,.av,.input,.center-link>b,.addtask,.upl .plate,.myjob';
+  var CAN = '[data-go],[data-lang],[data-day],[data-slot],[data-step],.brand,.rd,.seg>span,.yn>span,.daytabs>span,.picks>span,.wk>span,.tgrid>span,.btn,.ib,.circ,.av,.input,.center-link>b,.addtask,.upl .plate,.sw';
   $$(CAN).forEach(function (el) { el.setAttribute('role', 'button'); el.tabIndex = 0; });
   document.addEventListener('click', function (e) { var el = e.target.closest(CAN); if (el) tap(el); });
   document.addEventListener('keydown', function (e) {

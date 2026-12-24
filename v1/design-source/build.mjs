@@ -1,12 +1,12 @@
 // Builds self-contained HTML from screens.html:
 //   dist/preview.html  (with a tiny dev script: ?only=<screen id> shows one screen)
-//   dist/figma.html    (no script; for Figma import)
+//   dist/figma.html    (no script; for Figma import, 20 screens at a time)
 //   dist/app.html      (tappable version in Marathi, Hindi and English: app-shell.html + lang.mjs)
 // Inlines Google Fonts (Anek Latin + Anek Devanagari), icons, and img/*.jpg as data URIs.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { brand, home, workers, tabbar, detail, book, booked, step3, jobChips, rest } from './jobs.mjs';
+import * as J from './jobs.mjs';
 import { DICT, RULES, translate } from './lang.mjs';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
@@ -60,9 +60,9 @@ function icon(name, size = 20, color = 'ink') {
   return `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
 }
 
-function status(tone = 'ink') {
+function status(tone = 'ink', time = '10:24') {
   const c = C[tone] || tone;
-  return `<div class="status${tone === 'white' ? ' light' : ''}"><span>10:24</span><span class="sys">` +
+  return `<div class="status${tone === 'white' ? ' light' : ''}"><span>${time}</span><span class="sys">` +
     `<svg width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="${c}"/><rect x="4.5" y="5.5" width="3" height="6.5" rx="1" fill="${c}"/><rect x="9" y="3" width="3" height="9" rx="1" fill="${c}"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="${c}"/></svg>` +
     `<svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.6 10.5 8.7a3.7 3.7 0 0 0-5 0z" fill="${c}"/><path d="M3.4 6.7a6.6 6.6 0 0 1 9.2 0" stroke="${c}" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M1 4a10 10 0 0 1 14 0" stroke="${c}" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>` +
     `<svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.6" y="0.6" width="21" height="10.8" rx="3.2" stroke="${c}" stroke-opacity="0.45" fill="none" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14.5" height="7.2" rx="1.6" fill="${c}"/><rect x="22.8" y="4" width="1.8" height="4" rx="0.9" fill="${c}" fill-opacity="0.45"/></svg>` +
@@ -104,12 +104,12 @@ async function fonts() {
   return out;
 }
 
-const PARTS = { brand, home, workers, tabbar, detail, book, booked, step3, jobchips: jobChips };
-const parts = (html) => html.replace(/\{\{([a-z0-9]+)(?::([a-z]+))?\}\}/g, (all, k, id) => PARTS[k] ? PARTS[k](id) : all);
+const PARTS = { ...J, jobchips: J.jobChips };
+const parts = (html) => html.replace(/\{\{([a-z0-9]+)(?::([a-z]+))?\}\}/g, (all, k, id) => typeof PARTS[k] === 'function' ? PARTS[k](id) : all);
 
 function draw(html) {
   html = html.replace(/\{\{i:([a-z-]+)(?::(\d+))?(?::([a-z0-9#]+))?\}\}/g, (_, n, s, c) => icon(n, s ? +s : 20, c || 'ink'));
-  html = html.replace(/\{\{status(?::([a-z]+))?\}\}/g, (_, t) => status(t || 'ink'));
+  html = html.replace(/\{\{status(?::([a-z]+))?(?::(\d\d)(\d\d))?\}\}/g, (_, t, h, m) => status(t || 'ink', h ? `${h}:${m}` : undefined));
   html = html.replace(/\{\{gesture\}\}/g, '<div class="gesture"><i></i></div>');
   html = html.replace(/\{\{map(?::(\d+):(\d+))?\}\}/g, (_, w, h) => map(w ? +w : 304, h ? +h : 92));
   const left = html.match(/\{\{[^}]*\}\}/);
@@ -133,7 +133,7 @@ const APP_HEAD = [
 async function app(src) {
   let html = src.replace(/<!--dev-->[\s\S]*?<!--\/dev-->/g, '');
   const screens = [...html.matchAll(/<section class="screen[\s\S]*?<\/section>/g)].map((m) => m[0]).join('\n');
-  const all = draw(screens + '\n' + rest(screens));
+  const all = draw(screens + '\n' + J.rest(screens));
   const missing = new Set();
   for (const m of all.replace(/<svg[\s\S]*?<\/svg>/g, '').matchAll(/>([^<>]+)</g)) translate(m[1], 1, DICT, RULES, missing);
   if (missing.size) console.log('NOT TRANSLATED:\n  ' + [...missing].join('\n  '));
@@ -145,13 +145,25 @@ async function app(src) {
   return photos(`${head}<body>\n${all}\n${shell}</body>\n</html>\n`);
 }
 
+// Number the screens
+function board(html) {
+  let n = 0;
+  return html.replace(/<section class="screen[\s\S]*?<\/section>/g, (s) =>
+    s.replace('aria-label="', () => `aria-label="${String(++n).padStart(2, '0')} `));
+}
+
+// Figma takes 20 screens at a time, so they are marked f1, f2 and so on.
+// It also reads only the first font of a list, so Marathi and Hindi text name theirs directly
+const FIGMA_FONT = `<style>.screen :lang(hi),.screen :lang(mr){font-family:'Anek Devanagari'}</style>\n</head>`;
+const groups = (html) => { let n = 0; return html.replace('</head>', FIGMA_FONT).replace(/<section class="screen/g, (s) => `${s} f${Math.floor(n++ / 20) + 1}`); };
+
 async function build() {
   let src = await fs.readFile(path.join(DIR, 'screens.html'), 'utf8');
   src = parts(src.replace('<!--FONTS-->', `<style>\n${await fonts()}</style>`));
-  const html = await photos(draw(src));
+  const html = await photos(board(draw(src)));
   const out = {
     'preview.html': html,
-    'figma.html': html.replace(/<!--dev-->[\s\S]*?<!--\/dev-->/g, ''),
+    'figma.html': groups(html.replace(/<!--dev-->[\s\S]*?<!--\/dev-->/g, '')),
     'app.html': await app(src),
   };
   await fs.mkdir(path.join(DIR, 'dist'), { recursive: true });
