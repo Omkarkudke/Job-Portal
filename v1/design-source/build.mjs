@@ -1,16 +1,19 @@
 // Builds self-contained HTML from screens.html:
 //   dist/preview.html  (with a tiny dev script: ?only=<screen id> shows one screen)
 //   dist/figma.html    (no script; for Figma import)
+//   dist/app.html      (tappable version in Marathi, Hindi and English: app-shell.html + lang.mjs)
 // Inlines Google Fonts (Anek Latin + Anek Devanagari), icons, and img/*.jpg as data URIs.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { brand, home, workers, tabbar, detail, book, booked, step3, jobChips, rest } from './jobs.mjs';
+import { DICT, RULES, translate } from './lang.mjs';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 const GF = 'https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400..700&family=Anek+Devanagari:wght@400..700&display=swap';
 
-const C = { ink: '#1B1916', ink2: '#57534D', ink3: '#6E6963', white: '#FFFFFF', accent: '#116B4B' };
+const C = { ink: '#1B1916', ink2: '#57534D', ink3: '#6E6963', white: '#FFFFFF', accent: '#116B4B', red: '#C62828', orange: '#C2570C' };
 
 // 24px grid, stroke icons (Lucide-style geometry)
 const I = {
@@ -45,6 +48,7 @@ const I = {
   'shield-check': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
   'id-card': '<rect width="20" height="16" x="2" y="4" rx="2"/><circle cx="8.5" cy="11" r="2.5"/><path d="M5 17c.6-1.5 2-2.3 3.5-2.3S11.4 15.5 12 17"/><path d="M15 10h4"/><path d="M15 14h3"/>',
   message: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>',
+  search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
   eye: '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
 };
 
@@ -68,7 +72,7 @@ function status(tone = 'ink') {
 // Abstract street map with a pin (no real map data)
 function map(w = 304, h = 92) {
   const px = Math.round(w * 0.58), py = Math.round(h * 0.52);
-  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">` +
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice">` +
     `<rect width="${w}" height="${h}" fill="#E7E3DA"/>` +
     `<rect x="10" y="8" width="${Math.round(w * 0.3)}" height="${Math.round(h * 0.34)}" rx="5" fill="#DEDAD0"/>` +
     `<rect x="${Math.round(w * 0.72)}" y="${Math.round(h * 0.62)}" width="${Math.round(w * 0.24)}" height="${Math.round(h * 0.3)}" rx="5" fill="#D5DDD0"/>` +
@@ -100,26 +104,61 @@ async function fonts() {
   return out;
 }
 
-async function build() {
-  let html = await fs.readFile(path.join(DIR, 'screens.html'), 'utf8');
-  html = html.replace('<!--FONTS-->', `<style>\n${await fonts()}</style>`);
+const PARTS = { brand, home, workers, tabbar, detail, book, booked, step3, jobchips: jobChips };
+const parts = (html) => html.replace(/\{\{([a-z0-9]+)(?::([a-z]+))?\}\}/g, (all, k, id) => PARTS[k] ? PARTS[k](id) : all);
+
+function draw(html) {
   html = html.replace(/\{\{i:([a-z-]+)(?::(\d+))?(?::([a-z0-9#]+))?\}\}/g, (_, n, s, c) => icon(n, s ? +s : 20, c || 'ink'));
   html = html.replace(/\{\{status(?::([a-z]+))?\}\}/g, (_, t) => status(t || 'ink'));
   html = html.replace(/\{\{gesture\}\}/g, '<div class="gesture"><i></i></div>');
   html = html.replace(/\{\{map(?::(\d+):(\d+))?\}\}/g, (_, w, h) => map(w ? +w : 304, h ? +h : 92));
   const left = html.match(/\{\{[^}]*\}\}/);
   if (left) throw new Error('unreplaced token ' + left[0]);
-  const imgs = new Map();
-  for (const m of html.matchAll(/img\/([a-z0-9-]+)\.jpg/g)) imgs.set(m[0], m[1]);
-  for (const [ref, name] of imgs) {
-    const b64 = (await fs.readFile(path.join(DIR, 'img', name + '.jpg'))).toString('base64');
-    html = html.split(ref).join('data:image/jpeg;base64,' + b64);
-  }
+  return html;
+}
+
+async function photos(html) {
+  const names = new Set([...html.matchAll(/img\/([a-z0-9-]+)\.jpg/g)].map((m) => m[1]));
+  const data = new Map();
+  for (const n of names) data.set(n, 'data:image/jpeg;base64,' + (await fs.readFile(path.join(DIR, 'img', n + '.jpg'))).toString('base64'));
+  return html.replace(/img\/([a-z0-9-]+)\.jpg/g, (_, n) => data.get(n));
+}
+
+const APP_HEAD = [
+  [/<title>.*?<\/title>/, '<title>Jobs</title>'],
+  [/<meta name="claude:search"[^>]*>/, '<meta name="claude:search" content="Tappable phone preview of Jobs, powered by QuickVerse, a job portal for Beed city, in Marathi, Hindi and English. Pick a language, pick I need a job or I’m hiring, then browse four colour tabs, open a job, book it, or post a job. Sample data only. Also: clickable prototype, job app demo.">'],
+];
+
+// The tappable version: every screen on its own, plus the jobs the board does not show
+async function app(src) {
+  let html = src.replace(/<!--dev-->[\s\S]*?<!--\/dev-->/g, '');
+  const screens = [...html.matchAll(/<section class="screen[\s\S]*?<\/section>/g)].map((m) => m[0]).join('\n');
+  const all = draw(screens + '\n' + rest(screens));
+  const missing = new Set();
+  for (const m of all.replace(/<svg[\s\S]*?<\/svg>/g, '').matchAll(/>([^<>]+)</g)) translate(m[1], 1, DICT, RULES, missing);
+  if (missing.size) console.log('NOT TRANSLATED:\n  ' + [...missing].join('\n  '));
+  for (const m of all.matchAll(/data-go="([\w-]+)"/g)) if (!['back', 'q'].includes(m[1]) && !all.includes(`id="${m[1]}"`)) throw new Error('no screen ' + m[1]);
+  const shell = (await fs.readFile(path.join(DIR, 'app-shell.html'), 'utf8'))
+    .replace('/*DICT*/{}', () => JSON.stringify(DICT)).replace('/*RULES*/[]', () => JSON.stringify(RULES)).replace('/*TRANSLATE*/null', () => translate.toString());
+  let head = html.slice(0, html.indexOf('<body>'));
+  for (const [a, b] of APP_HEAD) head = head.replace(a, b);
+  return photos(`${head}<body>\n${all}\n${shell}</body>\n</html>\n`);
+}
+
+async function build() {
+  let src = await fs.readFile(path.join(DIR, 'screens.html'), 'utf8');
+  src = parts(src.replace('<!--FONTS-->', `<style>\n${await fonts()}</style>`));
+  const html = await photos(draw(src));
+  const out = {
+    'preview.html': html,
+    'figma.html': html.replace(/<!--dev-->[\s\S]*?<!--\/dev-->/g, ''),
+    'app.html': await app(src),
+  };
   await fs.mkdir(path.join(DIR, 'dist'), { recursive: true });
-  await fs.writeFile(path.join(DIR, 'dist', 'preview.html'), html);
-  const figma = html.replace(/<!--dev-->[\s\S]*?<!--\/dev-->/g, '');
-  await fs.writeFile(path.join(DIR, 'dist', 'figma.html'), figma);
-  console.log('built', (figma.length / 1024).toFixed(0) + ' KB', 'images:', imgs.size);
+  for (const [name, text] of Object.entries(out)) {
+    await fs.writeFile(path.join(DIR, 'dist', name), text);
+    console.log('built', name, (text.length / 1024).toFixed(0) + ' KB');
+  }
 }
 
 build().catch((e) => { console.error(e); process.exit(1); });

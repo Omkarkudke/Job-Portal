@@ -1,0 +1,125 @@
+<style>
+/* Tappable version: one screen at a time, full width on a phone */
+html,body{background:var(--paper)}
+.screen{display:none;width:100%;max-width:430px;margin:0 auto;height:auto;min-height:100vh;min-height:100dvh;overflow:visible}
+.screen.cur{display:flex}
+#lang,#role{height:100vh;height:100dvh;min-height:480px}
+.status,.gesture{display:none}
+.scroll{overflow:visible}
+.top,.screen>.appbar{position:sticky;top:0;z-index:5;background:var(--paper)}
+.dock,.tabbar{position:sticky;bottom:0;z-index:5}
+.dock{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.dock.plain{background:var(--paper);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar{padding-bottom:env(safe-area-inset-bottom)}
+.scroll.pad{padding-bottom:24px}
+.hero-nav{padding-top:14px}
+[role=button]{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+[role=button]:active{opacity:.75}
+[role=button]:focus{outline:none}
+[role=button]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn.picked{background:var(--ink);border-color:var(--ink);color:#fff}
+.say{position:fixed;left:16px;right:16px;bottom:104px;z-index:20;max-width:360px;margin:0 auto;background:var(--ink);color:#fff;border-radius:14px;padding:13px 16px;font-size:15px;line-height:21px;text-align:center;opacity:0;visibility:hidden;transition:opacity .15s}
+.say.show{opacity:1;visibility:visible}
+html:lang(mr) .screen *,html:lang(hi) .screen *{letter-spacing:0}
+html:lang(mr) .role b,html:lang(hi) .role b{font-size:clamp(33px,10vw,40px);line-height:1.18}
+html:lang(mr) .screen .jpay b,html:lang(hi) .screen .jpay b{letter-spacing:-.025em}
+@media(max-width:379px){.pad{padding-left:18px;padding-right:18px}.t4{font-size:14px}.role b{font-size:38px;line-height:41px}.jpay b{font-size:24px}.jmain img{width:100px;height:130px}.brand.big b{font-size:64px;line-height:66px}.yn span{width:48px}}
+@media(max-width:350px){.jmain img{width:84px;height:112px}.jpay b{font-size:21px}.jtx h3{font-size:20px}.fact{padding-left:12px;padding-right:6px}.fact b{font-size:16px;white-space:normal}.tc .frow{flex-wrap:wrap}.brand span{font-size:12px;letter-spacing:-.01em}}
+@media(max-height:620px){.open{gap:28px}.lg{height:72px}.roles{height:240px}.role i{width:46px;height:46px}}
+@media(min-width:600px){html,body{background:#E2DFD8}}
+@media(prefers-reduced-motion:reduce){.say{transition:none}}
+</style>
+<div class="say" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  var DICT = /*DICT*/{}, RULES = /*RULES*/[];
+  var translate = /*TRANSLATE*/null;
+  var lang = 0, cur = 'lang', job = 'sales', stack = ['lang'], scrolls = {};
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  // Keep the English text of every line so the language can change at any time
+  var words = [];
+  (function walk(n) {
+    for (var c = n.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType === 3) { if (/[A-Za-z]/.test(c.data) && !n.closest('.langs')) words.push({ n: c, en: c.data }); }
+      else if (c.nodeType === 1 && !/^(SCRIPT|STYLE)$/.test(c.tagName)) walk(c);
+    }
+  })(document.body);
+  function paint(w) { w.n.data = translate(w.en, lang, DICT, RULES); }
+  function setText(el, en) {
+    var w = words.filter(function (x) { return x.n.parentNode === el; })[0];
+    if (w) { w.en = en; paint(w); }
+  }
+  function setLang(l) { lang = l; document.documentElement.lang = ['en', 'mr', 'hi'][l]; words.forEach(paint); }
+
+  var box = $('.say'), timer;
+  function say(en) {
+    box.textContent = translate(en, lang, DICT, RULES); box.classList.add('show');
+    clearTimeout(timer); timer = setTimeout(function () { box.classList.remove('show'); }, 2600);
+  }
+
+  function show(id, top) {
+    scrolls[cur] = window.scrollY;
+    $$('.screen.cur').forEach(function (s) { s.classList.remove('cur'); });
+    document.getElementById(id).classList.add('cur'); cur = id;
+    window.scrollTo(0, top || 0);
+  }
+  // The phone's own Back button follows the same path as the back arrow
+  var skip = false;
+  function hist(kind) { try { history[kind + 'State']({ s: stack.slice() }, ''); } catch (e) { /* the page still works without it */ } }
+  function rewind(n) { if (n) { skip = true; try { history.go(-n); } catch (e) { skip = false; } } else hist('replace'); }
+  function go(id) {
+    if (id === 'back') { if (stack.length > 1) { stack.pop(); id = stack[stack.length - 1]; show(id, scrolls[id]); rewind(1); } return; }
+    if (id === 'q') id = 'q-' + job;
+    if (!document.getElementById(id) || id === cur) return;
+    // Going to a tab, the opening or a page already visited returns to it, so Back never repeats old pages
+    var at = -1, side = /^[hw]-/.test(id) ? id.slice(0, 2) : id;
+    stack.forEach(function (x, i) { if (at < 0 && x.slice(0, side.length) === side) at = i; });
+    if (at < 0) { stack.push(id); show(id); hist('push'); return; }
+    var n = stack.length - 1 - at; stack.length = at + 1; stack[at] = id; show(id); rewind(n);
+  }
+  window.addEventListener('popstate', function (e) {
+    if (skip) { skip = false; hist('replace'); return; }
+    stack = e.state && e.state.s ? e.state.s.slice() : ['lang'];
+    var id = stack[stack.length - 1]; show(id, scrolls[id]);
+  });
+
+  function only(el, box) { Array.prototype.forEach.call(box.children, function (x) { x.classList.toggle('on', x === el); }); }
+
+  function tap(el) {
+    var d = el.dataset, up = el.parentNode;
+    if (d.lang) { setLang(+d.lang); return go('role'); }
+    if (el.classList.contains('brand')) return go('lang');
+    if (d.go) { go(d.go); if (d.say) say(d.say); return; }
+    if (d.day || d.slot) {
+      if (/\b(off|full)\b/.test(el.className)) return;
+      only(el, up);
+      var s = el.closest('.screen'), id = s.id.slice(2), t = $('.day.on', s).dataset.day + ' · ' + $('.slot.on', s).dataset.slot;
+      return $$('#b-' + id + ' [data-when],#k-' + id + ' [data-when]').forEach(function (x) { setText(x, t); });
+    }
+    if (d.step) { var b = $('b', up); b.textContent = Math.max(1, Math.min(50, +b.textContent + +d.step)); return; }
+    if (el.classList.contains('rd')) { only(el, up); $$('.rc', up).forEach(function (r) { r.classList.toggle('on', el.contains(r)); }); return; }
+    if (up.matches('.seg,.yn,.daytabs')) { if (up.matches('.daytabs')) return say(NOTE); return only(el, up); }
+    if (up.matches('.came')) { $$('.btn', up).forEach(function (x) { x.classList.toggle('picked', x === el); }); return; }
+    if (up.matches('.picks,.wk,.tgrid') && !el.classList.contains('add')) {
+      if ('one' in up.dataset) only(el, up);
+      else if (!el.classList.contains('on') && up.dataset.max && $$('.on', up).length >= +up.dataset.max) return;
+      else el.classList.toggle('on');
+      if (d.job) { job = d.job; $('#p1 .upl img').src = $('#d-' + job + ' .hero img').src; }
+      var c = $('[data-count]', up.closest('.field')); if (c) setText(c, $$('.on', up).length + ' picked');
+      return;
+    }
+    say(NOTE);
+  }
+  var NOTE = 'This is a preview, so this button isn’t connected yet.';
+
+  var CAN = '[data-go],[data-lang],[data-day],[data-slot],[data-step],.brand,.rd,.seg>span,.yn>span,.daytabs>span,.picks>span,.wk>span,.tgrid>span,.btn,.ib,.circ,.av,.input,.center-link>b,.addtask,.upl .plate,.myjob';
+  $$(CAN).forEach(function (el) { el.setAttribute('role', 'button'); el.tabIndex = 0; });
+  document.addEventListener('click', function (e) { var el = e.target.closest(CAN); if (el) tap(el); });
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches(CAN)) { e.preventDefault(); tap(e.target); }
+  });
+  document.getElementById('lang').classList.add('cur'); hist('replace');
+})();
+</script>

@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hajar — app screens v1</title>
+<title>Jobs v1 screens</title>
+<meta name="claude:search" content="Phone screen designs for Jobs, powered by QuickVerse, a job portal for Beed city. Choose Marathi, Hindi or English, then I need a job or I’m hiring. Home has four colour tabs: Main jobs, One day, Office and Skilled. Also job pages, booking an interview, posting a job and the employer side. Warm paper background, real photos, red urgent and orange tomorrow labels. Also: job app mockups, UI board.">
 <!--FONTS-->
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
   --paper:#F4F2ED; --card:#FFFFFF; --ink:#1B1916; --ink2:#57534D; --ink3:#6E6963;
   --line:rgba(27,25,22,.12); --line2:rgba(27,25,22,.08); --edge:rgba(27,25,22,.2);
-  --fill:#EAE7E0; --accent:#116B4B; --accent-soft:#E2EEE7;
+  --fill:#EAE7E0; --accent:#116B4B; --accent-soft:#E2EEE7; --red:#C62828; --orange:#C2570C;
 }
 html{background:#E2DFD8}
 body{font-family:'Anek Latin','Anek Devanagari',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums}
-.mr{font-family:'Anek Devanagari','Anek Latin',sans-serif}
 img{display:block}
 svg.ic{display:block;flex:none}
 
@@ -41,9 +41,6 @@ svg.ic{display:block;flex:none}
 .appbar{height:60px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px}
 .appbar .l,.appbar .r{display:flex;align-items:center;gap:12px}
 .ttl{font-size:18px;line-height:24px;font-weight:600}
-.logo{display:flex;align-items:center;gap:9px}
-.mark{width:32px;height:32px;border-radius:10px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:600;line-height:32px;padding-top:2px}
-.word{font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.03em}
 .ib{width:44px;height:44px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;position:relative;flex:none}
 .ib .dot{position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:5px;background:var(--accent);border:2px solid #fff}
 .av{width:44px;height:44px;border-radius:22px;background:var(--fill);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;flex:none}
@@ -74,66 +71,67 @@ svg.ic{display:block;flex:none}
 .center-link{text-align:center;font-size:15px;line-height:20px;color:var(--ink2);padding:10px 0 12px}
 .center-link b{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
-/* ---------- 01 entry ---------- */
-.lang{display:flex;background:var(--fill);border-radius:12px;padding:3px;height:40px}
-.lang span{padding:0 12px;display:flex;align-items:center;border-radius:9px;font-size:14px;font-weight:500;color:var(--ink2)}
-.lang .on{background:var(--card);color:var(--ink);font-weight:600}
-.strip{display:flex;gap:12px;margin-top:6px}
-.strip img{width:106px;height:150px;border-radius:16px}
-.entry-h{margin-top:28px}
-.lead{margin-top:10px;max-width:330px}
-.choice{margin-top:12px;height:146px;border-radius:24px;padding:18px 18px 18px 20px;display:flex;flex-direction:column;justify-content:space-between;background:var(--card);border:1px solid var(--line)}
-.choice.dark{margin-top:26px;background:var(--ink);border-color:var(--ink);color:#fff}
-.ch-mr{font-size:16px;line-height:22px;color:var(--ink2)}
-.dark .ch-mr{color:rgba(255,255,255,.7)}
-.ch-t{font-size:28px;line-height:32px;font-weight:600;letter-spacing:-.02em;margin-top:2px}
-.ch-foot{display:flex;justify-content:space-between;align-items:center;font-size:14px;line-height:20px;color:var(--ink2)}
-.dark .ch-foot{color:rgba(255,255,255,.72)}
-.arr{width:44px;height:44px;border-radius:22px;background:var(--ink);display:flex;align-items:center;justify-content:center}
-.dark .arr{background:#fff}
+/* ---------- name, opening, tabs ---------- */
+.brand{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.brand b{font-size:25px;line-height:30px;font-weight:700;letter-spacing:-.035em}
+.brand span{font-size:12px;line-height:16px;font-weight:500;color:var(--ink3)}
+.brand.big{flex-direction:column;align-items:center;gap:0}
+.brand.big b{font-size:76px;line-height:76px}
+.brand.big span{font-size:15px;line-height:20px}
+.open{flex:1;display:flex;flex-direction:column;justify-content:center;gap:52px;padding:0 24px}
+.langs{display:flex;flex-direction:column;gap:12px}
+.lg{height:88px;border-radius:24px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:32px;line-height:40px;font-weight:700}
+.roles{height:288px;display:flex;gap:12px}
+.role{flex:1 1 0;min-width:0;border-radius:28px;display:flex;flex-direction:column;justify-content:space-between;padding:20px 14px 16px 18px;color:#fff}
+.role.g{background:var(--accent)} .role.k{background:var(--ink)}
+.role b{font-size:44px;line-height:46px;font-weight:700;letter-spacing:-.035em}
+.role b span{display:block}
+.role i{align-self:flex-end;width:56px;height:56px;border-radius:28px;background:#fff;display:flex;align-items:center;justify-content:center}
+.top{flex:none;background:var(--paper)}
+.top .appbar{height:52px;padding:0 20px}
+.top .appbar .r{gap:8px}
+.top .ib,.top .av{width:40px;height:40px;border-radius:20px;font-size:14px}
+.top .ib .dot{top:6px;right:6px}
+.tabs4{display:flex;gap:6px;padding:4px 16px 8px}
+.t4{flex:1 1 0;min-width:0;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:20px;font-weight:600;white-space:nowrap}
+.t4.g{background:#DDEBE3;color:var(--accent)} .t4.g.on{background:var(--accent);color:#fff}
+.t4.r{background:#F8E1DD;color:#A81F1F} .t4.r.on{background:var(--red);color:#fff}
+.t4.b{background:#DFE7F1;color:#1F4E8C} .t4.b.on{background:#1F4E8C;color:#fff}
+.t4.k{background:#E3DFD6;color:var(--ink)} .t4.k.on{background:var(--ink);color:#fff}
+.line{display:flex;justify-content:space-between;align-items:center;height:34px;font-size:16px;line-height:22px}
+.line b{font-weight:600}
+.line.pad{padding-left:20px;padding-right:20px}
+.line span{font-size:13px;line-height:18px;color:var(--ink3)}
+.dock.slim{padding-top:10px}
+.dock.slim .btn{height:48px}
 
-/* ---------- 02 home ---------- */
-.greet{padding-top:6px}
-.greet p{margin-top:2px}
-.tiles{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.tile{width:166px;height:102px;border-radius:18px;background:var(--card);border:1px solid var(--line);padding:13px 14px 13px;display:flex;flex-direction:column;justify-content:space-between}
-.tile-top{display:flex;justify-content:space-between;align-items:flex-start}
-.cnt{font-size:13px;line-height:18px;font-weight:500;color:var(--ink3)}
-.tile-t{font-size:17px;line-height:21px;font-weight:600}
-.tile-s{font-size:13px;line-height:17px;color:var(--ink2);margin-top:1px}
-.tile.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.tile.on .tile-s,.tile.on .cnt{color:rgba(255,255,255,.72)}
-.sec{display:flex;justify-content:space-between;align-items:center;margin:28px 0 12px}
-.sort{display:flex;align-items:center;gap:4px;font-size:14px;font-weight:500;color:var(--ink2)}
+/* job card: colour band says how soon, the person fills a tall photo, the pay is the biggest number */
+.jcard{margin:0 16px 12px;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.jband{min-height:38px;padding:6px 16px 6px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--fill);font-size:15px;line-height:20px}
+.jband b{display:flex;align-items:center;gap:7px;font-weight:600}
+.jband span{font-size:14px;font-weight:500;white-space:nowrap}
+.jband.red{background:var(--red);color:#fff}
+.jband.org{background:var(--orange);color:#fff}
+.jmain{display:flex;gap:12px;padding:14px 14px 12px 16px}
+.jtx{flex:1;min-width:0;display:flex;flex-direction:column}
+.jtx h3{font-size:22px;line-height:26px;font-weight:600;letter-spacing:-.015em}
+.jsub{font-size:14px;line-height:19px;color:var(--ink2);margin-top:2px}
+.jpay{margin-top:auto;padding-top:10px}
+.jpay b{display:block;font-size:27px;line-height:31px;font-weight:700;letter-spacing:-.025em;white-space:nowrap}
+.jpay span{font-size:14px;line-height:18px;color:var(--ink2)}
+.jmain img{width:112px;height:140px;border-radius:16px;object-fit:cover;flex:none}
+.jfoot{margin:0 16px;padding:10px 0 12px;border-top:1px solid var(--line2);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:14px;line-height:20px;font-weight:500}
+.jfoot span{display:flex;align-items:center;gap:6px}
 
-/* job card */
-.jcard{margin:0 24px 12px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:6px}
-.jph{position:relative;height:168px;border-radius:17px;overflow:hidden}
-.jph img{width:328px;height:168px}
-.plate{position:absolute;left:10px;top:10px;height:30px;padding:0 11px 0 9px;border-radius:10px;background:rgba(255,255,255,.95);display:flex;align-items:center;gap:6px;font-size:13px;line-height:18px;font-weight:600;color:var(--ink)}
-.plate.br{left:auto;top:auto;right:10px;bottom:10px}
-.jb{padding:12px 10px 10px}
-.jt{display:flex;justify-content:space-between;align-items:baseline}
-.jt .meta{font-size:13px;color:var(--ink3)}
-.jsub{font-size:15px;line-height:20px;color:var(--ink2);margin-top:2px}
-.jm{margin-top:14px;background:var(--paper);border-radius:14px;padding:11px 14px;display:flex;align-items:stretch}
-.jm .m{display:flex;flex-direction:column}
-.jm .m1{flex:1.4} .jm .m2{flex:1}
-.jm b{font-size:18px;line-height:23px;font-weight:600}
-.jm span{font-size:13px;line-height:17px;color:var(--ink3);margin-top:1px}
-.jm .vr{width:1px;background:var(--line);margin:2px 14px}
-.jl{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:15px;line-height:20px;font-weight:500;padding:0 2px}
-.jl .km{margin-left:auto;font-size:13px;font-weight:400;color:var(--ink3)}
-
-/* ---------- 03 feed scrolled ---------- */
-.chipbar{height:60px;flex:none;display:flex;align-items:center;gap:8px;padding:0 24px;border-bottom:1px solid var(--line);overflow:hidden}
-.chip{height:38px;padding:0 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;gap:6px;font-size:14px;line-height:18px;font-weight:500;white-space:nowrap;flex:none}
-.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.feedinfo{font-size:14px;line-height:20px;color:var(--ink2);padding-top:14px;padding-bottom:12px}
+/* label on a photo */
+.plate{position:absolute;height:30px;padding:0 11px 0 9px;border-radius:10px;background:rgba(255,255,255,.96);display:flex;align-items:center;gap:6px;font-size:14px;line-height:18px;font-weight:600;color:var(--ink)}
+.plate.br{right:10px;bottom:10px}
+.tag.red,.tg.red{background:var(--red);color:#fff}
+.tag.org,.tg.org{background:var(--orange);color:#fff}
 
 /* ---------- 04 detail ---------- */
 .hero{position:relative;height:320px;flex:none}
-.hero img{width:390px;height:320px}
+.hero img{width:100%;height:100%;object-fit:cover}
 .hero-top{position:absolute;left:0;top:0;right:0}
 .hero-nav{display:flex;justify-content:space-between;padding:8px 20px}
 .circ{width:44px;height:44px;border-radius:22px;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center}
@@ -173,7 +171,7 @@ svg.ic{display:block;flex:none}
 .mini span{font-size:14px;line-height:20px;color:var(--ink2)}
 .sh2{margin:26px 0 12px}
 .days{display:flex;gap:10px}
-.day{width:78px;height:88px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.day{flex:1;height:88px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center}
 .day span{font-size:13px;line-height:17px;font-weight:500;color:var(--ink2)}
 .day b{font-size:24px;line-height:28px;font-weight:600;margin:2px 0}
 .day em{font-style:normal;font-size:13px;line-height:17px;color:var(--ink3)}
@@ -181,9 +179,8 @@ svg.ic{display:block;flex:none}
 .day.on span,.day.on em{color:rgba(255,255,255,.75)}
 .day.off{background:transparent;border:1px dashed var(--edge)}
 .day.off b{color:var(--ink3)}
-.hint{margin:-6px 0 12px}
 .slots{display:flex;flex-wrap:wrap;gap:9px}
-.slot{width:108px;height:48px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500}
+.slot{width:calc((100% - 18px)/3);height:48px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500}
 .slot.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
 .slot.full{background:transparent;border:1px dashed var(--edge);color:var(--ink3);text-decoration:line-through}
 .promise{display:flex;gap:12px;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px;line-height:21px}
@@ -207,8 +204,10 @@ svg.ic{display:block;flex:none}
 .o-r b{font-size:18px;line-height:24px;font-weight:600}
 .o-addr{border-top:1px solid var(--line2);padding-top:14px}
 .map{border-radius:14px;overflow:hidden;margin-bottom:12px}
+.map svg{display:block;width:100%}
 .o-addr b{font-size:16px;line-height:22px;font-weight:600;display:block}
 .owner .btn.full{margin-top:14px}
+.bring b{margin-left:auto;font-weight:600}
 .bring{display:flex;gap:10px;align-items:center;margin-top:12px;padding:14px 16px;border-radius:16px;background:var(--fill);font-size:15px;line-height:20px;font-weight:500}
 
 /* ---------- forms ---------- */
@@ -218,7 +217,7 @@ svg.ic{display:block;flex:none}
 .lbl span{font-size:13px;line-height:18px;font-weight:500;color:var(--ink3)}
 .picks{display:flex;flex-wrap:wrap;gap:8px}
 .pk{height:44px;padding:0 16px;border-radius:12px;background:var(--card);border:1px solid var(--edge);display:flex;align-items:center;gap:6px;font-size:15px;line-height:20px;font-weight:500;white-space:nowrap}
-.pk.on{background:var(--ink);border-color:var(--ink);color:#fff;padding-left:12px}
+.pk.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .seg{display:flex;height:52px;padding:4px;border-radius:14px;background:var(--fill);gap:4px}
 .seg span{flex:1;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:15px;line-height:20px;font-weight:500;color:var(--ink2)}
 .seg .on{background:var(--card);color:var(--ink);font-weight:600;border:1px solid var(--line)}
@@ -234,7 +233,7 @@ svg.ic{display:block;flex:none}
 .prog i{flex:1;height:4px;border-radius:2px;background:var(--fill);display:block}
 .prog i.on{background:var(--ink)}
 .upl{position:relative;border-radius:18px;overflow:hidden;height:190px}
-.upl img{width:342px;height:190px}
+.upl img{width:100%;height:100%;object-fit:cover}
 .help{font-size:14px;line-height:20px;color:var(--ink3);margin-top:8px}
 .radios{display:flex;flex-direction:column;gap:8px}
 .rd{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 16px}
@@ -258,7 +257,7 @@ svg.ic{display:block;flex:none}
 .wk.dd em{font-style:normal;font-size:13px;line-height:17px;font-weight:500;color:var(--ink3)}
 .wk.dd .on em{color:rgba(255,255,255,.72)}
 .tgrid{display:flex;flex-wrap:wrap;gap:8px}
-.tgrid span{width:79px;height:48px;border-radius:12px;background:var(--card);border:1px solid var(--edge);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500}
+.tgrid span{width:calc((100% - 24px)/4);height:48px;border-radius:12px;background:var(--card);border:1px solid var(--edge);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500}
 .tgrid .on{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}
 .duties{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:2px 16px}
 .du{display:flex;justify-content:space-between;align-items:center;height:60px;border-bottom:1px solid var(--line2);font-size:16px;line-height:22px;font-weight:500}
@@ -275,13 +274,7 @@ svg.ic{display:block;flex:none}
 .private .map{margin:10px 0 0}
 
 /* ---------- employer feed ---------- */
-.chiprow{display:flex;gap:8px;padding:18px 24px 0;overflow:hidden}
-.toggle{display:flex;justify-content:space-between;align-items:center;margin:12px 24px 12px;height:52px;padding:0 12px 0 16px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:15px;font-weight:500}
-.toggle .tl{display:flex;gap:8px;align-items:center}
-.sw{width:48px;height:28px;border-radius:14px;background:var(--fill);padding:3px;display:flex}
-.sw i{width:22px;height:22px;border-radius:11px;background:#fff;display:block}
-.sw.on{background:var(--ink);justify-content:flex-end}
-.wcard{margin:0 24px 12px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
+.wcard{margin:0 16px 10px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px}
 .w-h{display:flex;align-items:center;gap:12px}
 .ava{width:48px;height:48px;border-radius:24px;background:var(--fill);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;flex:none}
 .ava.sm{width:40px;height:40px;border-radius:20px;font-size:14px}
@@ -289,12 +282,14 @@ svg.ic{display:block;flex:none}
 .w-id b{display:block;font-size:18px;line-height:23px;font-weight:600}
 .w-id span{font-size:14px;line-height:19px;color:var(--ink2)}
 .w-h .meta{font-size:13px;color:var(--ink3);align-self:flex-start;margin-top:3px}
+.tg.grn{background:var(--accent-soft);color:var(--accent);padding:0 10px}
 .w-tags{display:flex;gap:6px;margin-top:12px}
 .tg{height:28px;padding:0 10px 0 8px;border-radius:8px;background:var(--fill);font-size:13px;line-height:18px;font-weight:600;display:flex;align-items:center;gap:5px}
-.w-data{display:flex;gap:10px;margin-top:12px;background:var(--paper);border-radius:14px;padding:11px 14px}
-.w-data div{flex:1;display:flex;flex-direction:column}
+.w-data{display:flex;gap:8px;margin-top:12px;background:var(--paper);border-radius:14px;padding:11px 14px}
+.w-data div{flex:1.15 1 0;min-width:0;display:flex;flex-direction:column}
 .w-data span{font-size:13px;line-height:17px;color:var(--ink3)}
-.w-data b{font-size:16px;line-height:21px;font-weight:600;margin-top:1px}
+.w-data b{font-size:15px;line-height:21px;font-weight:600;margin-top:1px}
+.w-data div:first-child{flex-grow:1.35} .w-data div:last-child{flex-grow:.8}
 .w-about{font-size:15px;line-height:21px;color:var(--ink2);margin-top:12px}
 .wcard .btn{margin-top:14px}
 .tabbar{flex:none;background:var(--card);border-top:1px solid var(--line)}
@@ -311,6 +306,7 @@ svg.ic{display:block;flex:none}
 .mj-h span{font-size:14px;line-height:19px;color:var(--ink2)}
 .mj-s{display:flex;margin-top:12px;border-top:1px solid var(--line2);padding:12px 4px 2px}
 .mj-s div{flex:1;display:flex;align-items:baseline;gap:5px}
+.mj-s div:first-child{flex:1.4}
 .mj-s b{font-size:18px;line-height:22px;font-weight:600}
 .mj-s span{font-size:14px;color:var(--ink3)}
 .appl{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 16px}
@@ -346,235 +342,84 @@ svg.ic{display:block;flex:none}
 <body>
 <div class="board">
 
-<!-- ======================= JOB SEEKER ======================= -->
+<!-- ======================= OPEN ======================= -->
 <div>
-<div class="row-head"><h2>Job seeker · “I need a job”</h2><p>Browse jobs, read every detail up front, pay ₹29 to book a fixed interview time, then get the owner’s phone numbers and address.</p></div>
+<div class="row-head"><h2>Opening</h2><p>Choose a language, then choose one of two things.</p></div>
 <div class="row">
 
-<!-- 01 Entry -->
-<section class="screen" id="s0" aria-label="01 Start · choose role">
+<section class="screen" id="lang" aria-label="01 Choose language">
   {{status}}
-  <div class="appbar">
-    <div class="logo"><span class="mark mr">ह</span><span class="word">Hajar</span></div>
-    <div class="lang"><span class="on">English</span><span class="mr">मराठी</span></div>
+  <div class="open">
+    {{brand:big}}
+    <div class="langs"><div class="lg" lang="mr" data-lang="1">मराठी</div><div class="lg" lang="hi" data-lang="2">हिंदी</div><div class="lg" lang="en" data-lang="0">English</div></div>
   </div>
-  <div class="scroll pad">
-    <div class="strip"><img src="img/strip-waiter.jpg" alt=""><img src="img/strip-load.jpg" alt=""><img src="img/strip-shop.jpg" alt=""></div>
-    <h1 class="t-display entry-h">Find work.<br>Find workers.</h1>
-    <p class="t-body c2 lead">Every job comes with a fixed interview time. No more calls that go nowhere.</p>
-    <div class="choice dark">
-      <div><div class="mr ch-mr">मला काम हवंय</div><div class="ch-t">I need a job</div></div>
-      <div class="ch-foot"><span>812 jobs open in Beed</span><span class="arr">{{i:arrow-right:20:ink}}</span></div>
-    </div>
-    <div class="choice">
-      <div><div class="mr ch-mr">मला कामगार हवेत</div><div class="ch-t">I’m hiring</div></div>
-      <div class="ch-foot"><span>2,140 people looking for work</span><span class="arr">{{i:arrow-right:20:white}}</span></div>
+  {{gesture}}
+</section>
+
+<section class="screen" id="role" aria-label="02 I need a job or I’m hiring">
+  {{status}}
+  <div class="open">
+    {{brand:big}}
+    <div class="roles">
+      <div class="role g" data-go="h-main"><b><span>I need</span> <span>a job</span></b><i>{{i:arrow-right:26:ink}}</i></div>
+      <div class="role k" data-go="w-main"><b><span>I’m</span> <span>hiring</span></b><i>{{i:arrow-right:26:ink}}</i></div>
     </div>
   </div>
   {{gesture}}
 </section>
 
-<!-- 02 Home -->
-<section class="screen" id="s1" aria-label="02 Job seeker · Home">
+</div>
+</div>
+
+<!-- ======================= HOME ======================= -->
+<div>
+<div class="row-head"><h2>Job seeker · Home with four tabs</h2><p>Jobs show straight away. The first tab is already open.</p></div>
+<div class="row">
+<section class="screen" id="h-main" aria-label="03 Home · Main jobs">{{home:main}}</section>
+<section class="screen" id="h-day" aria-label="04 Home · One day">{{home:day}}</section>
+<section class="screen" id="h-office" aria-label="05 Home · Office">{{home:office}}</section>
+<section class="screen" id="h-skill" aria-label="06 Home · Skilled">{{home:skill}}</section>
+</div>
+</div>
+
+<!-- ======================= ONE JOB PAGE ======================= -->
+<div>
+<div class="row-head"><h2>Job seeker · Job page</h2><p>One job from each tab. The layout stays the same, so people learn it once.</p></div>
+<div class="row">
+<section class="screen tall" id="d-sales" aria-label="07 Job page · Shop salesperson">{{detail:sales}}</section>
+<section class="screen tall" id="d-cleaning" aria-label="08 Job page · Hotel cleaning">{{detail:cleaning}}</section>
+<section class="screen tall" id="d-accountant" aria-label="09 Job page · Accountant">{{detail:accountant}}</section>
+<section class="screen tall" id="d-electrician" aria-label="10 Job page · Electrician">{{detail:electrician}}</section>
+</div>
+</div>
+
+<!-- ======================= BOOK ======================= -->
+<div>
+<div class="row-head"><h2>Job seeker · Book and go</h2><p>Pay ₹29, then see the owner’s phone numbers and address. One-day work has no interview.</p></div>
+<div class="row">
+<section class="screen" id="b-sales" aria-label="11 Book interview">{{book:sales}}</section>
+<section class="screen" id="k-sales" aria-label="12 Interview booked">{{booked:sales}}</section>
+<section class="screen" id="b-cleaning" aria-label="13 Book one-day work">{{book:cleaning}}</section>
+
+<section class="screen tall" id="post" aria-label="14 Create your post (full scroll)">
   {{status}}
-  <div class="appbar">
-    <div class="logo"><span class="mark mr">ह</span><span class="word">Hajar</span></div>
-    <div class="r"><div class="ib">{{i:calendar-check:20:ink}}<i class="dot"></i></div><div class="av">RS</div></div>
-  </div>
-  <div class="scroll">
-    <div class="pad greet"><h1 class="t-title">Namaskar, Rahul</h1><p class="t-body c2">812 jobs open in Beed today</p></div>
-    <div class="tiles pad">
-      <div class="tile"><div class="tile-top">{{i:sun:22:ink}}<span class="cnt">46</span></div><div><div class="tile-t">One-day work</div><div class="tile-s">Paid the same day</div></div></div>
-      <div class="tile on"><div class="tile-top">{{i:zap:22:white}}<span class="cnt">128</span></div><div><div class="tile-t">Urgent</div><div class="tile-s">Join by tomorrow</div></div></div>
-      <div class="tile"><div class="tile-top">{{i:calendar-range:22:ink}}<span class="cnt">214</span></div><div><div class="tile-t">This week</div><div class="tile-s">Join within 7 days</div></div></div>
-      <div class="tile"><div class="tile-top">{{i:grid:22:ink}}<span class="cnt">812</span></div><div><div class="tile-t">All jobs</div><div class="tile-s">Every opening</div></div></div>
-    </div>
-    <div class="sec pad"><h2 class="t-h3">Urgent openings</h2><span class="sort">Nearest first {{i:chevron-down:16:ink2}}</span></div>
-    <article class="jcard">
-      <div class="jph"><img src="img/waiter-card.jpg" alt=""><span class="plate">{{i:zap:15:ink}} Urgent · join by tomorrow</span></div>
-      <div class="jb">
-        <div class="jt"><h3 class="t-h2">Waiter</h3><span class="meta">2h ago</span></div>
-        <p class="jsub">Family restaurant · 3 people needed</p>
-        <div class="jm"><div class="m m1"><b>₹12,000–14,000</b><span>per month</span></div><i class="vr"></i><div class="m m2"><b>8–10 hrs</b><span>per day</span></div></div>
-        <div class="jl">{{i:map-pin:18:ink}}<span>Near Nagar Naka</span><span class="km">1.8 km</span></div>
-      </div>
-    </article>
-    <article class="jcard">
-      <div class="jph"><img src="img/shop-card.jpg" alt=""><span class="plate">{{i:zap:15:ink}} Urgent · join today</span></div>
-      <div class="jb">
-        <div class="jt"><h3 class="t-h2">Shop helper</h3><span class="meta">5h ago</span></div>
-        <p class="jsub">Kirana store · 1 person needed</p>
-        <div class="jm"><div class="m m1"><b>₹9,000–10,000</b><span>per month</span></div><i class="vr"></i><div class="m m2"><b>9 hrs</b><span>per day</span></div></div>
-        <div class="jl">{{i:map-pin:18:ink}}<span>Subhash Road</span><span class="km">2.4 km</span></div>
-      </div>
-    </article>
-  </div>
-  <div class="dock"><div class="btn p full">{{i:plus:20:white}} Create your post</div>{{gesture}}</div>
-</section>
-
-<!-- 03 Feed scrolled: one-day work -->
-<section class="screen" id="s1b" aria-label="03 Job seeker · Feed, one-day work">
-  {{status}}
-  <div class="chipbar">
-    <span class="chip on">{{i:sun:16:white}} One-day work</span>
-    <span class="chip">{{i:zap:16:ink}} Urgent</span>
-    <span class="chip">{{i:calendar-range:16:ink}} This week</span>
-    <span class="chip">All jobs</span>
-  </div>
-  <div class="scroll">
-    <p class="feedinfo pad">46 one-day jobs · paid the same evening</p>
-    <article class="jcard">
-      <div class="jph"><img src="img/clean-card.jpg" alt=""><span class="plate">{{i:sun:15:ink}} One day · Sat, 26 Dec</span></div>
-      <div class="jb">
-        <div class="jt"><h3 class="t-h2">Restaurant deep clean</h3><span class="meta">1h ago</span></div>
-        <p class="jsub">Kitchen and dining hall · 2 people</p>
-        <div class="jm"><div class="m m1"><b>₹1,000</b><span>for the day</span></div><i class="vr"></i><div class="m m2"><b>9 hrs</b><span>9 AM – 6 PM</span></div></div>
-        <div class="jl">{{i:map-pin:18:ink}}<span>Jalna Road</span><span class="km">3.4 km</span></div>
-      </div>
-    </article>
-    <article class="jcard">
-      <div class="jph"><img src="img/load-card.jpg" alt=""><span class="plate">{{i:sun:15:ink}} One day · tomorrow</span></div>
-      <div class="jb">
-        <div class="jt"><h3 class="t-h2">Unload a grain truck</h3><span class="meta">3h ago</span></div>
-        <p class="jsub">Wholesale shop · 4 people</p>
-        <div class="jm"><div class="m m1"><b>₹700</b><span>for the day</span></div><i class="vr"></i><div class="m m2"><b>6 hrs</b><span>7 AM – 1 PM</span></div></div>
-        <div class="jl">{{i:map-pin:18:ink}}<span>Mondha market</span><span class="km">2.6 km</span></div>
-      </div>
-    </article>
-  </div>
-  <div class="dock"><div class="btn p full">{{i:plus:20:white}} Create your post</div>{{gesture}}</div>
-</section>
-
-<!-- 04 Job details (scroll) -->
-<section class="screen tall" id="s2" aria-label="04 Job seeker · Job details (full scroll)">
-  <div class="hero">
-    <img src="img/waiter-hero.jpg" alt="">
-    <div class="hero-top">{{status:white}}<div class="hero-nav"><span class="circ">{{i:arrow-left:20:ink}}</span><span class="circ">{{i:share:18:ink}}</span></div></div>
-  </div>
-  <div class="sheet">
-    <div class="tagrow"><span class="tag">{{i:zap:15:ink}} Urgent · join by tomorrow</span></div>
-    <h1 class="t-display mt16">Waiter</h1>
-    <p class="t-body c2 mt4">Family restaurant · 3 people needed</p>
-    <p class="t-label c3 mt8">Posted 2 hours ago · 6 interviews booked</p>
-    <div class="facts">
-      <div class="fact t l"><span class="fl">{{i:rupee:15:ink3}} Salary</span><b>₹12,000–14,000</b><span class="fs">per month</span></div>
-      <div class="fact t"><span class="fl">{{i:clock:15:ink3}} Hours</span><b>8–10 hrs a day</b><span class="fs">10 AM – 8 PM</span></div>
-      <div class="fact l"><span class="fl">{{i:map-pin:15:ink3}} Area</span><b>Near Nagar Naka</b><span class="fs">1.8 km from you</span></div>
-      <div class="fact"><span class="fl">{{i:calendar:15:ink3}} Join</span><b>By tomorrow</b><span class="fs">Tue, 22 Dec</span></div>
-    </div>
-
-    <h3 class="t-h3 sh">Pay, food and stay</h3>
-    <div class="list">
-      <div class="li"><span class="k">{{i:utensils:18:ink2}} Food</span><span class="v">2 meals a day, free</span></div>
-      <div class="li"><span class="k">{{i:bed:18:ink2}} Stay</span><span class="v">Shared room, free</span></div>
-      <div class="li"><span class="k">{{i:calendar:18:ink2}} Weekly off</span><span class="v">Tuesday</span></div>
-      <div class="li last"><span class="k">{{i:rupee:18:ink2}} Salary paid</span><span class="v">1st–5th of the month</span></div>
-    </div>
-
-    <h3 class="t-h3 sh">Your work</h3>
-    <div class="list">
-      <div class="li"><span class="k">Take orders</span><span class="v">{{i:check:16:ink}} Yes</span></div>
-      <div class="li"><span class="k">Serve food</span><span class="v">{{i:check:16:ink}} Yes</span></div>
-      <div class="li"><span class="k">Clean tables</span><span class="v">{{i:check:16:ink}} Yes</span></div>
-      <div class="li"><span class="k">Wash dishes</span><span class="v no">{{i:x:16:ink3}} No</span></div>
-      <div class="li"><span class="k">Billing and cash</span><span class="v no">{{i:x:16:ink3}} No</span></div>
-      <div class="li last"><span class="k">Home delivery</span><span class="v no">{{i:x:16:ink3}} No</span></div>
-    </div>
-    <div class="note"><span class="t-label c3">Note from the owner</span><p class="t-body">Uniform is given. Families come here, so we need someone polite who speaks Marathi and Hindi.</p></div>
-
-    <h3 class="t-h3 sh">Who can apply</h3>
-    <div class="list">
-      <div class="li"><span class="k">Men or women</span><span class="v">Both</span></div>
-      <div class="li"><span class="k">Age</span><span class="v">18 to 35</span></div>
-      <div class="li last"><span class="k">Experience</span><span class="v">Not needed</span></div>
-    </div>
-
-    <h3 class="t-h3 sh">Interview</h3>
-    <div class="list">
-      <div class="li"><span class="k">Where</span><span class="v">At the restaurant</span></div>
-      <div class="li"><span class="k">Takes</span><span class="v">About 15 minutes</span></div>
-      <div class="li last"><span class="k">Bring</span><span class="v">Aadhaar card</span></div>
-    </div>
-
-    <div class="locked">
-      <div class="lk-h">{{i:lock:18:white}}<span>Unlocks after you book</span></div>
-      <div class="lk-r"><span>Restaurant name</span><span class="mask">Sh•••• Sa•••• •••</span></div>
-      <div class="lk-r"><span>Owner’s phone</span><span class="mask">98••• •••••</span></div>
-      <div class="lk-r"><span>Second number</span><span class="mask">91••• •••••</span></div>
-      <div class="lk-r"><span>Exact address</span><span class="mask">Nagar Road, ••••</span></div>
-    </div>
-    <p class="refund">{{i:rotate-ccw:18:ink2}}<span>Booking costs ₹29. If the owner cancels or doesn’t meet you, you get the ₹29 back.</span></p>
-  </div>
-  <div class="dock"><div class="dock-row"><div class="price"><b>₹29</b><span>to book</span></div><div class="btn p grow">Book interview {{i:arrow-right:20:white}}</div></div>{{gesture}}</div>
-</section>
-
-<!-- 05 Book interview -->
-<section class="screen" id="s3" aria-label="05 Job seeker · Book interview">
-  {{status}}
-  <div class="appbar"><div class="l"><div class="ib">{{i:arrow-left:20:ink}}</div><span class="ttl">Book interview</span></div></div>
-  <div class="scroll pad">
-    <div class="mini"><img src="img/waiter-thumb.jpg" alt=""><div><b>Waiter</b><span>₹12,000–14,000 · Near Nagar Naka</span></div></div>
-    <h3 class="t-h3 sh2">Pick a day</h3>
-    <div class="days">
-      <div class="day off"><span>Today</span><b>21</b><em>Full</em></div>
-      <div class="day on"><span>Tue</span><b>22</b><em>Tomorrow</em></div>
-      <div class="day"><span>Wed</span><b>23</b><em>5 free</em></div>
-      <div class="day"><span>Thu</span><b>24</b><em>6 free</em></div>
-    </div>
-    <h3 class="t-h3 sh2">Pick a time</h3>
-    <p class="t-small c2 hint">The owner is free at these times on Tuesday</p>
-    <div class="slots">
-      <div class="slot">10:00 AM</div><div class="slot">11:00 AM</div><div class="slot full">12:00 PM</div>
-      <div class="slot on">1:00 PM</div><div class="slot">3:00 PM</div><div class="slot">4:00 PM</div>
-      <div class="slot">5:00 PM</div><div class="slot full">6:00 PM</div><div class="slot">7:00 PM</div>
-    </div>
-    <div class="promise"><span class="cb">{{i:check:16:white}}</span><p>I will reach on time. If my plans change, I’ll cancel at least 2 hours before.</p></div>
-  </div>
-  <div class="dock"><div class="sum"><div><b>Tue, 22 Dec · 1:00 PM</b><span>At the restaurant, near Nagar Naka</span></div><b class="sum-p">₹29</b></div><div class="btn p full">Pay ₹29 and book</div><p class="cap">Pay with any UPI app · ₹29 back if the owner cancels</p>{{gesture}}</div>
-</section>
-
-<!-- 06 Booked -->
-<section class="screen" id="s4" aria-label="06 Job seeker · Booked, contact unlocked">
-  {{status}}
-  <div class="appbar"><div class="l"><div class="ib">{{i:x:20:ink}}</div></div><span class="t-label c3">Booking HJ-2481</span></div>
-  <div class="scroll pad">
-    <div class="done"><span class="ok">{{i:check:26:accent}}</span><div><h1 class="t-title">Interview booked</h1><p class="when">Tue, 22 Dec · 1:00 PM</p></div></div>
-    <p class="t-small c2 remind">We’ll remind you at 11:00 AM on Tuesday.</p>
-    <div class="owner">
-      <div class="o-h"><b>Shree Sagar Family Restaurant</b><span>Owner · Santosh Jadhav</span></div>
-      <div class="o-r"><div><span class="kk">Phone</span><b>12345 67890</b></div><div class="btn p sm">{{i:phone:18:white}} Call</div></div>
-      <div class="o-r"><div><span class="kk">Second number</span><b>12345 67891</b></div><div class="btn s sm">{{i:phone:18:ink}} Call</div></div>
-      <div class="o-addr">
-        <div class="map">{{map:304:92}}</div>
-        <span class="kk">Address</span><b>Nagar Road, opposite Nagar Naka bus stop, Beed</b>
-      </div>
-      <div class="btn s full">{{i:navigation:18:ink}} Get directions</div>
-    </div>
-    <div class="bring">{{i:id-card:20:ink2}}<span>Bring your Aadhaar card</span></div>
-  </div>
-  <div class="dock plain"><div class="center-link">Can’t go? <b>Change time or cancel</b></div>{{gesture}}</div>
-</section>
-
-<!-- 07 Create your post -->
-<section class="screen tall" id="s5" aria-label="07 Job seeker · Create your post (full scroll)">
-  {{status}}
-  <div class="appbar"><div class="l"><div class="ib">{{i:x:20:ink}}</div><span class="ttl">Create your post</span></div></div>
+  <div class="appbar"><div class="l"><div class="ib" data-go="back">{{i:x:20:ink}}</div><span class="ttl">Create your post</span></div></div>
   <div class="body pad">
     <h1 class="t-title">Let employers find you</h1>
-    <p class="t-body c2 mt6">Your phone number stays hidden. Employers send you an invite, and you decide whether to book.</p>
+    <p class="t-body c2 mt6">Your phone number stays hidden. Employers send you an invite, and you decide.</p>
     <div class="field"><div class="lbl">What work can you do?<span>Pick up to 3</span></div>
-      <div class="picks">
-        <span class="pk on">{{i:check:16:white}} Waiter</span><span class="pk on">{{i:check:16:white}} Cleaner</span><span class="pk">Kitchen helper</span><span class="pk">Cook</span><span class="pk">Shop staff</span><span class="pk">Delivery</span><span class="pk">Driver</span><span class="pk">Security guard</span><span class="pk">Loading</span><span class="pk">Other</span>
-      </div></div>
+      <div class="picks" data-max="3"><span class="pk on">Shop staff</span><span class="pk on">Delivery</span><span class="pk">Driver</span><span class="pk">Cleaning</span><span class="pk">Shifting</span><span class="pk">Cooking</span><span class="pk">Accountant, Tally</span><span class="pk">Computer operator</span><span class="pk">Electrician</span><span class="pk">Nurse, ANM or GNM</span><span class="pk">Maths teacher</span><span class="pk add">{{i:plus:16:ink}} Other work</span></div></div>
+    <div class="field"><div class="lbl">Do you have any of these?<span>Optional</span></div>
+      <div class="picks"><span class="pk on">Driving licence</span><span class="pk on">Own bike</span><span class="pk">ITI certificate</span><span class="pk">Knows Tally</span><span class="pk">Marathi typing</span></div></div>
     <div class="field"><div class="lbl">When can you start?</div><div class="seg"><span class="on">Today</span><span>This week</span><span>Anytime</span></div></div>
-    <div class="field"><div class="lbl">Salary you want</div><div class="frow"><div class="input grow"><span class="pre">₹</span>12,000</div><div class="seg w150"><span class="on">Month</span><span>Day</span></div></div></div>
+    <div class="field"><div class="lbl">Salary you want</div><div class="frow"><div class="input grow"><span class="pre">₹</span>14,000</div><div class="seg w150"><span class="on">Month</span><span>Day</span></div></div></div>
     <div class="field"><div class="lbl">Where do you live?</div><div class="input">{{i:map-pin:18:ink2}}<span class="grow">Peth Beed</span>{{i:chevron-down:18:ink2}}</div></div>
     <div class="field"><div class="lbl">Experience</div><div class="seg"><span>New</span><span class="on">1–2 years</span><span>3+ years</span></div></div>
-    <div class="field"><div class="lbl">About you<span>Optional</span></div><div class="input area">Worked 2 years in a hotel in Pune. I speak Marathi and Hindi.</div></div>
+    <div class="field"><div class="lbl">About you<span>Optional</span></div><div class="input area">Worked 2 years in a cloth shop in Pune. I speak Marathi and Hindi.</div></div>
     <div class="field"><div class="lbl">Your name</div><div class="input">Rahul Shinde</div></div>
     <div class="field"><div class="lbl">Phone</div><div class="input">+91 12345 67892<span class="verified">{{i:shield-check:16:ink2}} Verified</span></div></div>
   </div>
-  <div class="dock"><div class="btn p full">Post</div><p class="cap">Free. You can hide your post anytime.</p>{{gesture}}</div>
+  <div class="dock"><div class="btn p full" data-go="h-main" data-say="Sample post is ready.">Post</div><p class="cap">Free. You can hide your post anytime.</p>{{gesture}}</div>
 </section>
 
 </div>
@@ -582,188 +427,128 @@ svg.ic{display:block;flex:none}
 
 <!-- ======================= EMPLOYER ======================= -->
 <div>
-<div class="row-head"><h2>Employer · “I’m hiring”</h2><p>See people who want work, post a job in four short steps, and pay ₹100 only to see the people who already paid to book an interview.</p></div>
+<div class="row-head"><h2>Employer · Find people and post a job</h2><p>The same four tabs, with people in place of jobs. Posting takes four short steps.</p></div>
 <div class="row">
+<section class="screen" id="w-main" aria-label="15 Workers · Main jobs">{{workers:main}}</section>
+<section class="screen" id="w-skill" aria-label="16 Workers · Skilled">{{workers:skill}}</section>
 
-<!-- 08 Workers feed -->
-<section class="screen" id="e1" aria-label="08 Employer · People looking for work">
+<section class="screen tall" id="p1" aria-label="17 Post a job, step 1 of 4">
   {{status}}
-  <div class="appbar">
-    <div class="logo"><span class="mark mr">ह</span><span class="word">Hajar</span></div>
-    <div class="r"><div class="ib">{{i:bell:20:ink}}</div><div class="av">SJ</div></div>
-  </div>
-  <div class="scroll">
-    <div class="pad greet"><h1 class="t-title">People looking for work</h1><p class="t-body c2">2,140 in Beed · 316 can join today</p></div>
-    <div class="chiprow"><span class="chip on">All</span><span class="chip">Waiter</span><span class="chip">Cook</span><span class="chip">Cleaner</span><span class="chip">Helper</span><span class="chip">Driver</span></div>
-    <div class="toggle"><span class="tl">{{i:zap:18:ink}} Can join today</span><span class="sw on"><i></i></span></div>
-    <article class="wcard">
-      <div class="w-h"><span class="ava">RS</span><div class="w-id"><b>Rahul Shinde</b><span>Waiter · Cleaner</span></div><span class="meta">1h ago</span></div>
-      <div class="w-tags"><span class="tg">{{i:zap:14:ink}} Can join today</span></div>
-      <div class="w-data"><div><span>Wants</span><b>₹12,000/mo</b></div><div><span>Lives in</span><b>Peth Beed</b></div><div><span>Experience</span><b>2 years</b></div></div>
-      <p class="w-about">Worked 2 years in a hotel in Pune. I speak Marathi and Hindi.</p>
-      <div class="btn s full">Invite to interview</div>
-    </article>
-    <article class="wcard">
-      <div class="w-h"><span class="ava">IS</span><div class="w-id"><b>Imran Shaikh</b><span>Cook · Kitchen helper</span></div><span class="meta">3h ago</span></div>
-      <div class="w-tags"><span class="tg">{{i:zap:14:ink}} Can join today</span></div>
-      <div class="w-data"><div><span>Wants</span><b>₹15,000/mo</b></div><div><span>Lives in</span><b>Bashir Ganj</b></div><div><span>Experience</span><b>5 years</b></div></div>
-      <p class="w-about">Tandoor and Chinese. Worked at a dhaba on Jalna Road.</p>
-      <div class="btn s full">Invite to interview</div>
-    </article>
-  </div>
-  <nav class="tabbar">
-    <div class="tabs">
-      <div class="tab on">{{i:users:22:ink}}<span>Workers</span></div>
-      <div class="tab"><span class="tplus">{{i:plus:20:white}}</span><span>Post a job</span></div>
-      <div class="tab">{{i:briefcase:22:ink3}}<span>My jobs</span></div>
-    </div>
-    {{gesture}}
-  </nav>
-</section>
-
-<!-- 09 Post a job · 1 -->
-<section class="screen tall" id="e2" aria-label="09 Employer · Post a job, step 1 of 4">
-  {{status}}
-  <div class="appbar"><div class="l"><div class="ib">{{i:x:20:ink}}</div><span class="ttl">Post a job</span></div><span class="t-label c2">Step 1 of 4</span></div>
+  <div class="appbar"><div class="l"><div class="ib" data-go="back">{{i:x:20:ink}}</div><span class="ttl">Post a job</span></div><span class="t-label c2">Step 1 of 4</span></div>
   <div class="prog pad"><i class="on"></i><i></i><i></i><i></i></div>
   <div class="body pad">
     <h1 class="t-title">What job is this?</h1>
+    <div class="picks mt16" data-one>{{jobchips}}<span class="pk add">{{i:plus:16:ink}} Other job</span></div>
     <div class="field"><div class="lbl">Photo of the work</div>
-      <div class="upl"><img src="img/waiter-upload.jpg" alt=""><span class="plate br">{{i:camera:16:ink}} Change photo</span></div>
+      <div class="upl"><img src="img/saree-upload.jpg" alt=""><span class="plate br">{{i:camera:16:ink}} Change photo</span></div>
       <p class="help">Use a real photo of your place or the work, not a poster.</p></div>
-    <div class="field"><div class="lbl">Job</div>
-      <div class="picks"><span class="pk on">{{i:check:16:white}} Waiter</span><span class="pk">Cook</span><span class="pk">Cleaner</span><span class="pk">Kitchen helper</span><span class="pk">Shop staff</span><span class="pk">Delivery</span><span class="pk">Driver</span><span class="pk">Loading</span><span class="pk">Security guard</span><span class="pk">{{i:plus:16:ink}} Other</span></div></div>
     <div class="field"><div class="lbl">How soon do you need them?</div>
       <div class="radios">
-        <div class="rd">{{i:sun:20:ink}}<div class="tx"><b>One-day work</b><span>Pay for a single day</span></div><i class="rc"></i></div>
-        <div class="rd on">{{i:zap:20:ink}}<div class="tx"><b>Urgent</b><span>Join today or tomorrow</span></div><i class="rc on"></i></div>
+        <div class="rd on">{{i:zap:20:red}}<div class="tx"><b>Urgent</b><span>Join today or tomorrow</span></div><i class="rc on"></i></div>
+        <div class="rd">{{i:sun:20:ink}}<div class="tx"><b>One-day work</b><span>Paid the same evening</span></div><i class="rc"></i></div>
         <div class="rd">{{i:calendar-range:20:ink}}<div class="tx"><b>This week</b><span>Join within 7 days</span></div><i class="rc"></i></div>
         <div class="rd">{{i:briefcase:20:ink}}<div class="tx"><b>Regular</b><span>No rush, find the right person</span></div><i class="rc"></i></div>
       </div></div>
-    <div class="field"><div class="stepper"><div class="tx"><b>How many people?</b><span>You can change this later</span></div><div class="stp"><span class="sb">{{i:minus:18:ink}}</span><b>3</b><span class="sb">{{i:plus:18:ink}}</span></div></div></div>
+    <div class="field"><div class="stepper"><div class="tx"><b>How many people?</b><span>You can change this later</span></div><div class="stp"><span class="sb" data-step="-1">{{i:minus:18:ink}}</span><b>2</b><span class="sb" data-step="1">{{i:plus:18:ink}}</span></div></div></div>
   </div>
-  <div class="dock"><div class="btn p full">Next</div>{{gesture}}</div>
+  <div class="dock"><div class="btn p full" data-go="p2">Next</div>{{gesture}}</div>
 </section>
 
-<!-- 10 Post a job · 2 -->
-<section class="screen tall" id="e3" aria-label="10 Employer · Post a job, step 2 of 4">
+<section class="screen tall" id="p2" aria-label="18 Post a job, step 2 of 4">
   {{status}}
-  <div class="appbar"><div class="l"><div class="ib">{{i:arrow-left:20:ink}}</div><span class="ttl">Post a job</span></div><span class="t-label c2">Step 2 of 4</span></div>
+  <div class="appbar"><div class="l"><div class="ib" data-go="back">{{i:arrow-left:20:ink}}</div><span class="ttl">Post a job</span></div><span class="t-label c2">Step 2 of 4</span></div>
   <div class="prog pad"><i class="on"></i><i class="on"></i><i></i><i></i></div>
   <div class="body pad">
     <h1 class="t-title">Pay and timing</h1>
     <div class="field"><div class="lbl">Salary</div>
-      <div class="frow"><div class="input grow"><span class="pre">₹</span>12,000</div><span class="to">to</span><div class="input grow"><span class="pre">₹</span>14,000</div></div>
-      <div class="seg mt10"><span class="on">Per month</span><span>Per day</span></div></div>
-    <div class="field"><div class="lbl">Salary is paid</div><div class="picks"><span class="pk on">{{i:check:16:white}} 1st–5th of month</span><span class="pk">Every week</span><span class="pk">Same day</span></div></div>
-    <div class="field"><div class="lbl">Working hours<span>10 hours a day</span></div>
-      <div class="frow"><div class="input grow">{{i:clock:18:ink2}}10:00 AM</div><span class="to">to</span><div class="input grow">{{i:clock:18:ink2}}8:00 PM</div></div></div>
-    <div class="field"><div class="lbl">Weekly off</div><div class="wk"><span>Mon</span><span class="on">Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div>
-    <div class="field"><div class="lbl">Food</div><div class="seg"><span class="on">2 meals</span><span>1 meal</span><span>No food</span></div></div>
-    <div class="field"><div class="lbl">Stay</div><div class="seg"><span class="on">Room given</span><span>No stay</span></div></div>
+      <div class="frow"><div class="input grow"><span class="pre">₹</span>14,000</div><span class="to">to</span><div class="input grow"><span class="pre">₹</span>16,000</div></div>
+      <div class="seg mt10"><span class="on">Per month</span><span>Per day</span><span>Per piece</span></div></div>
+    <div class="field"><div class="lbl">Salary is paid</div><div class="picks" data-one><span class="pk on">1st–5th of month</span><span class="pk">Every week</span><span class="pk">Same day</span></div></div>
+    <div class="field"><div class="lbl">Shift</div><div class="seg"><span class="on">Day</span><span>Night</span><span>Changes</span></div></div>
+    <div class="field"><div class="lbl">Working hours<span>9 hours a day</span></div>
+      <div class="frow"><div class="input grow">{{i:clock:18:ink2}}11:00 AM</div><span class="to">to</span><div class="input grow">{{i:clock:18:ink2}}8:00 PM</div></div></div>
+    <div class="field"><div class="lbl">Weekly off</div><div class="wk" data-one><span class="on">Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div>
+    <div class="field"><div class="lbl">What else do you give?<span>Optional</span></div><div class="picks"><span class="pk on">Bonus on sales</span><span class="pk on">Tea and snacks</span><span class="pk">Meals</span><span class="pk">Room to stay</span><span class="pk">Petrol</span><span class="pk">Uniform</span><span class="pk">Tools</span><span class="pk">Overtime pay</span><span class="pk">PF and ESI</span></div></div>
   </div>
-  <div class="dock"><div class="btn p full">Next</div>{{gesture}}</div>
+  <div class="dock"><div class="btn p full" data-go="q">Next</div>{{gesture}}</div>
 </section>
 
-<!-- 11 Post a job · 3 -->
-<section class="screen tall" id="e4" aria-label="11 Employer · Post a job, step 3 of 4">
-  {{status}}
-  <div class="appbar"><div class="l"><div class="ib">{{i:arrow-left:20:ink}}</div><span class="ttl">Post a job</span></div><span class="t-label c2">Step 3 of 4</span></div>
-  <div class="prog pad"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
-  <div class="body pad">
-    <h1 class="t-title">What will they do?</h1>
-    <p class="t-body c2 mt6">Answer yes or no. People see exactly this before they book.</p>
-    <div class="duties">
-      <div class="du"><span>Take orders</span><div class="yn"><span class="on">Yes</span><span>No</span></div></div>
-      <div class="du"><span>Serve food</span><div class="yn"><span class="on">Yes</span><span>No</span></div></div>
-      <div class="du"><span>Clean tables</span><div class="yn"><span class="on">Yes</span><span>No</span></div></div>
-      <div class="du"><span>Wash dishes</span><div class="yn"><span>Yes</span><span class="on">No</span></div></div>
-      <div class="du"><span>Billing and cash</span><div class="yn"><span>Yes</span><span class="on">No</span></div></div>
-      <div class="du"><span>Home delivery</span><div class="yn"><span>Yes</span><span class="on">No</span></div></div>
-      <div class="addtask">{{i:plus:18:ink}} Add another task</div>
-    </div>
-    <div class="field"><div class="lbl">Anything else they should know?</div><div class="input area">Uniform is given. Families come here, so we need someone polite who speaks Marathi and Hindi.</div></div>
-    <div class="field"><div class="lbl">Who can apply</div><div class="seg"><span class="on">Anyone</span><span>Men only</span><span>Women only</span></div></div>
-    <div class="field"><div class="lbl">Age</div><div class="frow"><div class="input grow">18</div><span class="to">to</span><div class="input grow">35</div></div></div>
-    <div class="field"><div class="lbl">Experience</div><div class="seg"><span class="on">Not needed</span><span>1 year or more</span></div></div>
-  </div>
-  <div class="dock"><div class="btn p full">Next</div>{{gesture}}</div>
-</section>
+<section class="screen tall" id="q-sales" aria-label="19 Post a job, step 3 of 4">{{step3:sales}}</section>
 
-<!-- 12 Post a job · 4 -->
-<section class="screen tall" id="e5" aria-label="12 Employer · Post a job, step 4 of 4">
+<section class="screen tall" id="p4" aria-label="20 Post a job, step 4 of 4">
   {{status}}
-  <div class="appbar"><div class="l"><div class="ib">{{i:arrow-left:20:ink}}</div><span class="ttl">Post a job</span></div><span class="t-label c2">Step 4 of 4</span></div>
+  <div class="appbar"><div class="l"><div class="ib" data-go="back">{{i:arrow-left:20:ink}}</div><span class="ttl">Post a job</span></div><span class="t-label c2">Step 4 of 4</span></div>
   <div class="prog pad"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
   <div class="body pad">
     <h1 class="t-title">When can you meet them?</h1>
     <p class="t-body c2 mt6">People pick a time and pay ₹29 to book it.</p>
-    <div class="field"><div class="lbl">Days<span>4 picked</span></div>
+    <div class="field"><div class="lbl">Days<span data-count>4 picked</span></div>
       <div class="wk dd"><span class="on"><em>Tue</em>22</span><span class="on"><em>Wed</em>23</span><span class="on"><em>Thu</em>24</span><span><em>Fri</em>25</span><span class="on"><em>Sat</em>26</span><span><em>Sun</em>27</span><span><em>Mon</em>28</span></div></div>
-    <div class="field"><div class="lbl">Times<span>5 picked</span></div>
+    <div class="field"><div class="lbl">Times<span data-count>5 picked</span></div>
       <div class="tgrid"><span class="on">10 AM</span><span class="on">11 AM</span><span>12 PM</span><span class="on">1 PM</span><span>2 PM</span><span class="on">3 PM</span><span class="on">4 PM</span><span>5 PM</span></div></div>
-    <div class="field"><div class="stepper"><div class="tx"><b>People per time</b><span>1 keeps interviews short</span></div><div class="stp"><span class="sb">{{i:minus:18:ink}}</span><b>1</b><span class="sb">{{i:plus:18:ink}}</span></div></div></div>
+    <div class="field"><div class="stepper"><div class="tx"><b>People per time</b><span>1 keeps interviews short</span></div><div class="stp"><span class="sb" data-step="-1">{{i:minus:18:ink}}</span><b>1</b><span class="sb" data-step="1">{{i:plus:18:ink}}</span></div></div></div>
     <div class="private">
       <div class="pv-h">{{i:lock:20:ink}}<div><b>Shown only after someone books</b><span>People who haven’t paid never see these</span></div></div>
-      <div class="field sm"><div class="lbl">Business name</div><div class="input">Shree Sagar Family Restaurant</div></div>
+      <div class="field sm"><div class="lbl">Business name</div><div class="input">Shree Sagar Saree Shop</div></div>
       <div class="field sm"><div class="lbl">Your phone</div><div class="input">12345 67890<span class="verified">{{i:shield-check:16:ink2}} Verified</span></div></div>
       <div class="field sm"><div class="lbl">Second number<span>Optional</span></div><div class="input">12345 67891</div></div>
-      <div class="field sm"><div class="lbl">Exact address</div><div class="input area sm">Nagar Road, opposite Nagar Naka bus stop, Beed</div><div class="map">{{map:308:96}}</div></div>
+      <div class="field sm"><div class="lbl">Exact address</div><div class="input area sm">Subhash Road, next to the cloth market, Beed</div><div class="map">{{map:308:96}}</div></div>
     </div>
   </div>
-  <div class="dock"><div class="btn p full">Post job</div><p class="cap">Posting is free. You pay ₹100 only to see people who booked.</p>{{gesture}}</div>
+  <div class="dock"><div class="btn p full" data-go="mine" data-say="Sample job posted.">Post job</div><p class="cap">Posting is free. You pay ₹100 only to see people who booked.</p>{{gesture}}</div>
 </section>
 
-<!-- 13 My jobs, applicants locked -->
-<section class="screen" id="e6" aria-label="13 Employer · My jobs, applicants locked">
+</div>
+</div>
+
+<!-- ======================= MANAGE ======================= -->
+<div>
+<div class="row-head"><h2>Employer · Meet the people who booked</h2><p>The owner pays ₹100 only to see people who already paid to come.</p></div>
+<div class="row">
+
+<section class="screen tall" id="mine" aria-label="21 My jobs, names locked">
   {{status}}
   <div class="appbar"><h1 class="t-title">My jobs</h1><div class="r"><div class="av">SJ</div></div></div>
-  <div class="scroll pad">
+  <div class="body pad">
     <div class="myjob">
-      <div class="mj-h"><img src="img/waiter-thumb.jpg" alt=""><div class="grow"><b>Waiter</b><span>Urgent · posted 2 days ago</span></div>{{i:chevron-right:20:ink3}}</div>
-      <div class="mj-s"><div><b>342</b><span>views</span></div><div><b>6</b><span>booked</span></div><div><b>3</b><span>needed</span></div></div>
+      <div class="mj-h"><img src="img/saree-thumb.jpg" alt=""><div class="grow"><b>Shop salesperson</b><span>Urgent · posted 2 days ago</span></div></div>
+      <div class="mj-s"><div><b>342</b><span>views</span></div><div><b>6</b><span>booked</span></div><div><b>2</b><span>needed</span></div></div>
     </div>
-    <h2 class="t-h2 mt28">6 people booked an interview</h2>
+    <h2 class="t-h2 mt28">6 <span>people booked an interview</span></h2>
     <p class="t-body c2 mt4">Each one paid ₹29 to book a time with you.</p>
     <div class="appl">
-      <div class="ap"><div class="ap-t"><b>11:00 AM</b><span>Tue 22</span></div><div class="ap-m"><b>A•••• P••••</b><span>Waiter · 3 years</span></div>{{i:lock:18:ink3}}</div>
-      <div class="ap"><div class="ap-t"><b>1:00 PM</b><span>Tue 22</span></div><div class="ap-m"><b>R•••• S•••••</b><span>Waiter · 2 years</span></div>{{i:lock:18:ink3}}</div>
+      <div class="ap"><div class="ap-t"><b>11:00 AM</b><span>Tue 22</span></div><div class="ap-m"><b>A•••• P••••</b><span>Cloth shop · 3 years</span></div>{{i:lock:18:ink3}}</div>
+      <div class="ap"><div class="ap-t"><b>1:00 PM</b><span>Tue 22</span></div><div class="ap-m"><b>R•••• S•••••</b><span>Cloth shop · 2 years</span></div>{{i:lock:18:ink3}}</div>
       <div class="ap"><div class="ap-t"><b>4:00 PM</b><span>Tue 22</span></div><div class="ap-m"><b>S•••• K•••</b><span>New to this work</span></div>{{i:lock:18:ink3}}</div>
-      <div class="ap"><div class="ap-t"><b>10:00 AM</b><span>Wed 23</span></div><div class="ap-m"><b>I•••• S•••••</b><span>Cook · 5 years</span></div>{{i:lock:18:ink3}}</div>
-      <div class="ap more">{{i:users:18:ink2}} 2 more people</div>
+      <div class="ap more">{{i:users:18:ink2}} 3 more people</div>
     </div>
-    <div class="btn p full mt16">See all 6 · ₹100</div>
+    <div class="btn p full mt16" data-go="people">See all 6 · ₹100</div>
     <p class="cap2">One payment per job. Later bookings are included.</p>
+    <h3 class="t-h3 sh">Your other jobs</h3>
+    <div class="myjob"><div class="mj-h"><img src="img/office-thumb.jpg" alt=""><div class="grow"><b>Accountant, Tally</b><span>3 booked · 1 needed</span></div>{{i:chevron-right:20:ink3}}</div></div>
+    <div class="myjob mt10"><div class="mj-h"><img src="img/tailor-thumb.jpg" alt=""><div class="grow"><b>Tailor for blouses</b><span>1 booked · 1 needed</span></div>{{i:chevron-right:20:ink3}}</div></div>
   </div>
-  <nav class="tabbar">
-    <div class="tabs">
-      <div class="tab">{{i:users:22:ink3}}<span>Workers</span></div>
-      <div class="tab"><span class="tplus">{{i:plus:20:white}}</span><span>Post a job</span></div>
-      <div class="tab on">{{i:briefcase:22:ink}}<span>My jobs</span></div>
-    </div>
-    {{gesture}}
-  </nav>
+  {{tabbar:m}}
 </section>
 
-<!-- 14 Applicants unlocked -->
-<section class="screen" id="e7" aria-label="14 Employer · Today’s interviews (unlocked)">
+<section class="screen" id="people" aria-label="22 Today’s interviews, names open">
   {{status}}
-  <div class="appbar"><div class="l"><div class="ib">{{i:arrow-left:20:ink}}</div><span class="ttl">Waiter · interviews</span></div><span class="t-label c2">6 booked</span></div>
+  <div class="appbar"><div class="l"><div class="ib" data-go="back">{{i:arrow-left:20:ink}}</div><span class="ttl">Shop salesperson</span></div><span class="t-label c2">6 booked</span></div>
   <div class="daytabs pad"><span class="on">Today · 3</span><span>Wed 23 · 2</span><span>Sat 26 · 1</span></div>
   <div class="scroll pad">
     <div class="ti">
       <div class="tt"><b>11:00</b><span>AM</span></div>
       <div class="tc">
-        <div class="tc-h"><span class="ava sm">AP</span><div><b>Akash Pawar</b><span>24 · Waiter, 3 years · Mondha</span></div></div>
+        <div class="tc-h"><span class="ava sm">AP</span><div><b>Akash Pawar</b><span>Cloth shop · 3 years · Mondha</span></div></div>
         <div class="ask">Did Akash come?</div>
-        <div class="frow"><div class="btn s sm grow">Came</div><div class="btn s sm grow">Didn’t come</div></div>
+        <div class="frow came"><div class="btn s sm grow">Came</div><div class="btn s sm grow">Didn’t come</div></div>
       </div>
     </div>
     <div class="ti next">
       <div class="tt"><b>1:00</b><span>PM</span></div>
       <div class="tc">
-        <div class="tgrow"><span class="tg">{{i:clock:14:ink}} Next · in 40 min</span></div>
-        <div class="tc-h"><span class="ava sm">RS</span><div><b>Rahul Shinde</b><span>23 · Waiter, 2 years · Peth Beed</span></div></div>
+        <div class="tgrow"><span class="tg org">{{i:clock:14:white}} Next · in 40 min</span></div>
+        <div class="tc-h"><span class="ava sm">RS</span><div><b>Rahul Shinde</b><span>Cloth shop · 2 years · Peth Beed</span></div></div>
         <div class="ph">12345 67892</div>
         <div class="frow"><div class="btn p sm grow">{{i:phone:18:white}} Call</div><div class="btn s sm grow">{{i:message:18:ink}} Message</div></div>
       </div>
@@ -771,7 +556,7 @@ svg.ic{display:block;flex:none}
     <div class="ti">
       <div class="tt"><b>4:00</b><span>PM</span></div>
       <div class="tc">
-        <div class="tc-h"><span class="ava sm">SK</span><div><b>Sneha Kale</b><span>21 · New · Shivaji Nagar</span></div></div>
+        <div class="tc-h"><span class="ava sm">SK</span><div><b>Sneha Kale</b><span>New · Shivaji Nagar</span></div></div>
         <div class="ph">12345 67893</div>
         <div class="frow"><div class="btn s sm grow">{{i:phone:18:ink}} Call</div><div class="btn s sm grow">{{i:message:18:ink}} Message</div></div>
       </div>
@@ -785,6 +570,13 @@ svg.ic{display:block;flex:none}
 </div>
 
 <!--dev-->
+<style>
+/* preview only: rows wrap on a computer and swipe sideways on a phone */
+.board{width:auto;padding:56px;gap:88px}
+.row{flex-wrap:wrap;gap:40px}
+@media(max-width:900px){.board{padding:28px 14px;gap:56px}.row{flex-wrap:nowrap;overflow-x:auto;gap:14px;margin:0 -14px;padding:0 14px 8px;scroll-snap-type:x proximity}.screen{scroll-snap-align:center}.row-head{margin-bottom:20px}.row-head h2{font-size:28px;line-height:32px}.row-head p{font-size:16px;line-height:23px}}
+@media(max-width:420px){.screen{zoom:.88}}
+</style>
 <script>
 (function(){
   var ps=new URLSearchParams(location.search);
