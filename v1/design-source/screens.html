@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jobs v1 screens</title>
-<meta name="claude:search" content="Phone screen designs for Jobs, powered by QuickVerse, a job portal for Beed city. Choose Marathi, Hindi or English, then I need a job or I’m hiring. Home has four colour tabs: Main jobs, One day, Office and Skilled. Also job pages, free interview booking, my bookings, change or cancel, worker pages, invites, posting a job, my jobs, today’s interviews and closing a job. Some screens in Marathi. Also: job app mockups, UI board.">
+<meta name="claude:search" content="Phone screen designs for Jobs, powered by QuickVerse, a job portal for Beed city. Choose Marathi, Hindi or English, then I need a job or I’m hiring. Home has three tabs: Regular job, One time job and Skilled job, with an Indoor and Outdoor filter. Also job pages, free interview booking, my bookings, change or cancel, worker pages, invites, posting a job, my jobs, today’s interviews and closing a job. Some screens in Marathi. Also: job app mockups, UI board.">
 <!--FONTS-->
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -16,6 +16,7 @@
 html{background:#E2DFD8}
 body{font-family:'Anek Latin','Anek Devanagari',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-variant-numeric:tabular-nums}
 img{display:block}
+[hidden]{display:none!important}
 svg.ic{display:block;flex:none}
 
 /* ---------- presentation board ---------- */
@@ -27,7 +28,8 @@ svg.ic{display:block;flex:none}
 
 /* ---------- screen shell ---------- */
 .screen{width:390px;height:844px;background:var(--paper);position:relative;overflow:hidden;display:flex;flex-direction:column;flex:none}
-.screen.tall{height:auto}
+.screen.tall{height:auto;min-height:844px}
+.screen.tall .scroll{padding-bottom:20px}
 .status{height:40px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 28px;font-size:15px;font-weight:600}
 .status .sys{display:flex;gap:6px;align-items:center}
 .status.light{color:#fff}
@@ -93,9 +95,10 @@ svg.ic{display:block;flex:none}
 .top .ib,.top .av{width:40px;height:40px;border-radius:20px;font-size:14px}
 .top .ib .dot{top:6px;right:6px}
 .tabs4{display:flex;gap:6px;padding:4px 16px 8px}
-.t4{flex:1 1 0;min-width:0;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:20px;font-weight:600;white-space:nowrap}
+.t4{flex:1 1 0;min-width:0;height:54px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap}
+.t4 b{font-size:15px;line-height:20px;font-weight:600}
+.t4 i{font-style:normal;font-size:14px;line-height:18px;font-weight:500}
 .t4.g{background:#DDEBE3;color:var(--accent)} .t4.g.on{background:var(--accent);color:#fff}
-.t4.r{background:#F8E1DD;color:#A81F1F} .t4.r.on{background:var(--red);color:#fff}
 .t4.b{background:#DFE7F1;color:#1F4E8C} .t4.b.on{background:#1F4E8C;color:#fff}
 .t4.k{background:#E3DFD6;color:var(--ink)} .t4.k.on{background:var(--ink);color:#fff}
 .line{display:flex;justify-content:space-between;align-items:center;height:34px;font-size:16px;line-height:22px}
@@ -105,7 +108,48 @@ svg.ic{display:block;flex:none}
 .dock.slim{padding-top:10px}
 .dock.slim .btn{height:48px}
 
-/* job card: colour band says how soon, the person fills a tall photo, the pay is the biggest number */
+/* job seeker home: the open tab colours the top of the page and joins the list. Red and orange are kept for time */
+.hometop{flex:none;color:#fff}
+.hometop.g{background:var(--accent)} .hometop.b{background:#1F4E8C} .hometop.k{background:var(--ink)}
+.hh{height:72px;padding:0 20px 8px;display:flex;justify-content:space-between;align-items:center}
+.hh .brand span{color:rgba(255,255,255,.86)}
+.near{display:flex;align-items:center;gap:5px;height:28px;font-size:15px;line-height:20px;font-weight:500}
+.near u{text-decoration:none;white-space:nowrap}
+.hh .r{display:flex;gap:8px}
+.hh .ib,.hh .av{background:rgba(255,255,255,.17);border:0;border-radius:22px;color:#fff}
+.hh .ib .dot{background:#fff;border:0;top:6px;right:6px;width:9px;height:9px}
+.fos{display:flex;align-items:flex-end;gap:4px;padding:0 12px}
+.fo{flex:1 1 0;min-width:0;height:68px;border-radius:16px 16px 0 0;padding:10px 12px 0 14px;background:rgba(255,255,255,.15);white-space:nowrap}
+.fo b{display:block;font-size:19px;line-height:23px;font-weight:600;letter-spacing:-.015em}
+.fo span{display:flex;justify-content:space-between;align-items:baseline}
+.fo i{font-style:normal;font-size:15px;line-height:23px;font-weight:500}
+.fo.on{height:76px;padding-top:14px;background:var(--paper);color:var(--ink)}
+.inf{padding:12px 20px 10px;font-size:15px;line-height:20px;color:var(--ink2)}
+.inf b{font-size:16px;font-weight:600;color:var(--ink)}
+.flt{display:flex;gap:8px;padding:0 16px 12px}
+.flt span{height:40px;padding:0 15px 0 13px;border-radius:20px;background:var(--card);border:1px solid var(--edge);display:flex;align-items:center;gap:6px;font-size:15px;line-height:20px;font-weight:500;white-space:nowrap}
+.flt span:first-child{padding:0 18px}
+.flt .on{background:var(--ink);border-color:var(--ink);color:#fff}
+.nomatch{padding:18px 20px;font-size:16px;line-height:24px;color:var(--ink2)}
+.hcard{margin:0 16px 12px;padding:8px;display:flex;gap:12px;background:var(--card);border-radius:22px;box-shadow:0 0 0 1px var(--line)}
+.htx{flex:1;min-width:0;padding:6px 0 4px 8px;display:flex;flex-direction:column}
+.htx h3{font-size:21px;line-height:25px;font-weight:600;letter-spacing:-.015em}
+.hsub{font-size:14px;line-height:19px;color:var(--ink2);margin-top:2px}
+.hpay{padding:9px 0 10px;margin-bottom:auto}
+.hpay b{display:block;font-size:26px;line-height:30px;font-weight:700;letter-spacing:-.025em}
+.hpay span{font-size:14px;line-height:18px;color:var(--ink2)}
+.hm{display:flex;align-items:center;gap:7px;font-size:14px;line-height:22px;font-weight:500}
+.hpic{width:122px;min-height:190px;flex:none;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.hpic img{width:100%;height:110px;flex:1 1 110px;min-height:0;object-fit:cover}
+.hwhen{flex:none;padding:7px 10px 9px;background:var(--fill)}
+.hwhen span{display:block;font-size:13px;line-height:17px;font-weight:500}
+.hwhen b{display:block;font-size:20px;line-height:24px;font-weight:700;letter-spacing:-.02em}
+.hwhen.red{background:var(--red);color:#fff}
+.hwhen.org{background:#F6DFCB;color:#7A3406}
+.run{display:block;height:4px;margin-top:5px;border-radius:2px;background:rgba(255,255,255,.32);overflow:hidden}
+.run u{display:block;height:4px;border-radius:2px;background:#fff}
+
+/* card for people, bookings and an owner's own jobs: colour band says how soon, the person fills a tall photo, the pay is the biggest number */
 .jcard{margin:0 16px 12px;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
 .jband{min-height:38px;padding:6px 16px 6px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--fill);font-size:15px;line-height:20px}
 .jband b{display:flex;align-items:center;gap:7px;font-weight:600}
@@ -124,7 +168,6 @@ svg.ic{display:block;flex:none}
 .jfoot{margin:0 16px;padding:10px 0 12px;border-top:1px solid var(--line2);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:14px;line-height:20px;font-weight:500}
 .jfoot span{display:flex;align-items:center;gap:6px}
 
-/* the same card for people, bookings and an owner's own jobs */
 .face{width:88px;height:88px;border-radius:44px;background:var(--fill);display:flex;align-items:center;justify-content:center;font-size:29px;line-height:34px;font-weight:600;letter-spacing:-.01em;flex:none}
 .face.sm{width:56px;height:56px;border-radius:28px;font-size:18px;line-height:22px}
 .acts{display:flex;gap:8px;padding:0 14px 14px}
@@ -132,6 +175,7 @@ svg.ic{display:block;flex:none}
 .small{display:flex;gap:14px;align-items:center;padding:12px 14px}
 .small img{width:56px;height:56px;border-radius:12px;flex:none}
 .small b{display:block;font-size:17px;line-height:22px;font-weight:600}
+.small .end{margin-left:auto}
 .small span{font-size:14px;line-height:20px;color:var(--ink2)}
 .jcard .ask{margin:0 16px 10px}
 .none{padding-top:16px;padding-bottom:22px}
@@ -154,7 +198,7 @@ svg.ic{display:block;flex:none}
 .hero-nav{display:flex;justify-content:space-between;padding:8px 20px}
 .circ{width:44px;height:44px;border-radius:22px;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center}
 .sheet{margin-top:-28px;position:relative;background:var(--paper);border-radius:28px 28px 0 0;padding:24px 24px 28px;flex:1}
-.tagrow{display:flex}
+.tagrow{display:flex;gap:8px}
 .tag{display:flex;align-items:center;gap:6px;height:30px;padding:0 11px 0 9px;border-radius:10px;background:var(--fill);font-size:13px;line-height:18px;font-weight:600}
 .tag.grn{background:var(--accent);color:#fff}
 .tag.red{background:var(--red);color:#fff}
@@ -204,6 +248,8 @@ svg.ic{display:block;flex:none}
 .slot.on{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
 .slot.full{background:transparent;border:1px dashed var(--edge);color:var(--ink3);text-decoration:line-through}
 .promise{display:flex;gap:12px;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px;line-height:21px}
+.promise.next{margin-top:10px}
+.promise b{display:block;font-weight:600}
 .cb{width:24px;height:24px;border-radius:7px;background:var(--ink);display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
 .sum{display:flex;justify-content:space-between;align-items:center;padding:2px 2px 12px}
 .sum b{display:block;font-size:16px;line-height:21px;font-weight:600}
@@ -227,7 +273,8 @@ svg.ic{display:block;flex:none}
 .map svg{display:block;width:100%}
 .o-addr b{font-size:16px;line-height:22px;font-weight:600;display:block}
 .owner .btn.full{margin-top:14px}
-.bring b{margin-left:auto;font-weight:600}
+.bring b{margin-left:auto;font-weight:600;text-align:right}
+.bring+.bring{margin-top:8px}
 .bring{display:flex;gap:10px;align-items:center;margin-top:12px;padding:14px 16px;border-radius:16px;background:var(--fill);font-size:15px;line-height:20px;font-weight:500}
 
 /* ---------- forms ---------- */
@@ -255,6 +302,13 @@ svg.ic{display:block;flex:none}
 .upl{position:relative;border-radius:18px;overflow:hidden;height:190px}
 .upl img{width:100%;height:100%;object-fit:cover}
 .help{font-size:14px;line-height:20px;color:var(--ink3);margin-top:8px}
+.help.more{margin:12px 0 10px;color:var(--ink2)}
+.fixed{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 16px}
+.fixed .tx{flex:1}
+.fixed b{display:block;font-size:16px;line-height:21px;font-weight:600}
+.fixed .tx span{font-size:14px;line-height:19px;color:var(--ink2)}
+.fixed .lk{display:flex;align-items:center;gap:5px;font-size:14px;line-height:19px;font-weight:600}
+.wear{margin-top:10px}
 .radios{display:flex;flex-direction:column;gap:8px}
 .rd{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 16px}
 .rd .tx{flex:1}
@@ -308,6 +362,12 @@ svg.ic{display:block;flex:none}
 .tplus{width:44px;height:30px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center}
 
 
+/* ---------- a window over the page ---------- */
+.shade{position:absolute;inset:0;background:rgba(27,25,22,.55)}
+.over{position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:28px 28px 0 0;padding:28px 24px 0}
+.over .mini{background:var(--paper);margin-top:16px}
+.over .cap{font-size:14px;line-height:20px;color:var(--ink2);text-align:center;margin-top:12px}
+
 /* ---------- applicants ---------- */
 .daytabs{display:flex;gap:8px;padding-bottom:16px;flex:none}
 .daytabs span{height:38px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;font-size:14px;font-weight:500}
@@ -331,6 +391,8 @@ svg.ic{display:block;flex:none}
 .screen:lang(mr) .brand b,.screen:lang(hi) .brand b{letter-spacing:-.035em}
 .screen:lang(mr) .jpay b,.screen:lang(hi) .jpay b{letter-spacing:-.025em}
 .screen:lang(mr) .role b,.screen:lang(hi) .role b{font-size:39px;line-height:1.18}
+.screen:lang(mr) .hpay b,.screen:lang(hi) .hpay b{letter-spacing:-.025em}
+.screen:lang(mr) .hwhen b,.screen:lang(hi) .hwhen b{font-size:17px}
 .screen:lang(mr) .t-display,.screen:lang(hi) .t-display{font-size:36px;line-height:50px}
 </style>
 </head>
@@ -365,35 +427,35 @@ svg.ic{display:block;flex:none}
 
 <!-- ======================= JOB SEEKER · HOME ======================= -->
 <div>
-<div class="row-head"><h2>Job seeker · Home</h2><p>Jobs show straight away. The first tab is already open. The last screen is a tab with no work in it.</p></div>
+<div class="row-head"><h2>Job seeker · Home</h2><p>Three tabs. The open tab colours the top of the page, and red is only for time. The fourth screen has the Indoor filter on. The last one is a tab with no work in it.</p></div>
 <div class="row">
-<section class="screen" id="h-main" aria-label="Home · Main jobs">{{home:main}}</section>
-<section class="screen" id="h-day" aria-label="Home · One day">{{home:day}}</section>
-<section class="screen" id="h-office" aria-label="Home · Office">{{home:office}}</section>
-<section class="screen" id="h-skill" aria-label="Home · Skilled">{{home:skill}}</section>
+<section class="screen" id="h-main" aria-label="Home · Regular job">{{home:main}}</section>
+<section class="screen" id="h-day" aria-label="Home · One time job">{{home:day}}</section>
+<section class="screen" id="h-skill" aria-label="Home · Skilled job">{{home:skill}}</section>
+<section class="screen" id="h-in" aria-label="Home · One time job, Indoor only">{{homein:day}}</section>
 <section class="screen" id="empty" aria-label="Home · Nothing in this tab">{{empty}}</section>
 </div>
 </div>
 
 <!-- ======================= JOB SEEKER · JOB PAGE ======================= -->
 <div>
-<div class="row-head"><h2>Job seeker · Job page</h2><p>One job from each tab. The layout stays the same, so people learn it once.</p></div>
+<div class="row-head"><h2>Job seeker · Job page</h2><p>One regular job, two one time jobs and one skilled job. The layout stays the same, so people learn it once.</p></div>
 <div class="row">
 <section class="screen tall" id="d-sales" aria-label="Job page · Shop salesperson">{{detail:sales}}</section>
-<section class="screen tall" id="d-cleaning" aria-label="Job page · Hotel cleaning">{{detail:cleaning}}</section>
-<section class="screen tall" id="d-accountant" aria-label="Job page · Accountant">{{detail:accountant}}</section>
-<section class="screen tall" id="d-electrician" aria-label="Job page · Electrician">{{detail:electrician}}</section>
+<section class="screen tall" id="d-truck" aria-label="Job page · Unload a truck">{{detail:truck}}</section>
+<section class="screen tall" id="d-event" aria-label="Job page · Waiter for one event">{{detail:event}}</section>
+<section class="screen tall" id="d-mechanic" aria-label="Job page · Bike mechanic">{{detail:mechanic}}</section>
 </div>
 </div>
 
 <!-- ======================= JOB SEEKER · BOOK AND GO ======================= -->
 <div>
-<div class="row-head"><h2>Job seeker · Book and go</h2><p>Booking is free. The owner’s phone number and address open after booking. One-day work has no interview.</p></div>
+<div class="row-head"><h2>Job seeker · Book and go</h2><p>Booking is free. The owner’s phone number and address open after booking. One time jobs have no interview.</p></div>
 <div class="row">
-<section class="screen" id="b-sales" aria-label="Book interview">{{book:sales}}</section>
-<section class="screen" id="k-sales" aria-label="Interview booked">{{booked:sales}}</section>
-<section class="screen" id="b-cleaning" aria-label="Book one-day work">{{book:cleaning}}</section>
-<section class="screen" id="k-cleaning" aria-label="One-day work booked">{{booked:cleaning}}</section>
+<section class="screen tall" id="b-sales" aria-label="Book interview">{{book:sales}}</section>
+<section class="screen tall" id="k-sales" aria-label="Interview booked">{{booked:sales}}</section>
+<section class="screen" id="b-event" aria-label="Book a one time job">{{book:event}}</section>
+<section class="screen tall" id="k-event" aria-label="One time job booked">{{booked:event}}</section>
 <section class="screen tall" id="c-sales" aria-label="Change time or cancel">{{change:sales}}</section>
 </div>
 </div>
@@ -429,12 +491,11 @@ svg.ic{display:block;flex:none}
 
 <!-- ======================= EMPLOYER · FIND PEOPLE ======================= -->
 <div>
-<div class="row-head"><h2>Employer · Find people</h2><p>The same four tabs, with people in place of jobs.</p></div>
+<div class="row-head"><h2>Employer · Find people</h2><p>The same three tabs, with people in place of jobs.</p></div>
 <div class="row">
-<section class="screen" id="w-main" aria-label="Workers · Main jobs">{{workers:main}}</section>
-<section class="screen" id="w-day" aria-label="Workers · One day">{{workers:day}}</section>
-<section class="screen" id="w-office" aria-label="Workers · Office">{{workers:office}}</section>
-<section class="screen" id="w-skill" aria-label="Workers · Skilled">{{workers:skill}}</section>
+<section class="screen" id="w-main" aria-label="Workers · Regular job">{{workers:main}}</section>
+<section class="screen" id="w-day" aria-label="Workers · One time job">{{workers:day}}</section>
+<section class="screen" id="w-skill" aria-label="Workers · Skilled job">{{workers:skill}}</section>
 <section class="screen tall" id="u-rahul" aria-label="Worker page">{{person:rahul}}</section>
 <section class="screen tall" id="i-rahul" aria-label="Invite to interview">{{invite:rahul}}</section>
 <section class="screen" id="s-rahul" aria-label="Invite sent">{{sent:rahul}}</section>
@@ -452,15 +513,16 @@ svg.ic{display:block;flex:none}
   <div class="body pad">
     <h1 class="t-title">What job is this?</h1>
     <div class="picks mt16" data-one>{{jobchips}}<span class="pk add">{{i:plus:16:ink}} Other job</span></div>
+    <div class="field"><div class="lbl">What kind of job is it?</div><div class="radios">{{kinds}}</div></div>
     <div class="field"><div class="lbl">Photo of the work</div>
       <div class="upl"><img src="img/saree-upload.jpg" alt=""><span class="plate br">{{i:camera:16:ink}} Change photo</span></div>
       <p class="help">Use a real photo of your place or the work, not a poster.</p></div>
+    <div class="field"><div class="lbl">Where is the work?</div><div class="seg"><span class="on" data-io="in">Indoor</span><span data-io="out">Outdoor</span></div></div>
     <div class="field"><div class="lbl">How soon do you need them?</div>
       <div class="radios">
-        <div class="rd on">{{i:zap:20:red}}<div class="tx"><b>Urgent</b><span>Join today or tomorrow</span></div><i class="rc on"></i></div>
-        <div class="rd">{{i:sun:20:ink}}<div class="tx"><b>One-day work</b><span>Paid the same evening</span></div><i class="rc"></i></div>
+        <div class="rd on">{{i:zap:20:red}}<div class="tx"><b>Urgent</b><span>Join today or tomorrow. The red label turns off after 24 hours.</span></div><i class="rc on"></i></div>
         <div class="rd">{{i:calendar-range:20:ink}}<div class="tx"><b>This week</b><span>Join within 7 days</span></div><i class="rc"></i></div>
-        <div class="rd">{{i:briefcase:20:ink}}<div class="tx"><b>Regular</b><span>No rush, find the right person</span></div><i class="rc"></i></div>
+        <div class="rd">{{i:briefcase:20:ink}}<div class="tx"><b>No hurry</b><span>Take time to find the right person</span></div><i class="rc"></i></div>
       </div></div>
     <div class="field"><div class="stepper"><div class="tx"><b>How many people?</b><span>You can change this later</span></div><div class="stp"><span class="sb" data-step="-1">{{i:minus:18:ink}}</span><b>2</b><span class="sb" data-step="1">{{i:plus:18:ink}}</span></div></div></div>
   </div>
@@ -474,7 +536,7 @@ svg.ic{display:block;flex:none}
     <h1 class="t-title">Pay and timing</h1>
     <div class="field"><div class="lbl">Salary</div>
       <div class="frow"><div class="input grow"><span class="pre">₹</span>14,000</div><span class="to">to</span><div class="input grow"><span class="pre">₹</span>16,000</div></div>
-      <div class="seg mt10"><span class="on">Per month</span><span>Per day</span><span>Per piece</span></div></div>
+      <div class="picks mt10" data-one><span class="pk on">Per month</span><span class="pk">Per day</span><span class="pk">Per piece</span><span class="pk">For the whole job</span></div></div>
     <div class="field"><div class="lbl">Salary is paid</div><div class="picks" data-one><span class="pk on">1st–5th of month</span><span class="pk">Every week</span><span class="pk">Same day</span></div></div>
     <div class="field"><div class="lbl">Shift</div><div class="seg"><span class="on">Day</span><span>Night</span><span>Changes</span></div></div>
     <div class="field"><div class="lbl">Working hours<span>9 hours a day</span></div>
@@ -555,9 +617,11 @@ svg.ic{display:block;flex:none}
 
 <!-- ======================= SAFETY ======================= -->
 <div>
-<div class="row-head"><h2>Safety</h2><p>Opens from any job page or worker page. Owners get the same page to report a person.</p></div>
+<div class="row-head"><h2>Small pages and windows</h2><p>Report opens from a job or worker page, distance from the home page, and “Still open?” by itself 3 days after posting.</p></div>
 <div class="row">
 <section class="screen" id="r-sales" aria-label="Report this job">{{report:sales}}</section>
+<section class="screen" id="near" aria-label="Show distance from">{{near}}</section>
+<section class="screen" id="still" aria-label="Is this job still open">{{still}}</section>
 </div>
 </div>
 </div>

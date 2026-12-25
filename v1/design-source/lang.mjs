@@ -11,7 +11,7 @@ Jobs|Jobs|Jobs
 Main jobs|मुख्य कामं|मुख्य काम
 One day|एक दिवस|एक दिन
 Office|ऑफिस|ऑफिस
-Skilled|कारागीर|कारीगर
+Skilled|कुशल|कुशल
 Urgent openings|तातडीची कामं|ज़रूरी काम
 Paid the same evening|त्याच संध्याकाळी पैसे|उसी शाम पैसे
 Office and computer jobs|ऑफिस आणि कॉम्प्युटरची कामं|ऑफिस और कंप्यूटर के काम
@@ -314,7 +314,7 @@ How soon do you need them?|माणसं कधी हवीत?|लोग क
 One-day work|एक दिवसाचं काम|एक दिन का काम
 Join today or tomorrow|आज किंवा उद्या|आज या कल
 Join within 7 days|7 दिवसांत|7 दिन में
-Regular|नेहमीचं|नियमित
+Regular|नियमित|नियमित
 No rush, find the right person|घाई नाही, योग्य माणूस हवा|जल्दी नहीं, सही व्यक्ति चाहिए
 How many people?|किती माणसं?|कितने लोग?
 You can change this later|नंतर बदलता येईल|बाद में बदल सकते हैं
@@ -473,6 +473,142 @@ None of these|यापैकी नाही|इनमें से नही�
 We check every report and remove what isn’t real.|आम्ही प्रत्येक तक्रार तपासतो आणि खोटं असेल ते काढतो.|हम हर शिकायत जांचते हैं और जो झूठ हो उसे हटाते हैं।
 Send report|तक्रार पाठवा|शिकायत भेजें
 Sample report sent.|नमुना तक्रार पाठवली.|नमूना शिकायत भेजी गई।
+All jobs|सगळी कामं|सभी काम
+Everyone|सगळे|सभी लोग
+Every job in Beed|बीडमधली सगळी कामं|बीड के सभी काम
+For trained people|प्रशिक्षित लोकांसाठी|ट्रेनिंग वालों के लिए
+Barshi Road|बार्शी रोड|बार्शी रोड
+Near me|माझ्या जवळ|मेरे पास
+Where are you?|तुम्ही कुठे आहात?|आप कहां हैं?
+Show distance from|अंतर कुठून दाखवायचं?|दूरी कहां से दिखाएं?
+Nearest jobs show first.|सगळ्यात जवळची कामं आधी दिसतात.|सबसे पास के काम पहले दिखते हैं।
+Home|घर|घर
+Saved in QuickVerse|QuickVerse मध्ये सेव्ह|QuickVerse में सेव
+Where I am now|मी आत्ता आहे तिथून|अभी जहां हूं वहां से
+Uses your phone’s location|फोनचं लोकेशन वापरतो|फोन की लोकेशन लेता है
+Or choose an area|किंवा भाग निवडा|या इलाका चुनें
+No saved address? We use your phone’s location.|पत्ता सेव्ह नाही? मग आम्ही फोनचं लोकेशन वापरतो.|पता सेव नहीं है? तो हम फोन की लोकेशन लेते हैं।
+Show jobs|कामं दाखवा|काम दिखाएं
+Still open?|अजून सुरू आहे?|अभी चालू है?
+Is this job still open?|हे काम अजून सुरू आहे का?|क्या यह काम अभी चालू है?
+Yes, still open|हो, अजून सुरू आहे|हां, अभी चालू है
+No, close this job|नाही, हे काम बंद करा|नहीं, यह काम बंद करें
+If you don’t answer in 24 hours, we hide the job. You can show it again anytime.|24 तासांत उत्तर दिलं नाही तर आम्ही काम लपवतो. तुम्ही ते कधीही परत दाखवू शकता.|24 घंटे में जवाब नहीं दिया तो हम काम छिपा देते हैं। आप उसे कभी भी फिर दिखा सकते हैं।
+Thank you. We’ll ask again in 3 days.|धन्यवाद. आम्ही 3 दिवसांनी परत विचारू.|धन्यवाद। हम 3 दिन बाद फिर पूछेंगे।
+Hidden|लपवलेलं|छिपा हुआ
+Shop helper|दुकानात मदतनीस|दुकान में हेल्पर
+You didn’t answer|तुम्ही उत्तर दिलं नाही|आपने जवाब नहीं दिया
+Show again|परत दाखवा|फिर दिखाएं
+Sample job is live again.|नमुना काम परत सुरू झालं.|नमूना काम फिर चालू हो गया।
+Distances stay the same in this preview.|या नमुन्यात अंतर बदलत नाही.|इस नमूने में दूरी नहीं बदलती।
+Join today or tomorrow. The red label turns off after 24 hours.|आज किंवा उद्या या. लाल लेबल 24 तासांनी आपोआप जातं.|आज या कल आएं। लाल लेबल 24 घंटे बाद अपने आप हट जाता है।
+Receptionist|रिसेप्शनिस्ट|रिसेप्शनिस्ट
+Dental clinic|दातांचा दवाखाना|दांतों का क्लिनिक
+Answer phone calls|फोन घेणं|फोन उठाना
+Give patients a time|पेशंटना वेळ देणं|मरीज़ों को समय देना
+Clean the clinic|दवाखाना साफ करणं|क्लिनिक साफ करना
+Mornings are busy. You speak to patients all day.|सकाळी गर्दी असते. दिवसभर पेशंटशी बोलावं लागतं.|सुबह भीड़ रहती है। दिन भर मरीज़ों से बात करनी होती है।
+12th pass|बारावी पास|बारहवीं पास
+At the clinic|दवाखान्यात|क्लिनिक में
+Clinic name|दवाखान्याचं नाव|क्लिनिक का नाम
+Shubham Dental Clinic|शुभम डेंटल क्लिनिक|शुभम डेंटल क्लिनिक
+Dr. Neha Kulkarni|डॉ. नेहा कुलकर्णी|डॉ. नेहा कुलकर्णी
+Jalna Road, above the bank, Beed|जालना रोड, बँकेच्या वर, बीड|जालना रोड, बैंक के ऊपर, बीड
+Regular job|नियमित काम|नियमित काम
+One time job|एकदाचं काम|एक बार का काम
+Skilled job|कुशल काम|कुशल काम
+One time|एकदाचं|एक बार का
+job|काम|काम
+Easy to start. No special skill needed.|लगेच सुरू करता येतं. खास कौशल्य लागत नाही.|तुरंत शुरू कर सकते हैं। खास हुनर नहीं चाहिए।
+A few hours or one event. Paid the same day.|काही तासांचं किंवा एका कार्यक्रमाचं. पैसे त्याच दिवशी.|कुछ घंटे या एक कार्यक्रम। पैसे उसी दिन।
+You need training or experience.|ट्रेनिंग किंवा अनुभव लागतो.|ट्रेनिंग या अनुभव चाहिए।
+All|सगळी|सभी
+Indoor|आतमध्ये|अंदर
+Outdoor|बाहेर|बाहर
+No jobs like this right now. Tap All to see the rest.|आत्ता अशी कामं नाहीत. बाकीची पाहायला “सगळी” दाबा.|अभी ऐसे काम नहीं हैं। बाकी देखने के लिए “सभी” दबाएं।
+No one time jobs right now|आत्ता एकदाची कामं नाहीत|अभी एक बार के काम नहीं हैं
+Regular jobs near you|तुमच्या जवळची नियमित कामं|आपके पास के नियमित काम
+Urgent, time left|तातडीचं, वेळ उरला|ज़रूरी, समय बाकी
+Urgent, starts in|काम सुरू व्हायला|ज़रूरी, शुरू होने में
+Work starts|काम सुरू|काम शुरू
+Join by|जॉइन व्हा|जॉइन करें
+What kind of job is it?|हे कोणत्या प्रकारचं काम आहे?|यह किस तरह का काम है?
+A steady job. Easy to start, little or no training.|कायम चालणारं काम. लगेच सुरू करता येतं, ट्रेनिंग कमी किंवा नाही.|लगातार चलने वाला काम। तुरंत शुरू, ट्रेनिंग कम या नहीं।
+A few hours, one day or one event. Paid the same day.|काही तास, एक दिवस किंवा एक कार्यक्रम. पैसे त्याच दिवशी.|कुछ घंटे, एक दिन या एक कार्यक्रम। पैसे उसी दिन।
+They need training or experience.|ट्रेनिंग किंवा अनुभव लागतो.|ट्रेनिंग या अनुभव चाहिए।
+Where is the work?|काम कुठे आहे?|काम कहां है?
+No hurry|घाई नाही|जल्दी नहीं
+Take time to find the right person|योग्य माणूस शोधायला वेळ घ्या|सही व्यक्ति ढूंढने में समय लें
+For the whole job|पूर्ण कामाचे|पूरे काम के
+Documents|कागदपत्रं|दस्तावेज़
+Documents to bring|सोबत आणायची कागदपत्रं|साथ लाने वाले दस्तावेज़
+Every person must show it|प्रत्येकाने दाखवलंच पाहिजे|हर व्यक्ति को दिखाना होगा
+Compulsory|आवश्यक|ज़रूरी
+Need more? Choose from these.|अजून हवेत? यातून निवडा.|और चाहिए? इनमें से चुनें।
+PAN card|पॅन कार्ड|पैन कार्ड
+Marksheet|मार्कशीट|मार्कशीट
+Police check|पोलीस पडताळणी|पुलिस जांच
+Bank passbook|बँक पासबुक|बैंक पासबुक
+Passport photo|पासपोर्ट फोटो|पासपोर्ट फोटो
+They bring these when they come. No one uploads them here.|येताना ते सोबत आणतात. इथे कोणी अपलोड करत नाही.|आते समय वे साथ लाते हैं। यहां कोई अपलोड नहीं करता।
+Dress code|ड्रेस कोड|ड्रेस कोड
+They must already have this. Only people who have it can book.|हे त्यांच्याकडे आधीच असलं पाहिजे. ज्यांच्याकडे आहे तेच बुक करू शकतात.|यह उनके पास पहले से होना चाहिए। जिनके पास है वही बुक कर सकते हैं।
+You must have|तुमच्याकडे हवं|आपके पास होना चाहिए
+White shirt or kurta|पांढरा शर्ट किंवा कुर्ता|सफ़ेद शर्ट या कुर्ता
+White shirt, black trousers|पांढरा शर्ट, काळी पँट|सफ़ेद शर्ट, काली पैंट
+I have what they ask for|त्यांनी मागितलेलं माझ्याकडे आहे|उन्होंने जो मांगा है वह मेरे पास है
+Wear|घाला|पहनें
+Waiter|वेटर|वेटर
+Family restaurant|फॅमिली रेस्टॉरंट|फैमिली रेस्टोरेंट
+Tips|टिप|टिप
+You keep them|तुमचीच राहते|आपकी ही रहती है
+Lunch and dinner|दुपारचं आणि रात्रीचं जेवण|दोपहर और रात का खाना
+Take orders|ऑर्डर घेणं|ऑर्डर लेना
+Serve food|जेवण वाढणं|खाना परोसना
+Clean the tables|टेबल साफ करणं|टेबल साफ करना
+Wash dishes|भांडी धुणं|बर्तन धोना
+Cook food|स्वयंपाक करणं|खाना बनाना
+Evenings and Sundays are the busiest. We will train you.|संध्याकाळी आणि रविवारी सर्वात जास्त गर्दी असते. आम्ही शिकवू.|शाम को और रविवार को सबसे ज़्यादा भीड़ होती है। हम सिखाएंगे।
+Waiter experience|वेटरचा अनुभव|वेटर का अनुभव
+At the restaurant|रेस्टॉरंटमध्ये|रेस्टोरेंट में
+Restaurant name|रेस्टॉरंटचं नाव|रेस्टोरेंट का नाम
+Hotel Pangat|हॉटेल पंगत|होटल पंगत
+Sachin Tupe|सचिन तुपे|सचिन तुपे
+Nagar Road, near the petrol pump, Beed|नगर रोड, पेट्रोल पंपाजवळ, बीड|नगर रोड, पेट्रोल पंप के पास, बीड
+Unload a truck|ट्रक खाली करणं|ट्रक खाली करना
+Grain shop|धान्याचं दुकान|अनाज की दुकान
+Gloves|हातमोजे|दस्ताने
+Take sacks off the truck|ट्रकमधून पोती उतरवणं|ट्रक से बोरियां उतारना
+Stack them in the shop|दुकानात पोती रचणं|दुकान में बोरियां जमाना
+Drive the truck|ट्रक चालवणं|ट्रक चलाना
+There are about 200 sacks. Each one is 50 kg, and two people lift it.|साधारण 200 पोती आहेत. एक पोतं 50 किलोचं आहे, दोघं मिळून उचलतात.|करीब 200 बोरियां हैं। एक बोरी 50 किलो की है, दो लोग मिलकर उठाते हैं।
+Loading experience|हमालीचा अनुभव|लोडिंग का अनुभव
+Balaji Grain Shop|बालाजी धान्य दुकान|बालाजी अनाज दुकान
+Ramesh Bhosale|रमेश भोसले|रमेश भोसले
+Shivaji Nagar, behind the market, Beed|शिवाजी नगर, बाजाराच्या मागे, बीड|शिवाजी नगर, बाज़ार के पीछे, बीड
+Waiter for one event|एका कार्यक्रमासाठी वेटर|एक कार्यक्रम के लिए वेटर
+Wedding lawn|लग्नाचा लॉन|शादी का लॉन
+Dinner, free|रात्रीचं जेवण, मोफत|रात का खाना, मुफ्त
+Serve food to guests|पाहुण्यांना जेवण वाढणं|मेहमानों को खाना परोसना
+Fill water glasses|पाण्याचे ग्लास भरणं|पानी के गिलास भरना
+About 300 guests are coming. You stand for 5 hours.|साधारण 300 पाहुणे येणार आहेत. 5 तास उभं राहावं लागतं.|करीब 300 मेहमान आएंगे। 5 घंटे खड़े रहना होगा।
+At the lawn|लॉनवर|लॉन पर
+Lawn name|लॉनचं नाव|लॉन का नाम
+Mangal Lawns|मंगल लॉन्स|मंगल लॉन्स
+Deepak Raut|दीपक राऊत|दीपक राउत
+Bike mechanic|बाइक मेकॅनिक|बाइक मैकेनिक
+Bike garage|बाइक गॅरेज|बाइक गैराज
+Bike servicing|बाइक सर्व्हिसिंग|बाइक सर्विसिंग
+Engine repair|इंजिन दुरुस्ती|इंजन की मरम्मत
+Brake and clutch work|ब्रेक आणि क्लचचं काम|ब्रेक और क्लच का काम
+Sell spare parts|स्पेअर पार्ट विकणं|स्पेयर पार्ट बेचना
+You work on 5 or 6 bikes a day. Your clothes get oily.|रोज 5 ते 6 बाइकचं काम असतं. कपडे ऑइलने खराब होतात.|रोज़ 5 से 6 बाइक का काम होता है। कपड़े तेल से गंदे होते हैं।
+At the garage|गॅरेजमध्ये|गैराज में
+Garage name|गॅरेजचं नाव|गैराज का नाम
+Shivam Garage|शिवम गॅरेज|शिवम गैराज
+Salim Shaikh|सलीम शेख|सलीम शेख
+4 PM – 7 PM|दुपारी 4 ते संध्याकाळी 7|दोपहर 4 से शाम 7
+6 PM – 11 PM|संध्याकाळी 6 ते रात्री 11|शाम 6 से रात 11
 `;
 
 export const DICT = Object.fromEntries(LINES.trim().split('\n').map((l) => {
@@ -483,13 +619,15 @@ export const DICT = Object.fromEntries(LINES.trim().split('\n').map((l) => {
 
 // $1 keeps the matched text, #1 translates it
 export const RULES = [
-  ['Posted (\\d+)h ago', '$1 तासांपूर्वी टाकलं', '$1 घंटे पहले डाला'], ['Posted (\\d+)d ago', '$1 दिवसापूर्वी टाकलं', '$1 दिन पहले डाला'],
-  ['(\\d+)h ago', '$1 तासांपूर्वी', '$1 घंटे पहले'], ['(\\d+)d ago', '$1 दिवसापूर्वी', '$1 दिन पहले'],
+  ['Posted (\\d+)h ago', '$1 तासांपूर्वी टाकलं', '$1 घंटे पहले डाला'], ['Posted (\\d+)d ago', '$1 दिवसांपूर्वी टाकलं', '$1 दिन पहले डाला'], ['Posted (\\d+) days ago', '$1 दिवसांपूर्वी टाकलं', '$1 दिन पहले डाला'],
+  ['for (\\d+) hours', '$1 तासांचे', '$1 घंटे के'], ['(\\d+)h (\\d+)m', '$1 तास $2 मि.', '$1 घं. $2 मि.'],
+  ['(\\d+)h ago', '$1 तासांपूर्वी', '$1 घंटे पहले'], ['(\\d+)d ago', '$1 दिवसांपूर्वी', '$1 दिन पहले'],
+  ['(\\d+)h (\\d+)m left', '$1 तास $2 मि. बाकी', '$1 घं. $2 मि. बाकी'], ['([\\d.]+) km from home', 'घरापासून $1 किमी', 'घर से $1 किमी'],
   ['1 person needed', '1 जण हवा', '1 व्यक्ति चाहिए'], ['(\\d+) people needed', '$1 जण हवेत', '$1 लोग चाहिए'],
   ['(\\d+) hrs', '$1 तास', '$1 घंटे'], ['(\\d+) hours a day', 'रोज $1 तास', 'रोज $1 घंटे'], ['([\\d.]+) km', '$1 किमी', '$1 किमी'], ['(\\d+) years', '$1 वर्षं', '$1 साल'], ['(\\d–\\d) years', '$1 वर्षं', '$1 साल'], ['(\\d)\\+ years', '$1+ वर्षं', '$1+ साल'],
   ['(\\d+) AM – (\\d+) PM', 'सकाळी $1 ते संध्याकाळी $2', 'सुबह $1 से शाम $2'],
   ['(Mon|Tue|Wed|Thu|Fri|Sat|Sun), (\\d+) Dec', '#1, $2 डिसें', '#1, $2 दिसं'], ['(Mon|Tue|Wed|Thu|Fri|Sat|Sun) (\\d+)', '#1 $2', '#1 $2'],
-  ['(Today|Tomorrow|Mon|Tue|Wed|Thu|Fri|Sat|Sun), (\\d+:\\d\\d [AP]M)', '#1, $2', '#1, $2'], ['(\\d+) views', '$1 वेळा पाहिलं', '$1 बार देखा'], ['(\\d+) booked', '$1 बुकिंग', '$1 बुकिंग'], ['(\\d+) needed', '$1 हवा', '$1 चाहिए'], ['(\\d+) free', '$1 रिकाम्या', '$1 खाली'], ['(\\d+) picked', '$1 निवडले', '$1 चुने'],
+  ['(Today|Tomorrow|Mon|Tue|Wed|Thu|Fri|Sat|Sun), (\\d+:\\d\\d [AP]M)', '#1, $2', '#1, $2'], ['(\\d+) views', '$1 वेळा पाहिलं', '$1 बार देखा'], ['(\\d+) booked', '$1 बुकिंग', '$1 बुकिंग'], ['1 needed', '1 हवा', '1 चाहिए'], ['(\\d+) needed', '$1 हवेत', '$1 चाहिए'], ['(\\d+) free', '$1 रिकाम्या', '$1 खाली'], ['(\\d+) picked', '$1 निवडले', '$1 चुने'],
   ['Step (\\d) of 4', '4 पैकी $1', '4 में से $1'], ['₹([\\d,]+)/mo', '₹$1/महिना', '₹$1/महीना'], ['₹([\\d,]+)/day', '₹$1/दिवस', '₹$1/दिन'],
   ['(\\d+)(:\\d\\d)? (AM|PM)', '$1$2 $3', '$1$2 $3'], ['QV-\\d+', '$&', '$&'], ['[A-Z]{2}', '$&', '$&'],
 ];

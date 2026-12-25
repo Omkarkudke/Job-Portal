@@ -35,6 +35,7 @@ const I = {
   grid: '<rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/>',
   lock: '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
   phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  home: '<path d="M3 10.2a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10.2V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M15 21v-7a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v7"/>',
   navigation: '<path d="M3 11 22 2l-9 19-2-8-8-2z"/>',
   share: '<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/>',
   users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
@@ -47,6 +48,7 @@ const I = {
   'rotate-ccw': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
   'shield-check': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
   'id-card': '<rect width="20" height="16" x="2" y="4" rx="2"/><circle cx="8.5" cy="11" r="2.5"/><path d="M5 17c.6-1.5 2-2.3 3.5-2.3S11.4 15.5 12 17"/><path d="M15 10h4"/><path d="M15 14h3"/>',
+  shirt: '<path d="M20.4 3.5 16 2a4 4 0 0 1-8 0L3.6 3.5a2 2 0 0 0-1.3 2.2l.6 3.5a1 1 0 0 0 1 .8H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.1a1 1 0 0 0 1-.8l.6-3.5a2 2 0 0 0-1.3-2.2z"/>',
   message: '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
   eye: '<path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/>',
@@ -108,7 +110,7 @@ const PARTS = { ...J, jobchips: J.jobChips };
 const parts = (html) => html.replace(/\{\{([a-z0-9]+)(?::([a-z]+))?\}\}/g, (all, k, id) => typeof PARTS[k] === 'function' ? PARTS[k](id) : all);
 
 function draw(html) {
-  html = html.replace(/\{\{i:([a-z-]+)(?::(\d+))?(?::([a-z0-9#]+))?\}\}/g, (_, n, s, c) => icon(n, s ? +s : 20, c || 'ink'));
+  html = html.replace(/\{\{i:([a-z-]+)(?::(\d+))?(?::([a-zA-Z0-9#]+))?\}\}/g, (_, n, s, c) => icon(n, s ? +s : 20, c || 'ink'));
   html = html.replace(/\{\{status(?::([a-z]+))?(?::(\d\d)(\d\d))?\}\}/g, (_, t, h, m) => status(t || 'ink', h ? `${h}:${m}` : undefined));
   html = html.replace(/\{\{gesture\}\}/g, '<div class="gesture"><i></i></div>');
   html = html.replace(/\{\{map(?::(\d+):(\d+))?\}\}/g, (_, w, h) => map(w ? +w : 304, h ? +h : 92));
@@ -126,7 +128,7 @@ async function photos(html) {
 
 const APP_HEAD = [
   [/<title>.*?<\/title>/, '<title>Jobs</title>'],
-  [/<meta name="claude:search"[^>]*>/, '<meta name="claude:search" content="Tappable phone preview of Jobs, powered by QuickVerse, a job portal for Beed city, in Marathi, Hindi and English. Pick a language, pick I need a job or I’m hiring, then browse four colour tabs, open a job, book it, or post a job. Sample data only. Also: clickable prototype, job app demo.">'],
+  [/<meta name="claude:search"[^>]*>/, '<meta name="claude:search" content="Tappable phone preview of Jobs, powered by QuickVerse, a job portal for Beed city, in Marathi, Hindi and English. Pick a language, pick I need a job or I’m hiring, then browse three tabs: Regular job, One time job and Skilled job, open a job, book it, or post a job. Sample data only. Also: clickable prototype, job app demo.">'],
 ];
 
 // The tappable version: every screen on its own, plus the jobs the board does not show

@@ -7,6 +7,7 @@ html,body{background:var(--paper)}
 .status,.gesture{display:none}
 .scroll{overflow:visible}
 .top,.screen>.appbar{position:sticky;top:0;z-index:5;background:var(--paper)}
+.hometop{position:sticky;top:-72px;z-index:5}
 .dock,.tabbar{position:sticky;bottom:0;z-index:5}
 .dock{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
 .dock.plain{background:var(--paper);padding-bottom:env(safe-area-inset-bottom)}
@@ -18,13 +19,16 @@ html,body{background:var(--paper)}
 [role=button]:focus{outline:none}
 [role=button]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .btn.picked{background:var(--ink);border-color:var(--ink);color:#fff}
+.shade{position:fixed}
+.over{position:fixed;max-width:430px;margin:0 auto;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 .say{position:fixed;left:16px;right:16px;bottom:104px;z-index:20;max-width:360px;margin:0 auto;background:var(--ink);color:#fff;border-radius:14px;padding:13px 16px;font-size:15px;line-height:21px;text-align:center;opacity:0;visibility:hidden;transition:opacity .15s}
 .say.show{opacity:1;visibility:visible}
 html:lang(mr) .role b,html:lang(hi) .role b{font-size:clamp(33px,10vw,40px)}
-@media(max-width:379px){.pad{padding-left:18px;padding-right:18px}.t4{font-size:14px}.role b{font-size:38px;line-height:41px}.jpay b{font-size:24px}.jmain img{width:100px;height:130px}.brand.big b{font-size:64px;line-height:66px}.yn span{width:48px}}
+@media(max-width:379px){.pad{padding-left:18px;padding-right:18px}.tabs4{gap:4px;padding-left:10px;padding-right:10px}.role b{font-size:38px;line-height:41px}.jpay b{font-size:24px}.hpay b{font-size:23px}.hpic{width:118px}.hwhen{padding-left:8px;padding-right:4px}.hwhen b{font-size:18px}.screen:lang(mr) .hwhen b,.screen:lang(hi) .hwhen b,html:lang(mr) .hwhen b,html:lang(hi) .hwhen b{font-size:16px;letter-spacing:-.01em}.fos{padding:0 8px}.fo{padding-left:10px;padding-right:9px}.fo b{font-size:17px}.jmain img{width:100px;height:130px}.brand.big b{font-size:64px;line-height:66px}.yn span{width:48px}}
 @media(max-width:350px){.jmain img{width:84px;height:112px}.jpay b{font-size:21px}.jtx h3{font-size:20px}.fact{padding-left:12px;padding-right:6px}.fact b{font-size:16px;white-space:normal}.face{width:72px;height:72px;border-radius:36px;font-size:24px}.face.sm{width:56px;height:56px;border-radius:28px;font-size:18px}.tc .frow{flex-wrap:wrap}.brand span{font-size:12px;letter-spacing:-.01em}}
 @media(max-height:620px){.open{gap:28px}.lg{height:72px}.roles{height:240px}.role i{width:46px;height:46px}}
 @media(min-width:600px){html,body{background:#E2DFD8}}
+@media(max-width:349px){.hpic{width:106px}}
 @media(prefers-reduced-motion:reduce){.say{transition:none}}
 </style>
 <div class="say" role="status" aria-live="polite"></div>
@@ -89,6 +93,13 @@ html:lang(mr) .role b,html:lang(hi) .role b{font-size:clamp(33px,10vw,40px)}
     var d = el.dataset, up = el.parentNode;
     if (d.lang) { setLang(+d.lang); return go('role'); }
     if (el.classList.contains('brand')) return go('lang');
+    // Distance: one place at a time, a saved address, the phone's location or an area
+    if (d.place) $$('#near .on').forEach(function (x) { if (!up.contains(x)) x.classList.remove('on'); });
+    if (cur === 'near' && d.go === 'h-main') {
+      var at = $('#near [data-place].on');
+      if (at) $$('[data-near]').forEach(function (x) { setText(x, at.dataset.place); });
+      say('Distances stay the same in this preview.');
+    }
     if (d.set) $$('#' + d.go + ' [data-when]').forEach(function (x) { setText(x, d.set); });
     if (d.go) { go(d.go); if (d.say) say(d.say); return; }
     if (d.day || d.slot) {
@@ -98,24 +109,45 @@ html:lang(mr) .role b,html:lang(hi) .role b{font-size:clamp(33px,10vw,40px)}
       return $$({ b: 'bk', c: 'ck', i: 'is' }[s.id[0]].split('').map(function (k) { return '#' + k + '-' + id + ' [data-when]'; }).join()).forEach(function (x) { setText(x, t); });
     }
     if (d.step) { var b = $('b', up); b.textContent = Math.max(1, Math.min(50, +b.textContent + +d.step)); return; }
+    // Indoor and Outdoor: hide the other cards in this tab
+    if (up.matches('.flt')) {
+      only(el, up);
+      var list = $$('.hcard', el.closest('.screen')), seen = 0;
+      list.forEach(function (x) { x.hidden = !!d.show && x.dataset.io !== d.show; if (!x.hidden) seen++; });
+      $('.nomatch', el.closest('.screen')).hidden = seen > 0; return;
+    }
     if (el.classList.contains('sw')) return el.classList.toggle('on');
     if (el.classList.contains('rd') && up.matches('.many')) return el.classList.toggle('on');
     if (el.classList.contains('rd')) { only(el, up); $$('.rc', up).forEach(function (r) { r.classList.toggle('on', el.contains(r)); }); return; }
-    if (up.matches('.seg,.yn,.daytabs')) { if (up.matches('.daytabs')) return say(NOTE); return only(el, up); }
+    if (up.matches('.seg,.yn,.daytabs')) { if (up.matches('.daytabs')) return say(NOTE); only(el, up); if ('dress' in up.dataset) $('.wear', up.parentNode).hidden = el === up.firstChild; return; }
     if (up.matches('.came')) { $$('.btn', up).forEach(function (x) { x.classList.toggle('picked', x === el); }); return; }
     if (up.matches('.picks,.wk,.tgrid') && !el.classList.contains('add')) {
       if ('one' in up.dataset) only(el, up);
       else if (!el.classList.contains('on') && up.dataset.max && $$('.on', up).length >= +up.dataset.max) return;
       else el.classList.toggle('on');
-      if (d.job) { job = d.job; $('#p1 .upl img').src = $('#d-' + job + ' .hero img').src; }
+      if (d.job) { job = d.job; $('#p1 .upl img').src = $('#d-' + job + ' .hero img').src;
+        // The job chosen fills in its kind and place. The owner can still change both
+        $$('#p1 .rd[data-kind]').forEach(function (x) { var y = x.dataset.kind === d.kind; x.classList.toggle('on', y); $('.rc', x).classList.toggle('on', y); });
+        $$('#p1 .seg [data-io]').forEach(function (x) { x.classList.toggle('on', x.dataset.io === d.io); }); }
       var c = $('[data-count]', up.closest('.field')); if (c) setText(c, $$('.on', up).length + ' picked');
       return;
     }
-    say(NOTE);
+    say(d.say || NOTE);
   }
+  // Urgent labels count down every minute. In the real app the label turns off at zero
+  var began = Date.now();
+  setInterval(function () {
+    $$('[data-left]').forEach(function (x) {
+      var m = Math.max(1, x.dataset.left - Math.floor((Date.now() - began) / 60000));
+      var t = Math.floor(m / 60) + 'h ' + m % 60 + 'm', line = $('.run u', x.parentNode);
+      setText(x, 'bare' in x.dataset ? t : ' Urgent · ' + t + ' left');
+      if (line) line.style.width = m / 14.4 + '%';
+    });
+  }, 15000);
+
   var NOTE = 'This is a preview, so this button isn’t connected yet.';
 
-  var CAN = '[data-go],[data-lang],[data-day],[data-slot],[data-step],.brand,.rd,.seg>span,.yn>span,.daytabs>span,.picks>span,.wk>span,.tgrid>span,.btn,.ib,.circ,.av,.input,.center-link>b,.addtask,.upl .plate,.sw';
+  var CAN = '[data-go],[data-lang],[data-day],[data-slot],[data-step],.brand,.rd,.seg>span,.yn>span,.daytabs>span,.picks>span,.wk>span,.tgrid>span,.flt>span,.btn,.ib,.circ,.av,.input,.center-link>b,.addtask,.upl .plate,.sw';
   $$(CAN).forEach(function (el) { el.setAttribute('role', 'button'); el.tabIndex = 0; });
   document.addEventListener('click', function (e) { var el = e.target.closest(CAN); if (el) tap(el); });
   document.addEventListener('keydown', function (e) {
