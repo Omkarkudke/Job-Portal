@@ -1,0 +1,83 @@
+# QuickVerse Jobs service
+
+The backend for the Jobs feature. It is separate from the live QuickVerse server and has its own database.
+It makes **one** call to the live server, `GET /quickVerse/v1/customer`, to find out who is logged in. It never writes there.
+
+Java 25, Spring Boot 3.5.16, PostgreSQL 17, Flyway, Lombok, Firebase Admin 9.1.1.
+
+## Rules built in
+
+| Rule | Detail |
+|---|---|
+| Login | The normal QuickVerse login. The Jobs profile is created automatically |
+| Two sides | "I need a job" (`SEEKING`) or "I'm hiring" (`HIRING`). Switch any time with `PUT /me` |
+| Posting | Live at once, no approval. 5 posts a day and 10 open jobs per person. Beed only (25 km) |
+| Contact | Shop name, phones and address are sent only after booking, and stop after a cancel |
+| Booking | 2 at a time, not at the same time. Interviews open 3 days ahead. Closes 3 hours before |
+| Interviews | Start times from 10 AM to 5 PM, India time |
+| Misses | 2 in 30 days stops booking for 7 days. The worker can object (`/dispute`), and that miss stops counting |
+| Still open? | Asked after 3 days. No answer in 24 hours hides the job |
+| Fake jobs | 3 different people reporting a job puts it on hold until an admin decides |
+| Not allowed in text | Phone numbers (public text), 12-digit ID numbers, "men only" / "women only" |
+| Old data | Closed jobs and their bookings are deleted after 180 days |
+
+## Run on your computer
+
+Needs Java 25, Maven and an empty PostgreSQL 17 database called `jobs`. It uses a pretend login and does not contact the live server.
+
+```bash
+DB_USER=postgres DB_PASSWORD=postgres mvn spring-boot:run -Dspring-boot.run.profiles=local
+```
+
+Send the header `SessionKey: dev-919800000001` to be the person with that number. `dev-919800000009` is the admin.
+API page: http://localhost:8080/swagger-ui.html
+
+Pushes go out only when this is called (Cloud Scheduler does it in the trial):
+
+```bash
+curl -X POST http://localhost:8080/quickVerse/jobs/v1/internal/dispatch
+```
+
+## Tests
+
+```bash
+mvn test
+```
+
+They start their own PostgreSQL 17 and a stand-in for the live server.
+
+## Settings for the trial (`SPRING_PROFILES_ACTIVE=trial`)
+
+The service refuses to start if one of the first six is missing or unsafe.
+
+| Name | Meaning |
+|---|---|
+| `DB_URL`, `DB_USER`, `DB_PASSWORD` | Database. Keep the password in Secret Manager |
+| `LIVE_BASE_URL` | Address of the live server, without a path |
+| `LIVE_ALLOW_HTTP` | `true` allows plain http. Works only with the `trial` profile. **Login keys then travel unencrypted. Do not use for a public launch** |
+| `JOBS_PHOTO_BUCKET` | Private Cloud Storage bucket |
+| `JOBS_INTERNAL_AUDIENCE`, `JOBS_INTERNAL_SERVICE_ACCOUNT` | Cloud Scheduler identity |
+| `JOBS_ADMIN_PHONES` | Admins, comma separated, format `91XXXXXXXXXX` |
+| `JOBS_ENABLED` | `false` stops new posts and bookings |
+| `JOBS_NOTICE_VERSION` | Change it when the privacy notice changes |
+
+## API (`/quickVerse/jobs/v1`)
+
+| Area | Calls |
+|---|---|
+| Start | `GET /config`, `GET /me`, `POST /me/start`, `PUT /me`, `DELETE /me`, `GET /me/export` |
+| Devices | `POST /devices`, `DELETE /devices/{deviceId}` |
+| Find work | `GET /jobs?kind=REGULAR&indoor&lat&lng&page&size`, `GET /jobs/counts`, `GET /jobs/{id}` |
+| Book | `POST /jobs/{id}/bookings`, `GET /bookings`, `GET /bookings/{id}`, `PUT /bookings/{id}/slot`, `POST /bookings/{id}/cancel`, `/outcome`, `/dispute` |
+| Hire | `POST` `GET /employer/jobs`, `GET` `PUT /employer/jobs/{id}`, `POST /employer/jobs/{id}/slots`, `/still-open`, `/show`, `/hide`, `/close`, `GET /employer/jobs/{id}/bookings`, `POST /employer/bookings/{id}/attendance`, `/cancel`, `POST /photos` |
+| Report | `POST /reports` |
+| Admin | `GET /admin/jobs`, `GET /admin/reports`, `POST /admin/reports/{id}/resolve`, `/admin/jobs/{id}/remove`, `/restore`, `/admin/users/{id}/block`, `/unblock` |
+| Cloud Scheduler | `POST /internal/dispatch` (every minute), `POST /internal/housekeeping` (every hour) |
+
+Errors have the same shape as the live server. Codes are in `JobsErrorEnum`. Only 1042 and 1047 mean "log the person out".
+
+Pushes hold one `data` key with a JSON string: `type`, `jobId`, `bookingId`, `dedupeKey`. The app should ignore a `dedupeKey` it has already seen.
+
+## Minimum wage warning
+
+Off until a rate is loaded. Add a row to `minimum_wage_rate` only after the labour office confirms Beed's zone and the dates.
