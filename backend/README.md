@@ -46,6 +46,18 @@ mvn test
 
 They start their own PostgreSQL 17 and a stand-in for the live server.
 
+## Put it online for the trial
+
+`setup-google-cloud.sh` makes the database, photo storage, permissions, server and timers in one Google Cloud project (Mumbai). Run it in Google Cloud Shell. If it stops halfway, run it again.
+
+```bash
+bash backend/setup-google-cloud.sh PROJECT_ID LIVE_SERVER_ADDRESS ADMIN_PHONE
+```
+
+To stop all costs, delete the Google Cloud project. This also deletes the data.
+
+Phone notifications need Firebase in the same project, and the role `roles/firebasecloudmessaging.admin` for the `jobs-run` account. Without them everything else works.
+
 ## Settings for the trial (`SPRING_PROFILES_ACTIVE=trial`)
 
 The service refuses to start if one of the first six is missing or unsafe.
@@ -55,6 +67,7 @@ The service refuses to start if one of the first six is missing or unsafe.
 | `DB_URL`, `DB_USER`, `DB_PASSWORD` | Database. Keep the password in Secret Manager |
 | `LIVE_BASE_URL` | Address of the live server, without a path |
 | `LIVE_ALLOW_HTTP` | `true` allows plain http. Works only with the `trial` profile. **Login keys then travel unencrypted. Do not use for a public launch** |
+| `GOOGLE_CLOUD_PROJECT` | Project ID |
 | `JOBS_PHOTO_BUCKET` | Private Cloud Storage bucket |
 | `JOBS_INTERNAL_AUDIENCE`, `JOBS_INTERNAL_SERVICE_ACCOUNT` | Cloud Scheduler identity |
 | `JOBS_ADMIN_PHONES` | Admins, comma separated, format `91XXXXXXXXXX` |
