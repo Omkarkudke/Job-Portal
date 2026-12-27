@@ -49,6 +49,9 @@ class LoginTest extends TestSupport {
         assertThat(LIVE_CALLS).hasValue(1);
         get(key, "/bookings").expect(200); // shows phone numbers, so it needs a fresher check
         assertThat(LIVE_CALLS).hasValue(2);
+        clock.now = clock.now.plus(Duration.ofMinutes(2));
+        get(key, "/me/export").expect(200);
+        assertThat(LIVE_CALLS).hasValue(3);
     }
 
     @Test
@@ -79,6 +82,10 @@ class LoginTest extends TestSupport {
         String key = person("SEEKING");
         get(key, "/admin/reports").error(403, "2006");
         post(key, "/admin/users/" + UUID.randomUUID() + "/block", Map.of("reason", "x")).error(403, "2006");
+        for (String trick : java.util.List.of("/%61dmin/reports", ";x/admin/reports", "/admin;x/reports", "/%61dmin/jobs")) {
+            assertThat(get(key, trick).status()).as(trick).isEqualTo(403);
+        }
+        post(key, "/%61dmin/users/" + UUID.randomUUID() + "/block", Map.of("reason", "x")).error(403, "2006");
         get("ok-919800000009", "/admin/reports").expect(200);
         post(key, "/internal/dispatch", null).error(403, "2006");
         post(null, "/internal/housekeeping", null).error(403, "2006");
