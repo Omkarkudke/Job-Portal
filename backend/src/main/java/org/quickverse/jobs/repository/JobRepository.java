@@ -21,6 +21,14 @@ public interface JobRepository extends JpaRepository<Job, UUID> {
     @Query("select j from Job j where j.id = :id")
     Optional<Job> lock(UUID id);
 
+    /**
+     * For a new booking only. Many people can hold this at once, so they don't wait for each other, but lock() waits for
+     * them and they wait for lock(). The time itself is locked with InterviewSlotRepository.lock.
+     */
+    @Lock(LockModeType.PESSIMISTIC_READ)
+    @Query("select j from Job j where j.id = :id")
+    Optional<Job> lockForBooking(UUID id);
+
     Optional<Job> findByEmployerIdAndClientRef(UUID employerId, String clientRef);
 
     /** Without the emptied jobs of someone who deleted their profile and came back. */

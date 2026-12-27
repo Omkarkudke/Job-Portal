@@ -53,7 +53,7 @@ public class BookingService {
         if (users.pausedUntil(caller.id()) != null) {
             throw JobsErrorEnum.BOOKING_PAUSED.toException();
         }
-        Job job = jobs.lock(jobId).filter(j -> j.getStatus() == Job.Status.LIVE)
+        Job job = jobs.lockForBooking(jobId).filter(j -> j.getStatus() == Job.Status.LIVE)
                 .orElseThrow(JobsErrorEnum.JOB_NOT_FOUND::toException);
         if (job.getEmployerId().equals(caller.id())) {
             throw JobsErrorEnum.OWN_JOB.toException();
@@ -236,7 +236,7 @@ public class BookingService {
     }
 
     private InterviewSlot freeSlot(Job job, UUID slotId) {
-        InterviewSlot slot = slots.findById(slotId).filter(s -> s.getJobId().equals(job.getId()))
+        InterviewSlot slot = slots.lock(slotId).filter(s -> s.getJobId().equals(job.getId()))
                 .orElseThrow(JobsErrorEnum.TOO_LATE::toException);
         if (!jobService.bookable(job, slot.getStartsAt())) {
             throw JobsErrorEnum.TOO_LATE.toException();

@@ -7,6 +7,7 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.Callable;
 import java.util.concurrent.Executors;
 
@@ -94,6 +95,26 @@ class BookingTest extends TestSupport {
             }
             return result;
         }
+    }
+
+    /** Bookings no longer wait for each other, so closing must still wait for them and leave nobody behind. */
+    @Test
+    void bookingWhileTheOwnerClosesLeavesNobodyBehind() throws Exception {
+        for (int round = 0; round < 5; round++) {
+            String employer = person("HIRING");
+            Reply job = post(employer, "/employer/jobs", regular()).expect(201);
+            List<Callable<Integer>> calls = new ArrayList<>();
+            for (int i = 0; i < 12; i++) {
+                String worker = person("SEEKING");
+                int time = i % 2;
+                calls.add(() -> book(worker, job, time).status());
+            }
+            calls.add(6, () -> post(employer, "/employer/jobs/" + job.str("id") + "/close", Map.of("hired", List.of())).status());
+            assertThat(together(calls)).isSubsetOf(200, 201, 404, 409);
+            assertThat(jdbc.sql("SELECT count(*) FROM booking WHERE status = 'BOOKED' AND job_id = ?")
+                    .param(UUID.fromString(job.str("id"))).query(Integer.class).single()).isZero();
+        }
+        assertThat(jdbc.sql("SELECT count(*) FROM interview_slot WHERE booked_count <> 0").query(Integer.class).single()).isZero();
     }
 
     @Test
