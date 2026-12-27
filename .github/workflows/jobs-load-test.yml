@@ -44,12 +44,14 @@ jobs:
       - name: 500 people
         run: |
           read_result() {
-            until gcloud storage cat "gs://$PROJECT-job-photos/load-test-result.txt" 2>/tmp/why; do sleep 5; done
+            until gcloud storage cat "gs://$PROJECT-job-photos/load-test-result.txt" 2>/tmp/now; do
+              (date +%T; tail -2 /tmp/now) >> /tmp/why; sleep 3
+            done
           }
           read_result & reader=$!
           ok=0
           gcloud run jobs execute jobs-load-test --region="$REGION" --project="$PROJECT" --wait || ok=1
-          kill $reader 2>/dev/null && { echo "No result file:"; tail -3 /tmp/why; }
+          kill $reader 2>/dev/null && { echo "No result file:"; grep -v '^gs' /tmp/why | sort | uniq -c | tail -40; }
           exit $ok
       - name: Delete the temporary job
         if: always()

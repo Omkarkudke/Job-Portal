@@ -344,25 +344,34 @@ const CHECKS = {
   'jobs in the database': 'SELECT count(*) FROM job',
 };
 
-// GitHub may not read Google's logs, so it picks the result up from a file. The file is there for one minute only.
+// GitHub may not read Google's logs, so it picks the result up from a file. The file is there for 90 seconds only.
 const handOver = async () => {
   if (!process.env.RESULT_BUCKET) return;
-  const { access_token } = await (
-    await fetch('http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token', {
-      headers: { 'Metadata-Flavor': 'Google' },
-    })
-  ).json();
-  const headers = { Authorization: 'Bearer ' + access_token };
-  const api = 'https://storage.googleapis.com';
-  const bucket = process.env.RESULT_BUCKET;
-  const up = await fetch(`${api}/upload/storage/v1/b/${bucket}/o?uploadType=media&name=load-test-result.txt`, {
-    method: 'POST',
-    headers: { ...headers, 'content-type': 'text/plain' },
-    body: lines.join('\n') + '\n',
-  });
-  console.log('result file', up.status);
-  await sleep(60000);
-  await fetch(`${api}/storage/v1/b/${bucket}/o/load-test-result.txt`, { method: 'DELETE', headers });
+  const token = 'http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token';
+  const file = `storage/v1/b/${process.env.RESULT_BUCKET}/o`;
+  let headers;
+  for (let i = 1; ; i++) {
+    try {
+      const { access_token } = await (await fetch(token, { headers: { 'Metadata-Flavor': 'Google' } })).json();
+      headers = { Authorization: 'Bearer ' + access_token };
+      const up = await fetch(
+        `https://storage.googleapis.com/upload/${file}?uploadType=media&name=load-test-result.txt`,
+        {
+          method: 'POST',
+          headers: { ...headers, 'content-type': 'text/plain' },
+          body: lines.join('\n') + '\n',
+        },
+      );
+      if (!up.ok) throw new Error('answer ' + up.status);
+      break;
+    } catch (e) {
+      console.log('result file: ' + e.message);
+      if (i === 10) process.exit(3); // 3 = the test ran, but the result could not be handed over
+      await sleep(3000);
+    }
+  }
+  await sleep(90000);
+  await fetch(`https://storage.googleapis.com/${file}/load-test-result.txt`, { method: 'DELETE', headers });
 };
 
 const ready = async (port) => {
