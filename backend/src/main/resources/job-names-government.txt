@@ -749,7 +749,6 @@ Drilling operator
 Driver auto rickshaw
 Driver personal chauffer
 Driver road test
-Driver truck
 Driving assistant
 Drop forging machine setter
 Drugs and acids chemical engineer
@@ -767,7 +766,7 @@ Dye automation operator
 Dyed- yarn operator
 Dyeing and bleaching master
 Dyeing machine operator
-Dyer garment
+Garment dyer
 E-waste collector
 EOT crane operator
 Earth moving machinery mechanic
