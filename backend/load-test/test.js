@@ -8,6 +8,11 @@
 const http = require('http');
 const fs = require('fs');
 const { Client } = require('pg');
+const lines = [];
+const say = (...a) => {
+  console.log(...a);
+  lines.push(a.join(' '));
+};
 const SHARED = process.env.SHARED || '/shared';
 const DATABASE = 'jobs_loadtest'; // never change this to a database with real data
 
@@ -213,7 +218,7 @@ const P = {
     const a = await all((i) =>
       call(phone(3, i), 'POST', '/jobs/' + r.j.id + '/bookings', { slotId: r.j.slots[0].id }, 'book the same time'),
     );
-    console.log(
+    say(
       '   got a place:',
       a.filter((x) => x.s == 201).length,
       'of 20 places; told "full":',
@@ -235,11 +240,11 @@ const P = {
       await call(w, 'GET', '/jobs/' + r.j.id, null, 'job page');
       return call(w, 'POST', '/jobs/' + r.j.id + '/bookings', { slotId: r.j.slots[i % 45].id }, 'book');
     });
-    console.log('   booked:', a.filter((x) => x.s == 201).length, 'of', N);
+    say('   booked:', a.filter((x) => x.s == 201).length, 'of', N);
     phase = '500 for one job, after';
     for (let i = 0; i < 5; i++) {
       const p = await call(o, 'GET', '/employer/jobs/' + r.j.id + '/bookings', null, 'owner opens the list');
-      if (!i) console.log('   people in the list:', p.j.length);
+      if (!i) say('   people in the list:', p.j.length);
     }
     await Promise.all(
       Array.from({ length: 100 }, (_, i) => call(phone(4, i), 'GET', '/jobs/' + r.j.id, null, 'job page')),
@@ -294,14 +299,25 @@ const P = {
 };
 
 // ---------- Database ----------
+const connect = async (database) => {
+  for (let i = 1; ; i++) {
+    const c = new Client({
+      host: process.env.DB_HOST,
+      user: process.env.DB_USER,
+      password: process.env.DB_PASSWORD,
+      database,
+    });
+    try {
+      await c.connect();
+      return c;
+    } catch (e) {
+      if (i === 20) throw e; // the connection to the database can need a few seconds at the start
+      await sleep(1500);
+    }
+  }
+};
 const db = async (database, f) => {
-  const c = new Client({
-    host: process.env.DB_HOST,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database,
-  });
-  await c.connect();
+  const c = await connect(database);
   try {
     return await f(c);
   } finally {
@@ -317,6 +333,27 @@ const CHECKS = {
     "SELECT count(*) FROM (SELECT 1 FROM booking WHERE status = 'BOOKED' GROUP BY worker_id HAVING count(*) > 2) x",
   'bookings in the database': "SELECT count(*) FROM booking WHERE status = 'BOOKED'",
   'jobs in the database': 'SELECT count(*) FROM job',
+};
+
+// GitHub may not read Google's logs, so it picks the result up from a file. The file is there for one minute only.
+const handOver = async () => {
+  if (!process.env.RESULT_BUCKET) return;
+  const { access_token } = await (
+    await fetch('http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token', {
+      headers: { 'Metadata-Flavor': 'Google' },
+    })
+  ).json();
+  const headers = { Authorization: 'Bearer ' + access_token };
+  const api = 'https://storage.googleapis.com';
+  const bucket = process.env.RESULT_BUCKET;
+  const up = await fetch(`${api}/upload/storage/v1/b/${bucket}/o?uploadType=media&name=load-test-result.txt`, {
+    method: 'POST',
+    headers: { ...headers, 'content-type': 'text/plain' },
+    body: lines.join('\n') + '\n',
+  });
+  console.log('result file', up.status);
+  await sleep(60000);
+  await fetch(`${api}/storage/v1/b/${bucket}/o/load-test-result.txt`, { method: 'DELETE', headers });
 };
 
 const ready = async (port) => {
@@ -340,52 +377,54 @@ const ready = async (port) => {
   try {
     await dropDatabase();
     await db('postgres', (c) => c.query(`CREATE DATABASE ${DATABASE}`));
+    fs.chmodSync(SHARED, 0o777); // the server is not root
     fs.writeFileSync(SHARED + '/ready', '');
     await Promise.all(ports.map(ready));
-    console.log('both copies are running');
+    say('both copies are running');
     for (const p of ['post', 'find', 'one', 'apply', 'steady']) {
       phase = p;
       const t = Date.now();
       await P[p]();
-      console.log(`== ${p} took ${((Date.now() - t) / 1000).toFixed(1)} s, longest line ${maxLine}`);
+      say(`== ${p} took ${((Date.now() - t) / 1000).toFixed(1)} s, longest line ${maxLine}`);
       maxLine = 0;
     }
     for (const [k, v] of Object.entries(stats)) {
       v.ms.sort((a, b) => a - b);
       const q = (x) => Math.round(v.ms[Math.min(v.ms.length - 1, Math.floor(v.ms.length * x))]);
-      console.log(
+      say(
         `${k.padEnd(46)} count ${v.ms.length} | half ${q(0.5)} | 95% ${q(0.95)} | worst ${q(1)} ms | ${JSON.stringify(v.codes)}`,
       );
     }
     for (const [k, sql] of Object.entries(CHECKS)) {
       const n = +(await db(DATABASE, (c) => c.query(sql))).rows[0].count;
-      console.log(k + ' = ' + n);
+      say(k + ' = ' + n);
       if (k.includes('must be 0') && n) failed = true;
     }
-    console.log('login questions answered by the pretend server = ' + asked);
+    say('login questions answered by the pretend server = ' + asked);
   } catch (e) {
-    console.log('FAILED: ' + e.message);
+    say('FAILED: ' + e.message);
     failed = true;
   } finally {
     fs.writeFileSync(SHARED + '/done', '');
     await sleep(8000);
     for (const p of ports) {
       try {
-        console.log(
+        say(
           `copy ${p}: ${fs.readFileSync(`${SHARED}/memory-${p}`, 'utf8').trim()}, errors in log ${(fs.readFileSync(`${SHARED}/log-${p}`, 'utf8').match(/ ERROR /g) || []).length}`,
         );
       } catch {
-        console.log('copy ' + p + ': no numbers');
+        say('copy ' + p + ': no numbers');
       }
     }
     try {
       await dropDatabase();
-      console.log('test database deleted');
+      say('test database deleted');
     } catch (e) {
-      console.log('TEST DATABASE NOT DELETED: ' + e.message);
+      say('TEST DATABASE NOT DELETED: ' + e.message);
       failed = true;
     }
-    console.log(failed ? 'RESULT: PROBLEM' : 'RESULT: OK');
+    say(failed ? 'RESULT: PROBLEM' : 'RESULT: OK');
+    await handOver();
     process.exit(failed ? 1 : 0);
   }
 })();

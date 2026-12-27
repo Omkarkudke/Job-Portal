@@ -33,6 +33,7 @@ people = {
              '&& printenv TEST_JS > test.js && node test.js'],
     'resources': {'limits': {'cpu': '2', 'memory': '1Gi'}}, 'volumeMounts': shared,
     'env': env(SHARED='/shared', SECS='30', DB_USER='jobs_app', DB_HOST=f'/cloudsql/{database}',
+               RESULT_BUCKET=f'{project}-job-photos',
                TEST_JS=(here / 'test.js').read_text()),
 }
 task = {

@@ -42,13 +42,15 @@ jobs:
           python3 backend/load-test/job.py > /tmp/job.json
           gcloud run jobs replace /tmp/job.json --region="$REGION" --quiet
       - name: 500 people
-        run: gcloud run jobs execute jobs-load-test --region="$REGION" --project="$PROJECT" --wait
-      - name: Result
-        if: always()
         run: |
-          sleep 20
-          gcloud logging read 'resource.type="cloud_run_job" AND resource.labels.job_name="jobs-load-test"' \
-            --project="$PROJECT" --freshness=30m --order=asc --limit=300 --format='value(textPayload)'
+          read_result() {
+            until gcloud storage cat "gs://$PROJECT-job-photos/load-test-result.txt" 2>/tmp/why; do sleep 5; done
+          }
+          read_result & reader=$!
+          ok=0
+          gcloud run jobs execute jobs-load-test --region="$REGION" --project="$PROJECT" --wait || ok=1
+          kill $reader 2>/dev/null && { echo "No result file:"; tail -3 /tmp/why; }
+          exit $ok
       - name: Delete the temporary job
         if: always()
         run: gcloud run jobs delete jobs-load-test --region="$REGION" --project="$PROJECT" --quiet
