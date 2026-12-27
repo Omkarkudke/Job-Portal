@@ -56,6 +56,12 @@ They start their own PostgreSQL 17 and a stand-in for the live server.
 bash backend/setup-google-cloud.sh PROJECT_ID LIVE_SERVER_ADDRESS ADMIN_PHONE
 ```
 
+After that, run this once. GitHub then tests and updates the server after every change on the `jobs-trial` branch (`.github/workflows/jobs-server.yml`). If a test fails, the old version stays online.
+
+```bash
+bash backend/setup-auto-deploy.sh PROJECT_ID
+```
+
 To stop all costs, delete the Google Cloud project. This also deletes the data.
 
 Phone notifications need Firebase in the same project, and the role `roles/firebasecloudmessaging.admin` for the `jobs-run` account. Without them everything else works.
