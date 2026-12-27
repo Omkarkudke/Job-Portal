@@ -52,7 +52,9 @@ They start their own PostgreSQL 17 and a stand-in for the live server.
 
 ## Size
 
-Set for 2 copies with 1 processor and 1 GB each, and a small database (`setup-google-cloud.sh`). Tested on a local copy with these limits: 500 people in normal use get answers in under 0.1 s. When all 500 press a button in the same second, they wait 1 to 8 s and nobody is refused. More copies need a bigger database, because each copy uses 5 connections.
+Set for 2 copies with 1 processor and 1 GB each, and a small database (`setup-google-cloud.sh`). Tested on Google Cloud with these limits and 500 people: in normal use, answers take under 0.2 s. When all 500 press a button in the same second, they wait 1 to 11 s and nobody is refused. More copies need a bigger database, because each copy uses 5 connections.
+
+To repeat the test, change a file in `load-test/` and push to `jobs-trial`. A temporary Cloud Run job starts two copies of the version that is online and 500 pretend people, in a separate database. It never calls the QuickVerse server, and the job and the database are deleted at the end. The trial shares the same database machine, so it can be slow for a few minutes. Not covered: Google's own entrance, starting more copies, photos and notifications.
 
 ## Put it online for the trial
 
