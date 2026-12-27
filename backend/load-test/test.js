@@ -299,15 +299,24 @@ const P = {
 };
 
 // ---------- Database ----------
+let google; // how to reach the database in Google Cloud. DB_HOST is only for a computer.
+const address = async () => {
+  if (process.env.DB_HOST) return { host: process.env.DB_HOST };
+  if (!google) {
+    const { Connector } = require('@google-cloud/cloud-sql-connector');
+    google = await new Connector().getOptions({ instanceConnectionName: process.env.DB_INSTANCE, ipType: 'PUBLIC' });
+  }
+  return google;
+};
 const connect = async (database) => {
   for (let i = 1; ; i++) {
-    const c = new Client({
-      host: process.env.DB_HOST,
-      user: process.env.DB_USER,
-      password: process.env.DB_PASSWORD,
-      database,
-    });
     try {
+      const c = new Client({
+        ...(await address()),
+        user: process.env.DB_USER,
+        password: process.env.DB_PASSWORD,
+        database,
+      });
       await c.connect();
       return c;
     } catch (e) {

@@ -30,9 +30,10 @@ def server(port):
 people = {
     'name': 'people', 'image': 'docker.io/library/node:24-slim', 'command': ['sh', '-c'],
     'args': ['cd /tmp && npm install --silent --no-audit --no-fund --ignore-scripts pg@8.23.1 '
+             '@google-cloud/cloud-sql-connector@1.13.2 '
              '&& printenv TEST_JS > test.js && node test.js'],
     'resources': {'limits': {'cpu': '2', 'memory': '1Gi'}}, 'volumeMounts': shared,
-    'env': env(SHARED='/shared', SECS='30', DB_USER='jobs_app', DB_HOST=f'/cloudsql/{database}',
+    'env': env(SHARED='/shared', SECS='30', DB_USER='jobs_app', DB_INSTANCE=database,
                RESULT_BUCKET=f'{project}-job-photos',
                TEST_JS=(here / 'test.js').read_text()),
 }
@@ -44,7 +45,6 @@ task = {
 print(json.dumps({
     'apiVersion': 'run.googleapis.com/v1', 'kind': 'Job', 'metadata': {'name': 'jobs-load-test'},
     'spec': {'template': {
-        'metadata': {'annotations': {'run.googleapis.com/cloudsql-instances': database,
-                                     'run.googleapis.com/execution-environment': 'gen2'}},
+        'metadata': {'annotations': {'run.googleapis.com/execution-environment': 'gen2'}},
         'spec': {'taskCount': 1, 'template': {'spec': task}}}},
 }, indent=1))
