@@ -58,7 +58,9 @@ const send = (j, i) => {
     { port: ports[i], path: j.q.url, method: j.q.method, headers: j.q.headers, agent: serverAgent },
     (a) => {
       j.r.writeHead(a.statusCode, a.headers);
-      a.pipe(j.r);
+      // Not pipe(): it stops reading when the phone gave up, and then this place in the copy is never free again
+      a.on('data', (d) => j.r.destroyed || j.r.write(d));
+      a.on('end', () => j.r.destroyed || j.r.end());
       a.on('end', end);
       a.on('close', end);
     },
