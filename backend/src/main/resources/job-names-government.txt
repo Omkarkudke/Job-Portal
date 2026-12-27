@@ -1,0 +1,2984 @@
+# National Classification of Occupations 2015 (Government of India, Directorate General of Employment)
+# Group names, "Other" entries, legislators and armed forces are left out.
+AC specialist
+ASHA worker
+Abrasive coated cloth and papermaker
+Abrasive mixer
+Abrasive wheel moulder
+Access controls installation technician
+Accessory fitter
+Account executive
+Accounts clerk
+Accounts executive
+Acid concentrator
+Acid plant operator
+Acoustical insulator
+Acrobat
+Actor and actress
+Actuary
+Adaptive metallurgists
+Addressing machine operator
+Administrative tribunal chairman
+Administrative tribunal member
+Advanced
+Advertisement writer
+Advertising and promotion manager
+Advertising executive
+Advertising operations co-ordinator
+Advertising sales agent
+Advocate
+Advocate general
+Aerated water filler
+Aerial photographer
+Aerial planting and cultivation manager
+Aerial ropeway operator
+Aerodrome control tower operator
+Aerodrome officer
+Aeronautical engineering technician
+Aeronautical mechanical engineer
+Agarbatti maker
+Agricultural engineer
+Agricultural farm general manager
+Agricultural farm manager
+Agriculture engineering technician
+Agriculture extension executive
+Agriculture extension service provider
+Agriculture field officer
+Agriculture fieldman
+Agriculture labourer
+Agronomist
+Air compressor operator
+Air crew member
+Air hostess
+Air service flight operation officer
+Air service traffic controller
+Air service traffic officer
+Air traffic controller specialist
+Air-conditioning mechanical engineer
+Aircraft cargo handling supervisor
+Aircraft check navigator
+Aircraft chief navigator
+Aircraft chief pilot
+Aircraft electrician
+Aircraft engine tester
+Aircraft navigator
+Aircraft radio operator
+Airframe erector
+Airport engineer
+Alcohol technologist
+Algologist
+Alignment and balancing fitter levelling
+Allergy specialist
+Ammonia compressor attendant
+Ammonia operator
+Ammonia plant operator
+Ampoule machine
+Ampoules optical examiner
+Anaesthesia technician
+Anaesthetist
+Analyst
+Analytical chemist
+Analytics
+Anganwadi worker
+Animal genetist
+Animal keeper
+Animal nutritionist
+Animal pathologist
+Animal trainer
+Animal-driven oil crusher operator
+Animation cameraman
+Animation director
+Animator
+Annealer
+Anthropologist
+Apparel
+Application development
+Application maintenance engineer
+Applied statistician
+Archaeologist
+Architect
+Architectural draughtperson
+Archives preservation assistant
+Archivist
+Area manager
+Area parts manager
+Area sales officer
+Area service manager
+Area technical lead
+Armature winder
+Armed security guard
+Armourer
+Art and craft teacher
+Art director
+Art teacher
+Artificial breeding technician
+Arts university and college teacher
+Assembler dry cell
+Assembler loco engines
+Assembler precision instrument
+Assembler printing machinery
+Assembly inspector
+Assembly line machine setter
+Assembly line operator
+Assembly line supervisor
+Assembly operator
+Assembly operator capacitor
+Assembly supervisor
+Assignment manager
+Assistant bar bender and fixer
+Assistant beautician
+Assistant casting technician
+Assistant hair stylist
+Assistant mason
+Assistant painter and decorator
+Assistant physiotherapist
+Assistant scaffolder
+Assistant shuttering carpenter
+Associate customer care
+Associate network engineer
+Associate operations engineer
+Astrologer
+Astronomer
+Athlete professional
+Athletic coach
+Atomizer and fuel pump mechanic
+Attendant boiler
+Attorney at law
+Attorney general of india
+Auction crier
+Auction sale conductor
+Auctioneer
+Auditor
+Author
+Auto blocker
+Auto body painting technician
+Auto body repair technician
+Auto body technician
+Auto bruter
+Auto engine repair technician
+Auto service technical manager
+Auto service technician
+Auto spray painter
+Auto spray painter assistant
+Auto-tester capacitor
+Autoclave operator
+Autocomponent assembly fitter
+Automated optical inspection operator
+Automatic developer
+Automatic knitting machine operator
+Automatic machine operator
+Automatic machine setter
+Automatic machine sock knitter
+Automatic printing machineman
+Automation specialist
+Automobile assembler
+Automobile body builder
+Automobile designer
+Automobile electrician
+Automobile mechanic
+Automobile mechanical engineer
+Automotive body painting technician
+Automotive body technician level 3
+Automotive body technician level 4
+Automotive engineering technician
+Automotive paint shop assistant
+Automotive service manager
+Automotive service station manager
+Ayurvedic physician
+BSS support engineer
+Back office support
+Back sizer
+Bacteriologist
+Baggage porter
+Bagpipe maker
+Bailiff
+Baker
+Ball filling machine operator
+Ball lapping machine operator
+Ball mill operator
+Balling
+Bamboo furniture maker
+Bamboo grower
+Bamboo mat weaver
+Banana farmer
+Band builder
+Band saw operator
+Bandroll and labelling machine operator
+Bank cashier
+Bank clerk
+Bank general manager
+Bank manager
+Bank teller
+Banksman
+Bare board testing operator
+Bare foot technician
+Bark pitman
+Barman
+Basket maker
+Batch mixer
+Batch release
+Batching and mixing plant operator
+Bath attendant
+Bathroom and kitchen designer
+Battery assembler
+Battery repairer
+Battery servicing man
+Bay pilot
+Bead maker
+Beam gaiter
+Bearing maintenance
+Beehive kiln charcoal burner
+Beekeeper
+Bell boys
+Bell hop
+Bellhop
+Bellow man
+Belt conveyor maintenance
+Belt maker
+Belt press operator
+Bench fitter
+Bender
+Bending machine operator
+Bicycle assembler
+Bicycle fitter
+Bidi checker
+Bidi furnace man
+Bidi maker
+Bill and accounts collector
+Bill collector
+Bill poster
+Bill processing clerk
+Billet control man
+Bio chemist
+Bio-chemic physician
+Bio-medical engineer
+Bio-medical equipment technician
+Biographer
+Biological chemist
+Biologist
+Bitumen mixing machine operator
+Blacksmith supervisor and foreman
+Blade sawing supervisor
+Blade sawyer
+Blast furnace foreman
+Bleaching scutcherman
+Blender
+Blocking supervisor
+Blood bank technician
+Blood donor unit assistant
+Blow room operator
+Blower operator
+Blowing machine operator
+Blue printer
+Boat building carpenter
+Boat building carpenter worker
+Boat building caulker
+Boatman
+Body shop in-charge
+Boiler fitter
+Boiler house operatives
+Boiler maker
+Boiler supervisor
+Boiler tubesmith
+Boilers and pipes insulator
+Boiling in-charge
+Boiling tub operator
+Book binder
+Book binding worker
+Book mender
+Bookkeeper general
+Bookkeeping machine operator
+Boom driver
+Boot polisher
+Borer
+Bosun
+Botanical laboratory assistant
+Botanist
+Bottle blowing machine operator
+Bottling plant in-charge
+Bottom making
+Bottom polisher
+Box assembly operator
+Box closing machine operator
+Box filling machine operator
+Box filtration operator
+Box making machine operator
+Box-building assembly technician
+Braiding machine operator
+Braille
+Braille and talking books clerk
+Braille typist
+Brake specialist
+Brand manager
+Brass musical instruments assembler
+Bratticeman
+Brazer
+Breakdown service
+Breaker tender
+Brew master
+Brick and tile kiln loader
+Brick and tile kiln man
+Brick and tile sorter
+Bricklayer
+Bridge opening operator
+Briefing assistant
+Brine maker
+Briner
+Broadband technician
+Broadcasting station radio operator
+Broiler farm supervisor
+Broiler farm worker
+Broom maker
+Brush making supervisor and foreman
+Brush material preparer
+Brush painter
+Brushing machineman
+Bruting supervisor
+Bucket wheel excavator operator
+Budder
+Budget analyst
+Buffing operator
+Building caretaker
+Building civil engineer
+Building painter
+Bulb crop cultivator
+Bulldozer operator
+Burner cement
+Bus conductor
+Business correspondent
+Business development
+Business development executive
+Business executive
+Butler
+Butter maker
+Button hole maker
+Button maker
+Button stitching machine operator
+Buyer
+CAM machine operator
+CCTV installation technician
+CCTV supervisor
+CNC mounting machine operator
+CNC operator
+CNC programmer
+CNC setter-cum-operator
+CRM domestic non-voice
+CRM domestic voice
+CRM manager
+Cab driver chauffer
+Cabinet maker
+Cable form layer
+Cable jointer
+Cable television installer
+Caddie
+Calendar machine operator
+Calenderer rubberised fabric
+Calendering
+Calenderman
+Calibrating technician
+Calibration engineer
+Calibration technician
+Calibrator
+Call centre operator
+Candle maker
+Candle moulder
+Candy maker
+Cane cutter
+Cane furniture maker
+Caner
+Cannery worker
+Cap frame maker
+Cap maker
+Capping machine operator
+Caption writer
+Car driver
+Carbonation man
+Carbonation storage tank attendant
+Carbonator machine attendant
+Card cutter
+Cardboard box maker
+Cardiac care technician
+Carding tenter
+Cardiologist
+Career counsellors
+Carpet embosser
+Carpet repairer
+Carpet weaver
+Carrier attendant and telegraph
+Cart driver
+Cartographer
+Cartoonist
+Case finisher
+Cash counter cashier
+Cast stone maker
+Casted or machined components forged
+Casting
+Casting line in-charge
+Casting line supervisor
+Casting machine operator
+Casting or foundry assistant
+Casting technician
+Causticizing operator
+Cement finisher
+Cementer
+Centre
+Centrifugal casting machine operator
+Centrifugal man
+Ceramic technologist
+Ceramics restorer
+Certified training assessor
+Chamber operators
+Chank diver
+Channel pilot
+Char dust cleaner and salvager
+Character designer
+Check flight engineer
+Check pilot
+Checker
+Cheese maker
+Chemical batch still operator
+Chemical bleaching operator
+Chemical cell room attendant
+Chemical continuous still operator
+Chemical crusher operator
+Chemical enameller
+Chemical engineer
+Chemical engineering designer
+Chemical extraction attendant
+Chemical laboratory assistant
+Chemical process man
+Chemical process operator
+Chemical pulveriser operator
+Chemical radiation technician
+Chemical sieving machine attendant
+Chemist
+Chewing tobacco maker
+Chick maker
+Chief cook
+Chief flight engineer
+Child and family social worker
+Child care worker
+Child welfare organizer
+Chillies cultivator
+Chiropodist
+Chocolate maker
+Choreographer
+Cigar or cheroot roller
+Cigar or cheroot roller helper
+Cigarette making machine operator
+Cinematograph operator
+Cinematographer
+Circuit imaging operator
+Circular saw operator
+Citrus fruit grower
+Civil draughtperson
+Civil engineering overseer
+Clarinet assembler
+Clay extruding press operator
+Clay maker
+Clay modeller
+Clay toy maker
+Clean-up artist
+Cleaner hospital
+Cleaner motor vehicle
+Cleaner washing machine attendant
+Clerk
+Clerk audit
+Clicker press operator
+Clinical data management
+Clinical laboratory assistant
+Clinical psychologist
+Clinical sociologist
+Cloth examiner
+Cluster in-charge
+Cluster manager
+Clutch specialist
+Coal cutting machine miner
+Coal miner
+Coat maker
+Cobbler shoe repairer
+Cocoa bean roaster
+Coconut grower
+Coding clerk
+Coding machine operator
+Coffee blender
+Coffee plantation worker
+Coffee roaster
+Coil operator
+Coin collector
+Coir fibre preparer
+Coir grader
+Coir spinner
+Coir weaver
+Collections executive
+Colliery creeperman
+Colliery overman
+Colliery sirdar
+Colour key artist
+Colour maker
+Colourist
+Columnist
+Comb minder
+Combing preparatory operator
+Combing tenter
+Commentary writer
+Commentator
+Commerce university and college teacher
+Commercial artist
+Commercial executive
+Commercial manager
+Commercial traveller
+Commercial vehicle driver
+Commercial vehicle driver trainer
+Commercial vehicles
+Commission agent
+Communication analyst
+Communication general manager
+Communication manager
+Community service provider
+Complaint attending clerk
+Component maker
+Component preparation operator
+Composing room operatives
+Compositor
+Compound testing
+Compounding man
+Compression moulding machine operator
+Compression moulding operator
+Computer programmer
+Computer security specialist
+Computer system hardware analyst
+Computer topographical
+Computer-aided test executive
+Computerised embroidery machine
+Conche operator
+Concierge
+Concrete mixer
+Concrete mixer operator
+Concrete moulder
+Condiment maker
+Cone operator
+Confectionery plate worker
+Construction bricklayerer
+Construction carpenter
+Construction fitter
+Construction general manager
+Construction manager
+Construction sand blast operator
+Construction tractor driver
+Construction work supervisor
+Consumer electronics
+Consumer redressal forum member
+Consumer redressal forum president
+Contact lens optician
+Continuity assembler
+Continuous curing operator
+Continuous machine operator
+Contortionist
+Control man
+Control panel
+Controller coke oven operator
+Conventional milling
+Conventional surface grinding machines
+Conventional turning
+Converter operator
+Convertor blower
+Convertor blower technician
+Convertor man
+Conveyor operation and maintenance
+Conveyor operator
+Cooker
+Cooker operator
+Cooling man
+Cooper
+Copy holder
+Copyright clerk
+Coral breaker
+Cord dipping operator
+Core engineer
+Core laying machine operator
+Coriander cultivator
+Coroner
+Cost accountant
+Cost accounting clerk
+Cotton bale breaker tenter
+Cotton cardtenter
+Cotton cultivator
+Counselling psychologist
+Counsellor
+Counter
+Counter moulder
+Court receiver and liquidator
+Crabbing machineman
+Craft instructor
+Crankshaft grinder
+Creative writer
+Criminologists
+Crop cultivator
+Crop production farm overseer
+Cropper
+Crude oil treater
+Crystalizerman
+Crystallisation attendant
+Cultivator
+Cultural anthropologist
+Curator
+Cured compound testing
+Curing and marking operator coating
+Currier leather
+Cushion maker
+Customer care
+Customer care executive
+Customer inspection technician
+Customer quality
+Customer relation executive
+Customer relationship manager
+Customer service executive
+Customs appraiser
+Customs inspector
+Customs sepoy
+Customs supervisor
+Cutter driver
+Cutter tent
+Cutting machine operator
+Cycle rickshaw driver
+Cycle tube reverser
+Cylinder borer
+Cynideman
+Cytologist
+Daftry
+Dairy farm general manager
+Dairy farm manager
+Dairy farm worker
+Dairy farmer
+Dairy maintenance mechanic
+Dairy processing equipment operator
+Dairy products supervisor and foreman
+Dairy scientist
+Dairy technologist
+Damping machine attendant
+Dance director
+Dancer
+Darner
+Data communication analyst
+Data entry machine operator
+Data recovery planner
+Database administrator
+Database design analyst
+Dealership
+Debt recovery agents
+Deck serang
+Deep cell attendant
+Deep sea fisherman
+Dehairer machine operator
+Dehydrator tender
+Delimer
+Delivery associate
+Delivery management cell agent
+Demographer
+Dent remover
+Dental assistant
+Dental mechanic
+Denter
+Dentist
+Deodorizer
+Deployment engineer
+Dermatologist
+Derrick crane operator
+Derrickman
+Design engineer
+Design merchandiser
+Design-for-manufacture engineer
+Design-for-test engineer
+Designer
+Desktop publishing operator
+Despatch rider
+Detective
+Dhobi
+Diabetes educator
+Dialysis technician
+Diamond assorter
+Diamond bagger and flueter
+Diamond driller
+Die bonding operator
+Die casting machine operator
+Die copying machine operator
+Die designer
+Die maker
+Diesel electric crane operator
+Diesel engine
+Diesel engine mechanic
+Dietician
+Dietician assistant
+Digger
+Dimension check
+Direct lithographic printing machineman
+Disc jockey
+Disc operator
+Disk duplicator
+Distributor
+Distributor sales representative
+District and session judge
+Dividing machine operator
+Document coder
+Doll maker
+Domestic IT helpdesk attendant
+Domestic ayah
+Domestic bearer
+Domestic biometric data operator
+Domestic cook
+Domestic data entry operator
+Domestic help
+Domestic servant
+Dorr clarifier operator
+Doubling machine operator
+Dowell machine operator
+Draftsman
+Dragline operator
+Draughtsman
+Drawer
+Drawing man
+Drawing tenter
+Dredger operator
+Dress diver
+Dresser
+Dressmaker
+Driller metal
+Driller wood
+Drilling operator
+Driver auto rickshaw
+Driver personal chauffer
+Driver road test
+Driver truck
+Driving assistant
+Drop forging machine setter
+Drugs and acids chemical engineer
+Drum man
+Drum operator
+Dry cleaning examiner
+Dry operations
+Dry sweeper
+Drying chamber attendant
+Drying machine operator
+Dumper
+Dumper operator
+Duplicating machine operator
+Dye automation operator
+Dyed- yarn operator
+Dyeing and bleaching master
+Dyeing machine operator
+Dyer garment
+E-waste collector
+EOT crane operator
+Earth moving machinery mechanic
+Ecologist
+Economic botanist
+Economic investigator
+Economist
+Edge burnisher
+Edge finisher
+Edge operator
+Edge planer
+Edger
+Edger wood sawyer
+Editor
+Education assistant professors
+Educational psychologist
+Electric motor winder
+Electric welder
+Electrical accessories assembler
+Electrical and electronic assembly
+Electrical assembly operator
+Electrical calibrator
+Electrical design developer
+Electrical draughtperson
+Electrical engineer
+Electrical engineering designer
+Electrical fitter
+Electrical line supervisor
+Electrical meter sealer
+Electrical switch board operator
+Electrical technician
+Electricity and magnetism physicist
+Electricity general manager
+Electricity manager
+Electro-optical engineer
+Electronic engineer
+Electronic hardware design engineer
+Electronic mechanic
+Electronic sub-assembly technician
+Electronics fitter
+Electronics physicist
+Electronics technician
+Electroplater
+Electrotyper
+Elephant keeper
+Embalmer
+Embedded software engineer
+Embossing machine operator
+Embossing machine setter
+Embroidery machine operator
+Emergency medical technician
+Employment officer
+Employment operation head
+Encapsulation operator
+Energy auditor
+Energy economist
+Energy meter assembly operator
+Engine bosun
+Engine overhauling mechanic aircraft
+Engine room serang
+Engine room tindal
+Engine tester
+Engineer trainee
+Engineering analysis
+Engineering and scientific programmer
+Engineering assistant professors
+Engineering assistant related activities
+Engineering estimator
+Engineering laboratory assistant
+Engineering psychologist
+Engineering works inspector
+Engraver
+Enquiry clerk
+Entomologist
+Entrepreneur
+Environment scientist
+Environmental compliance inspector
+Environmental engineering technician
+Epigraphist
+Equal opportunity officer
+Equestrian
+Equipment designer
+Equity dealer
+Estimation engineer
+Etcher photo engraving
+Evaporator operator
+Examiner
+Excavator operator
+Excise constable
+Excise inspector
+Exhaust box operator
+Exhaust fan operator
+Export assistant
+Export executive
+Export manager
+Extra
+Extractive metallurgist
+Extruding machine operator
+Extruding machine setter
+Extrusion
+Extrusion press operator
+Eyelet holing machine operator
+Eyeleting machine operator
+FPGA design engineer
+Fabric checker
+Fabric inspection operator
+Fabric mender
+Fabrication
+Fabrics repairer
+Factory compliance auditor
+Family planning organizer
+Farm machines operator
+Farm tractor operator
+Farrier
+Fashion designer
+Fashion manager
+Fashion model
+Fast food service manager
+Fault management engineer
+Feed extruder operator
+Fermentation man
+Ferry officer
+Fertilizers chemical engineer
+Fetler
+Fettler
+Fiberglass
+Fibre technologist
+Field engineer
+Field engineer TV
+Field maintenance engineer
+Field sales executive
+Field service trainer
+Filed mechanic aircraft
+Filer and assembler
+Film developing machine operator
+Film editor
+Film producer
+Filter press operator
+Filter pressman
+Filterman
+Final assembly operator-magnetics
+Final assortment supervisor
+Final product QC technician
+Final quality inspector
+Final testing technician
+Finance agent
+Finance and accounting complex
+Financial analyst
+Financial examiner
+Fine art painter
+Fine arts assistant professors
+Fine arts university and college teacher
+Fingerprint expert
+Finished product testing
+Finishing
+Finishing operation
+Finishing operations
+Finishing operator
+Fire brigade vehicles driver
+Fire fighter
+Fire officer
+Fire prevention officer
+Fire protection systems design engineer
+Fireman boiler
+Firewood gatherer
+Firing machine attendant
+Fish curer
+Fish fieldman
+Fish hatcher
+Fish meal maker
+Fish overseer
+Fisheries inspector
+Fishmongers and related food butchers
+Fitness club manager
+Fitness instructor
+Fitness trainer
+Fitter
+Fitter automobile
+Fitter electrical assembly
+Fitter electronic assembly
+Fitter instrumentation
+Fitter-mechanical assembly
+Flat knitting
+Flayer
+Fleshing operator
+Flight attendants and travel stewards
+Flight engineer
+Flight operation manager
+Flight steward
+Floor manager
+Floral designer
+Flour mill operator
+Fluid management operator rolling mills
+Fly frame doffer
+Folding machine operator
+Food and beverages laboratory assistant
+Food chemical engineer
+Food chemist
+Food grains miller
+Food processing plant manager
+Food processing supervisor and foreman
+Food technologist
+Foodstuff freezer
+Forensic science chemist
+Forensic science technician
+Forest fire watcher
+Forest guard
+Forester
+Foresters and related workers
+Forging operator
+Forging shop shift in-charge
+Forging shop supervisor
+Fork lift operator
+Fork lift truck operator
+Four cutter
+Frame spinner
+Framer
+Freelance journalist
+Fret saw machine operator
+Friction machine operator
+Friends of coconut tree
+Front desk executive
+Front office associate
+Front office supervisor
+Front sizer
+Frontline health worker
+Frontman
+Fruit cultivator
+Fruit press operator
+Fuel dispensing attendant
+Fuel serviceman
+Fuel technologist
+Functional tester
+Fur cutter
+Fur grader and matcher
+Fur nailor
+Fur pattern maker
+Fur tailor
+Fur-bearing animals farmer
+Furnace helper
+Furnace larry car driver
+Furnace operator
+Furniture designer
+Furniture restorer
+Furniture upholsterer
+Galvanising electroplating
+Galvanizer
+Gantry crane operator
+Garment advance pattern maker
+Garment cutter
+Gas cutter
+Gas general manager
+Gas manager
+Gas mechanic
+Gas metal arc welder
+Gas plant operator
+Gas storage attendant
+Gas supervisor
+Gas welder
+Gas-compressor operator
+Gateman
+Gatherer
+Gatherer lac
+Gauger
+Gear cutter
+Gem and jewellery
+Gem and jewellery cashier
+Gem cleaver
+Gem driller
+Gem slicer
+Gem sorter
+Gemstone facet maker
+Gemstone final shaper and calibrator
+Gemstone girdle polisher
+Gemstone polisher
+Gemstone pre-shaper
+Gemstone rough cutter
+Gemstone thread maker
+Genealogist
+General assistant plumber
+General duty assistant
+General helper plumber
+General manager construction projects
+Geographer
+Geological laboratory assistant
+Geologist
+Geophysicist
+Gill box man
+Glass and ceramics laboratory assistant
+Glass bangles cutter
+Glass bangles joiner
+Glass blower
+Glass calibrator
+Glass decorator
+Glass enameller
+Glass engraver
+Glass etcher
+Glass furnace man
+Glass painter
+Glass products sorter
+Glass technologist
+Glaze maker
+Glazer
+Glazier
+Glazing machine operator
+Glider pilot
+Gliding traffic hand
+Gloves cutter
+Gold and silver leaf maker
+Gold and silver roller
+Gold and silver wire maker
+Gold curer
+Gold foil maker
+Gold melter and refiner
+Gold refiner
+Goldsmith enameller
+Goldsmith frame maker
+Goods and garments cutter
+Goods train guard
+Governess
+Government advocate
+Grader operator
+Grading machine attendant
+Graduating machine operator
+Granulator attendant
+Grass and leave mat weaver
+Grass cutter
+Grass root telecom provider
+Grave digger
+Greenhouse fitter
+Grinder
+Groundsman
+Groundsmen and women
+Groundwater engineer
+Gur maker
+Gynaecologist
+Hair stylist
+Hairdresser
+Hammer head crane driver
+Hammer man
+Hand assembler
+Hand block printer
+Hand braid maker
+Hand braille transcriber
+Hand bricks and tile moulder
+Hand brush maker
+Hand building insulator
+Hand carpet clipper
+Hand cart man
+Hand compositor
+Hand crochet worker
+Hand cutter
+Hand dehairer
+Hand die sinker
+Hand driller
+Hand dry cleaner
+Hand dyer
+Hand embroiderer
+Hand flesher
+Hand fluffer
+Hand gem grinder
+Hand gem polisher
+Hand grinder
+Hand heel attacher
+Hand knitter
+Hand knitting carpet weaver
+Hand lacer
+Hand laster
+Hand leather cutter
+Hand moulder
+Hand net maker
+Hand packer
+Hand painter
+Hand pelt dyer
+Hand pounder
+Hand presser
+Hand printing machineman
+Hand reacher
+Hand saw grinder
+Hand scudder
+Hand sewer
+Hand shoemaker
+Hand sketch designer
+Hand skiver
+Hand sole stitcher
+Hand spinner
+Hand staker
+Hand stamper
+Hand stitcher
+Hand stone cutter
+Hand stone dresser
+Hand stone polisher
+Hand trimmer
+Hand wood carver
+Hand wood sawyer
+Hand-held and power tools
+Handloom weaver
+Handmade paper calenderman
+Handmade paper drier
+Handmade paper presser
+Handmade paper transferor
+Handmade paper tub-sizer
+Handmade paper vat man
+Handset repair engineer
+Handwork teacher
+Handwriting expert
+Harbour master
+Harbour pilot
+Hardboard coating machine operator
+Hardware
+Hardware engineer
+Harmonium fitter
+Harmonium key maker
+Harmonium maker
+Harness maker
+Harvesting machine operator
+Hat maker
+Hatchery in-charge
+Hatchery operator
+Hatchery production worker
+Haulage engine driver
+Hawker
+Head chef
+Head cook
+Head train recorder
+Headlight keeper
+Headmaster
+Healdman
+Health club manager
+Health educator
+Health officer
+Heat physicist
+Heat treater
+Heat treating furnace operator
+Heat treatment shop supervisor
+Heating plant superintendent
+Heavy duty end mill operator
+Heel attacher
+Heel breasting
+Heel building
+Heel padding machine operator
+Helper bar bender and fixer
+Helper calibrator
+Helper carpenter
+Helper chocolate maker
+Helper electrician
+Helper laboratory and field technician
+Helper mason
+Helper painter and decorator
+Herdsman
+Hides and skin sorter
+High court judge
+Highways and roads civil engineer
+Historian
+Histotechnician
+Hoist operator
+Home delivery manager
+Home deliveryman
+Home economist
+Home guard
+Home health aide
+Home restoration service cleaner
+Homeopathic physician
+Honer
+Honing machine operator
+Hopper attendant
+Hopper machine operator
+Horn comb maker
+Horse carriage driver
+Horticulture farm manager
+Horticulture general manager
+Horticulturist
+Hose maker
+Hosiery looperman
+Hosiery supervisor and foreman
+Hospital administrator
+Host
+Hot cell technician
+Hot rolling mill operator
+Hot rolling mill roller
+Hotel and restaurant keeper
+Hotel and restaurant owner
+Hotel concierge
+Hotel porters
+Hotel steward
+House agent
+House stewards
+Household workers
+Housekeeper
+Housekeeping attendant
+Housekeeping matron
+Housekeeping supervisor
+Human resource area manager
+Human resource manager
+Hut maker
+Hydel turbine operator
+Hydraulic crane operator
+Hydraulic engineer
+Hydro extractor operator
+Hydrogenation operator
+Hydrographic surveyor
+Hydrologist
+ICT engineer
+ICT technician
+IT co-ordinator in school
+IT services
+Ice maker
+Ice-cream maker
+Illumination engineer
+Import and export manager
+Impositor
+Impregnation plant operator
+Impression taker
+In-circuit testing machine operator
+In-process and final quality engineer
+In-store promoter
+Incinerator operator
+Inclusion plotter
+Incoming QC technician
+Incoming inspection technician
+Incoming raw material testing
+Industrial chemist
+Industrial engineer
+Industrial engineer executive
+Industrial nurse
+Industrial painter
+Industrial tribunal member
+Industrial tribunal president
+Infant school teacher
+Information officer
+Infrastructure engineer
+Injection moulding machine operator
+Injection moulding operator
+Inland water fisherman
+Inline checker
+Inner layer and pressing operator
+Inorganic chemist
+Insolvency registrar
+Inspection engineer
+Installation
+Installation and commissioning
+Installation and repair
+Installation and service engineer
+Installation engineer
+Installation mechanic
+Installation radio craftsman
+Institutional ayah
+Institutional cook
+Institutional waiter
+Instrument engineer
+Instrumentation engineer
+Insulation supervisor and foreman
+Insurance field officer
+Insurance general manager
+Insurance manager
+Intellectual property executive
+Interior designer
+Internal mixer operator
+Interpreter
+Inventory clerk
+Inventory manager
+Ironing operator
+Irrigation civil engineer
+Irrigation patrol
+Issuing and return in-charge
+Jackman
+Jail warder
+Janitor
+Jewel setter
+Jewellery engraver
+Jewellery polisher
+Jewellery retail sales associate
+Jig and fixture marker
+Jig borer
+Jigger and jolly operator
+Jigger machine operator
+Jiggerman
+Jobber
+Jockey
+Jointer machine operator
+Juggler
+Juice clarification supervisor
+Juice heater helper
+Juice heater man
+Juice measuring man
+Junior data associate
+Junior engineer
+Junior functioner
+Junior rubber technician
+Junior software developer
+Junior software engineer
+Junior system administrator
+Jute breaker feeder
+Jute finisher feeder
+Jute root cutter
+Jute selector
+Jute softener feeder and receiver
+Jute spinner
+Jute spreader feeder
+Jute technologist
+Juvenile court magistrate
+Key account service manager
+Key accounts sales manager
+Khas thatti maker
+Kierman
+Kitchen porter
+Kitting and labelling executive
+Kneader operator
+Knitting jobber
+Knitting machine operator
+L2 and L3
+LED light design engineer
+LED light design validation engineer
+LED light repair technician
+LED luminaries testing and measurement
+Lab chemist
+Labeller
+Laboratory apparatus blower
+Laboratory attendant
+Labour welfare officer
+Lac treater
+Lace and textile restorer
+Lace maker
+Lace weaver
+Ladies dressmaker
+Lady health visitor
+Laminating press operator
+Lamp shade maker
+Land survey manager
+Language specialist
+Language translator
+Lapper
+Lascar
+Laser sawing machine operator
+Laser supervisor
+Laser technician
+Lasting machine operator
+Lasting operator
+Latex foam cushion maker
+Latex worker
+Lathe machinist
+Lattice pegger
+Launch driver
+Laundry workers
+Law assistant professors
+Law university and college teacher
+Layerman
+Layout engineer
+Lead brush maker
+Lead burner
+Learning
+Leather articles designer
+Leather dyer
+Leather embosser
+Leather lime pitman
+Leather measuring machine man
+Leather seasoner
+Leather technologist
+Ledger clerk
+Legal assistant
+Legal associate
+Legal remembrancer
+Lens centerer and edger
+Lens grinder
+Lens polisher
+Levelling machine attendant
+Liaising officer
+Librarian
+Librarian digital
+Librarian media
+Library clerk
+Life science technicians
+Lifeguard
+Lift truck operator
+Liftman
+Light and power lineman
+Light and power wireman
+Light house light keeper
+Light motor vehicle driver
+Light physicist
+Lighting artist
+Lime juice tank attendant
+Line of business
+Linen keeper
+Lino machine barman
+Lino operator
+Linoleum maker
+Liquid strainer
+Lithographic artist
+Lithographic designer
+Lithographic retoucher
+Live action director
+Livestock farm general manager
+Livestock farm manager
+Livestock farmer
+Livestock worker
+Load dispatcher
+Loader and unloader
+Loader operator
+Loading and unloading operator
+Loan approval officer
+Local telephone operator
+Locksmith
+Loco cleaner
+Loco fitter
+Loco foreman
+Locomotive driver
+Locomotive fireman
+Lodging and catering services manager
+Log driver
+Log feller
+Log marker
+M.B. tester
+Machine and equipment erector
+Machine bottle washer
+Machine braid maker
+Machine building insulator
+Machine button hole maker
+Machine cellophane bag maker
+Machine coil winder
+Machine container washer
+Machine core maker
+Machine cutter
+Machine dehairer
+Machine designer
+Machine driller
+Machine dry cleaner
+Machine edge setter
+Machine embroider
+Machine envelope maker
+Machine feeder and off-bearer
+Machine flat knitter
+Machine flesher
+Machine folder
+Machine gem grinder
+Machine gem polisher
+Machine heel breaster
+Machine heel builder
+Machine heel compressor
+Machine heeler
+Machine hide and skin setter
+Machine hide shaver
+Machine hide splitter
+Machine husker
+Machine knitter
+Machine laster
+Machine leather buffer
+Machine leather cutter
+Machine leather glazer
+Machine maintenance technician
+Machine milker
+Machine moulder
+Machine nailer
+Machine preservative filler
+Machine presser
+Machine saw grinder
+Machine scudder
+Machine seat laster
+Machine shop master technician
+Machine shop supervisor
+Machine siever
+Machine skiver
+Machine sole leveller
+Machine sole stitcher
+Machine splitter
+Machine staker
+Machine stone cutter
+Machine stone polisher
+Machine stone sawyer
+Machine trimmer
+Machine welder
+Machine well driller
+Machine welt sewer
+Machine wood carver
+Machine wood turner
+Machining assistant or helper
+Machining technician
+Machinist
+Magician
+Magistrate
+Magmaman
+Magnetic derrick crane operator
+Mahout
+Mail carrier
+Mail guard
+Mail runner
+Mail sorter
+Main header colliery
+Maintenance and servicing plumber
+Maintenance assistant
+Maintenance executive
+Maintenance fitter
+Maintenance mechanic
+Maintenance mechanical engineer
+Maintenance radio craftsman
+Maintenance technician
+Maintenance technician assistant
+Maintenance technician electrical
+Maize cultivator
+Make-up man
+Maker
+Malt maker
+Malt vinegar maker
+Man duck
+Management trainee
+Manager construction projects
+Manager heat treatment
+Manager material testing
+Manager materials
+Manager stores operation
+Manager supplier quality
+Manager testing facility
+Manager vendor development
+Mango grower
+Manicurist
+Manpower officer
+Manual blocker
+Manual bruter
+Manual insertion operation
+Manual soldering technician
+Manual training teacher
+Manufacturing general manager
+Manufacturing manager
+Map and chart mounter
+Marine biologist
+Marine capture fisherman
+Marine fitter
+Marine mechanical engineer
+Marker
+Market research analyst
+Market research associate
+Marketing and social media manager
+Marketing manager
+Marking devices assembler
+Marriage and family counsellor
+Masher
+Masking machine operator
+Masseur
+Master
+Master auto service technician
+Master cutter
+Mat shearing operator
+Mate painter
+Material co-ordination manager
+Material control manager
+Material scientist
+Mathematician
+Mattress maker
+Mazdoor
+Measurement checker
+Measuring machine operator
+Meat grader
+Mechanic fitter
+Mechanic precision instrument
+Mechanical assembly operator
+Mechanical draughtperson
+Mechanical engineer
+Mechanical engineering technician
+Mechanical fitter
+Mechanical mechanic precision instrument
+Mechanical sub-assembly technician
+Mechanics physicist
+Mechanist
+Media developer
+Media sound engineer
+Medical anatomist
+Medical devices
+Medical electronics
+Medical equipment technician
+Medical laboratory technician
+Medical malariologist
+Medical pathologist
+Medical physiologist
+Medical representative
+Medical social worker
+Medical transcription
+Medical transcriptionist
+Medicinal herbs gatherer
+Melter reveraberatory
+Merchandiser
+Merchant mill roller
+Merry-go-round operator
+Mess man
+Metal active gas
+Metal annealer
+Metal bluer
+Metal drawing looper
+Metal drawing operatives
+Metal foundry pattern marker
+Metal furniture assembler
+Metal hardener
+Metal hardness tester
+Metal inert gas
+Metal inlayer
+Metal making sample checker
+Metal miner
+Metal mining engineer
+Metal power press operator
+Metal puncher
+Metal setter
+Metal spinner
+Metal spinning machine operator
+Metal sprayer
+Metal stamper
+Metal temperer
+Metal treating supervisor and foreman
+Metallurgical laboratory assistant
+Metallurgist
+Meteorologist
+Meter reader
+Method study executive
+Methods engineer
+Metrologist
+Mica cobber
+Mica film splitter
+Mica knife dresser
+Mica miner
+Mica screener
+Mica sickle dresser
+Micro irrigation technician
+Microstat cameraman
+Middle school language teacher
+Middle school teacher
+Midwife
+Midwifery attendant
+Milker
+Milkman
+Mill house cane carrier driver
+Mill operator
+Miller
+Millwright
+Mine general manager
+Mine manager
+Mine surveyor
+Mineral treating supervisor and foreman
+Mineralogist
+Mines lamp repairman
+Mines loco driver
+Mines scraper driver
+Mines shovel operator
+Mines stone cutter
+Mines timberman
+Mines trammer
+Mining engineer
+Mining groove cutter
+Mining machinery mechanic
+Mining roof bolter
+Mining sampler
+Mint gold curer
+Mirror silverer
+Mixed animal producers
+Mixerman
+Mixing machine attendant
+Mixing machine operator
+Mixing machineman attendant
+Mixing tank operator
+Mobile crane operator
+Mobile equipment maintenance
+Mobile equipment operator
+Model
+Modeller
+Module assembly technician
+Module soldering operator
+Moneylender
+Mono caster
+Mono operator
+Monument caretaker
+Mortiser operator
+Mosaic layer
+Motor cycle assembler
+Motor cycle mechanic
+Motor transport ticket examiner
+Motor transport timekeeper
+Motor transport traffic inspector
+Mould setter
+Moulder
+Moulding core maker
+Moulding operator
+Mouldman
+Mounter
+Mounting machine operator
+Movie cameraman
+Mud supervisor
+Mudman
+Multimedia artist and animator
+Municipal water and sewage assessor
+Munsif
+Music composer
+Music director
+Musical drum maker
+Musical instrument maker
+Musical instrument repairer
+Mutual fund agent
+Mycologist
+Nailing machine operator
+Nattuvan
+Naturopath
+Naval architect
+Neera technician
+Net maker
+Network administrator
+Network expansion manager
+Network management engineer
+Neurologist
+News librarian
+News reporter
+Newspaper boy
+Non-metal
+Non-metal quarryman
+Non-metals mining engineer
+Non-voice
+Noodle press operator
+Nose and throat specialist ear
+Nuclear engineer
+Nuclear physicist
+Nuclear plant control operator
+Numismatist
+Nursery manager
+Nurseryman
+Nursing attendant
+Nutritionist
+Oarsman
+Obstetrician
+Occupation 1 denotes the QP NOS
+Occupational analyst
+Occupational therapist
+Oceanographer
+Office boy
+Official assignee
+Offset printing machineman
+Oil and fat plant operator
+Oil expeller man
+Oil technologist
+Open hearth furnace operator
+Operation research analyst
+Operation theatre technician
+Operations plumber
+Operator boring machine operator
+Operator helper
+Operator- textile coating
+Ophthalmologist
+Optical fibre splicer
+Optical fibre technician
+Optical instrument mechanic
+Optical worker
+Optician
+Oral and maxillofacial surgeon
+Orchard manager
+Orchestra conductor
+Order processor
+Order supplier
+Organ tuner
+Organic chemist
+Organizational psychologist
+Orientation and mobility instructor
+Orthodontist
+Orthopaedic appliances upholsterer
+Orthopaedic shoemaker
+Orthopaedist
+Orthotist and prosthetist
+Osteopathic physician
+Outside barrel-lathe operator
+Ovenman
+Overhead crane operator
+Overseas communication station officer
+PBX telephone operator
+PCB assembly operator
+PLC assembly operator
+PMD and x-ray
+PUC attendant
+PV system installation engineer
+Pack animal driver
+Package designer
+Package dyeing machine operator
+Packager and despatcher
+Packaging
+Packaging designer
+Packaging engineer
+Padding machineman
+Padding mangle operator
+Paddy farmer
+Paediatric dentist
+Paediatrician
+Painting restorer
+Painting supervisor
+Painting supervisor and foreman
+Painting technician
+Paintings renovator
+Paints and varnish chemical engineer
+Palaeontologist
+Palaeontology slide examiner
+Paleobotanist
+Palm juice tapper
+Palmist
+Panchayat secretary
+Panman
+Pantograph machine operator
+Pantry man
+Paper and prints restorer
+Paper board maker
+Paper calenderman
+Paper cutter
+Paper finisher
+Paper flower maker
+Paper hanger
+Paper machine operator
+Paper printing roller maker
+Paper pulp agitator
+Paper pulp beaterman
+Paper pulp bleacher
+Paper pulp causticman
+Paper pulp chipperman
+Paper pulp cutter
+Paper pulp digester operator
+Paper pulp grinder
+Paper pulp sorter
+Paper technologist
+Paper wire boy
+Papier mache moulder
+Paraffin plant operator
+Parasitologist
+Parcher
+Parquetry floor layer
+Parts making
+Parts picker
+Passenger train braker
+Passenger train guard
+Passenger vehicles
+Paste maker
+Pasteurising plant operator
+Pattern maker
+Patwari
+Paviour
+Pawn broker
+Peanut blancher
+Pearl diver
+Pedicurist and manicurist
+Peeling machine attendant
+Peeling machine operator
+Pelt dresser
+Pelt flesher
+Pelt grader
+Pelt plucker and trimmer
+Pencil maker
+Penologist
+Peon
+Performance tester
+Periodontist
+Permanent way inspector
+Person handling explosives
+Personal secretary
+Personal security officer
+Personnel manager
+Petition writer
+Petrol and natural gas core analyst
+Petrol engine mechanic
+Petrol pump salesman
+Petroleum and gas mining engineer
+Petroleum and gas well drillers
+Petroleum chemical engineer
+Petroleum continuous still operator
+Petroleum geologist
+Petrologists
+Petrology slide examiner
+Pharmaceutical laboratory assistant
+Pharmaceuticals chemist
+Pharmacologist
+Pharmacy assistant
+Philatelist
+Phlebotomy technician
+Photo imaging
+Photo type setting machine operator
+Photo type setting maker-up
+Photocopier
+Photocopier operator
+Photogrammetric surveyor
+Photograph interpreter
+Photographer news
+Photographic dark room operatives
+Photographic developer
+Photographic enlarger
+Photographic film and papermaker
+Photographic printing machine operator
+Photographic retoucher
+Photomechanical cameraman
+Photomechanical transferor
+Photostat camera operator
+Physical anthropologist
+Physical chemist
+Physical design engineer
+Physical education teacher
+Physical laboratory assistant
+Physical security trainer
+Physical training instructor
+Physician
+Physicist
+Piano tuner
+Pick and place assembly operator
+Pick miners
+Picker
+Pickler
+Picture frame maker
+Picture framer
+Piecer
+Pile driver
+Pilot
+Pilot ship
+Pin setter
+Pipe fitter
+Pipe layer
+Pisciculturist
+Pitting machine operator
+Plain tabler
+Planer
+Planner
+Planning engineer
+Planning supervisor
+Plant breeder
+Plant operator
+Plant pathologist
+Plant physiologist
+Plantation general manager
+Plantation labourer
+Plantation manager
+Planter
+Plasma cutter
+Plasterer
+Plastic fabricator
+Plastic moulding shift in-charge
+Plastic moulding shop supervisor
+Plastic moulding technician or operator
+Plastics technologist
+Plater
+Ploughman
+Plumber aftersales service
+Plumber assistant
+Plumber pipeline
+Plumbing draftsman
+Plumbing fitter assistant
+Plumbing foreman
+Plumbing mason
+Plumbing products sales assistant
+Plumbing products sales officer
+Plumbing site engineer
+Plumbing supervisor
+Plywood core layer
+Pneumatic chipper
+Pneumatic crane operator
+Poet
+Police constable
+Police inspector
+Police prosecutor
+Police sub-inspector
+Polished diamond grader and assorter
+Polisher
+Polisher and cleaner
+Polishing machine operator
+Polishing supervisor
+Political scientist
+Pollution control engineer
+Post man
+Post master
+Post tanning machine operator
+Postman
+Postmen overseer
+Potter's wheel operator
+Pottery and porcelain caster
+Pottery and porcelain glazer
+Pottery and porcelain kiln loader
+Pottery and porcelain kiln man
+Pottery and porcelain modeller
+Pottery and porcelain mould maker
+Potting and curing operator
+Poultry breeding farmer
+Poultry farm manager
+Poultry farmer
+Poultry general manager
+Poultry scientist
+Poultry veterinarian
+Pounding machine operator
+Power hammer operator
+Power oil crusher operator
+Power plant operator
+Power shovel operator
+Pre- and post-calendering operator
+Pre-assembly operator
+Pre-delivery inspection in-charge
+Pre-delivery inspection supervisor
+Pre-sales executive
+Precipitator
+Precision printing worker
+Press operator
+Press shop assistant
+Press shop operator
+Press shop shift in-charge
+Press shop supervisor
+Press tool setter
+Pressing machine operator
+Pressman
+Pressure die casting operator
+Primary school teacher
+Printer photographic
+Printing jobber
+Printing machine operator
+Printing machinery mechanic
+Printing master
+Printing technologist
+Private secretary
+Probation officer
+Process controller
+Process design engineer
+Process engineering manager
+Process operator rolling mills
+Process server
+Process try-out engineer
+Process try-out technician
+Process validation executive
+Processor
+Producer gas plant operator
+Product brand manager
+Product conceptualization engineer
+Product design engineer
+Product design manager
+Product development and delivery
+Product development manager
+Product documentation
+Product executive
+Product lifecycle management
+Product marketing
+Product specialist engineer
+Production engineer
+Production manager
+Production mechanical engineer
+Production planning and control engineer
+Production supervisor
+Professional sportsman
+Professors
+Profiling machine operator
+Profiling operator
+Programme announcer
+Programmer analyst
+Programming assistant
+Prompter
+Proofreader
+Propagandist
+Propeller mechanic aircraft
+Property dealer
+Prosthodontist
+Prothonotary and senior master
+Proto manufacturing executive
+Prototyping engineer
+Prototyping manager
+Psychiatrist
+Psychologist
+Psychometrist
+Public address equipment operator
+Public health civil engineer
+Public health system design engineer
+Public prosecutor
+Public relations officer
+Publicity assistant
+Publicity officer
+Pug mill operator
+Pulp houseman
+Pulses cultivator
+Pulverised coal fired furnace
+Pulveriser operator
+Pump man
+Pump mechanic
+Pump station operator
+Pumpman
+Puppeteer
+Purchase executive
+Purchasing agent
+Purohit
+Purse maker
+QC executive
+Quality assessor
+Quality assurance analyst
+Quality assurance chemist
+Quality assurance engineer
+Quality assurance standards in-charge
+Quality control chemist
+Quality control inspector
+Quality controller
+Quality engineer
+Quality inspector
+Quality seed grower
+Quarry general manager
+Quarry manager
+Quick care point attendant
+R f site surveyor
+RAC assembly operator
+RACW
+Race horse trainer
+Rack wiring cable maker
+Rack wiring manufacturing charge hand
+Rack wiring operator
+Radar mechanic
+Radar operator
+Radial building operator
+Radial driller
+Radiation protection engineer
+Radio commentator
+Radio mechanic
+Radio technician
+Radiologist
+Radiology technician
+Rag machineman
+Railway brakesman
+Railway carriage and wagon fitter
+Railway coach builder
+Railway conductor guard
+Railway engine driver
+Railway goods supervisor
+Railway passenger guide
+Railway platform inspector
+Railway points man
+Railway rates inspector
+Railway section controller
+Railway signalman
+Railway station master
+Railway ticket collector
+Railway traffic inspector
+Railway traffic shunter
+Railway travelling ticket examiner
+Railway yard foreman
+Railway yard master
+Railways civil engineer
+Railways claims inspector
+Raising machineman
+Raw juice tank pump attendant
+Reactor convertor operator
+Receiver
+Reception clerk
+Recreation and entertainment manager
+Recreation booking clerk
+Recruitment
+Reed fitter
+Reed furniture maker
+Reed man
+Reeler textile
+Reeling machine operator
+Refining
+Refining machine operator
+Reflow oven soldering operator
+Refractionist
+Refractory bricklayer
+Regional dealer development manager
+Regional manager
+Regional parts manager
+Regional sales manager
+Regional service marketing manager
+Regional service process manager
+Registrar
+Relays adjuster
+Reliability tester
+Remote helpdesk technician
+Rendering artist
+Repair welder
+Repairers and electrical line installers
+Repairman mechanic
+Reporter
+Research
+Research associate
+Research director
+Reservation assistant
+Reservoir caretaker
+Resident manager
+Resistance welder
+Retail dealer
+Retail trade manager
+Retail trade sales supervisor
+Retail trade salesman
+Retort operator
+Reverberatory
+Reverberatory furnace operator
+Riding instructor
+Rifling machine operator
+Rig mouted drill operator
+Rigger
+Rigging artist
+Ring frame tenter
+Ring spinning doffer
+Risk management analyst
+Riveter
+Riveting machine operator
+Road roller driver
+Road roller mechanic
+Road transport goods supervisor
+Roadways station master
+Robotic machine operator
+Rock packer
+Rock pilot
+Rock slicer
+Roll grinder
+Roll winding machine operator
+Roller attendant
+Roller coverer
+Rollerman
+Rolling machine operator
+Roof tile layer
+Room attendant
+Room bearer
+Rope dancer
+Rotary printing machineman
+Roto artist
+Roto curing operator
+Roto gravure pressman
+Rough assorter
+Rough marker
+Routing operator
+Rubber bale cutter operator
+Rubber fabric cutting machine operator
+Rubber masticator
+Rubber mixer
+Rubber mould maker
+Rubber nursery manager
+Rubber nursery office assistant
+Rubber nursery supervisor
+Rubber nursery worker
+Rubber stamp maker
+Rubber tapper
+Rubber technologist
+Rubber tube moulder
+Rudderman
+Rug cleaner
+SDH and DWDM
+Saddler
+Safety and environment officer health
+Safety engineer
+Safety lamp checker
+Safety testing technician
+Sail and awning maker
+Sales
+Sales and marketing
+Sales and pre-sales analyst
+Sales assistant
+Sales associate
+Sales canvasser
+Sales co-ordinator
+Sales consultant
+Sales executive
+Sales lead
+Sales manager
+Sales officer
+Sales training manager
+Salt production khatedar
+Salt production mukadam
+Salt reclamation worker
+Sampler metal
+Sampling co-ordinator
+Sampling tailor
+Sand blaster
+Sand moulding
+Sandalwood extractor
+Sander operator
+Sanforizing machineman
+Sanitary inspector
+Sausage maker
+Scaperman
+School inspector
+Science university and college teacher
+Scoop truck operator
+Scrapper loader operator
+Scrapper operator
+Script editor
+Script researcher
+Script writer
+Scudding machine operator
+Sculptor
+Seaconny
+Sealing and valve fitting operator
+Seaming machine operator
+Seamless pipe and tube drawers
+Seamless pipe and tube roller
+Searcher
+Seaweed gatherer
+Secretary
+Section officer
+Security analyst
+Security officer
+Security supervisor
+Seed grower
+Seed processing worker
+Seismologist
+Selling agent
+Senior
+Senior functioner
+Separator man
+Sericulturist
+Service advisor
+Service engineer
+Service office executive
+Service office manager
+Service supervisor
+Service technician
+Service trainer
+Service training centre in-charge
+Service workshop
+Set-top box installer
+Setting machine operator
+Sewer sweeper
+Sewing
+Sewing line
+Sewing machine assembler
+Sewing machine mechanic
+Sewing machine operator
+Shactor
+Shaft worker
+Shaper
+Shaper wood
+Share market broker
+Share market jobber
+Shaving machine operator
+Shaving operator
+Shearing and upcoiler operator
+Sheep shearer
+Sheet cutter
+Sheet embosser
+Sheet glass machineman
+Sheet maker
+Sheet metal machine operator
+Sheet metal worker
+Sheet mill roller
+Shell gatherer
+Sheriff
+Shift in-charge furnace ferro alloys
+Ship building lascar stager
+Ship building loftsman
+Ship captain
+Ship chief engineer
+Ship chief officer
+Ship chief steward
+Ship cook
+Ship fifth engineer
+Ship fourth engineer
+Ship purser
+Ship radio operator
+Ship second engineer
+Ship second officer
+Ship signaller
+Ship steward
+Ship third engineer
+Ship third officer
+Shipwright
+Shirestedar
+Shirt maker
+Shoemaker cobbler
+Shoemaking supervisor and foreman
+Shop assistant
+Shop attendant
+Shot blaster
+Shotfirer
+Showroom hostess
+Shrimp farmer
+Shunting driver
+Shunting worker
+Shuttering and scaffolding
+Sidha physician
+Sign and letter painter
+Signal fitter
+Silicone painting operator
+Silk de-gummer
+Silk knotter
+Silk reeler
+Silk screen printer
+Silk screen printing stencil cutter
+Silk set framer
+Silk weighter
+Silkworm rearer
+Silviculturist
+Singeing machine operator
+Singeing machineman
+Singer
+Site engineer
+Site surveyor
+Size maker
+Size mixer
+Sizing machine operator
+Skin diver
+Skincare specialist
+Skiving machine operator
+Skiving operator
+Slag flusher
+Slaughterer
+Slinger
+Slip maker
+Slitting machine operator
+Sliver lap man
+Slotter
+Smartphones repair technician
+Snake charmer
+Snuff maker
+Soap machine attendant
+Social ecologist
+Social media manager
+Social psychologist
+Social work associate professionals
+Sociologist
+Sock knitter
+Socks knitting
+Software
+Software developer
+Software engineer
+Software products
+Software transition
+Soil conservationist
+Soil laboratory assistant
+Soil scientist
+Solanaceous crop cultivator
+Solar
+Solar electronics
+Solar energy system designer
+Solar panel installation technician
+Soldering and brazing operator
+Sole rounding machine operator
+Solicitor general of india
+Sorting operator
+Sound assistant
+Sound designer
+Sound editor
+Sound engineer
+Sound physicist
+Sound recording equipment operator
+Soybean cultivator
+Spare parts operations executive
+Spare parts operations in-charge
+Specialist nurse
+Specialized aircraft pilot
+Specialized sewing machine operator
+Speech pathologist
+Speech therapist and audiologist
+Speed frame operator
+Speeder machine operator
+Spinning doffer
+Spinning master
+Splicer
+Splicing
+Splint drying chamberman
+Splint feeder
+Splitting and sammying operator
+Splitting machine operator
+Sports masseur
+Spot dry cleaner
+Spot remover
+Spray painter
+Spreader operator
+Spun pipe machine operator
+Stableman
+Stage and studio dresser
+Stage and studio electrician
+Stage producer
+Staking machine operator
+Stamp mill operator
+Stamper
+Stationary diesel engine assembler
+Stationary petrol engine assembler
+Stationery steam engine fitter
+Stationery steam engine mechanic
+Statistical assistant
+Statistical clerks
+Statistical process control
+Statistician
+Steam crane driver
+Steam stationary engine driver
+Steam turbine operator
+Steel structure painter
+Stencil printing operator
+Stenciler
+Stentering machineman
+Stentering operator
+Stereo matrix moulder
+Stereotype caster
+Steward
+Still man gas plant
+Stitcher
+Stitcher pelt
+Stitching operator
+Stock house foreman
+Stock verifier
+Stockist
+Stockman
+Stoking car operator ferro alloys
+Stone carver
+Stone crusher attendant
+Stone mason
+Stone modeller
+Stone quarryman
+Stoneware pipe machineman
+Storage and warehousing general manager
+Storage and warehousing manager
+Storage assistant
+Store distributor
+Store manager
+Store ops assistant
+Storyboard artist
+Stowing worker
+Straining operator
+Stress analyst
+String instrument instrumental musician
+Strip mill operator
+Structural carpenter
+Structural civil engineer
+Structural draughtperson
+Structural erector
+Structural fitter
+Structural mechanical engineer
+Structural sheet metal worker
+Stuntman
+Sub-editor
+Sub-post master
+Subordinate court judge
+Sugar eliminator attendant
+Sugar evaporator operator
+Sugar panman
+Sugar settling tank man
+Sugar sulphitation man
+Sugar technologist
+Sugarcane crusher operator
+Sugarcane cultivator
+Suitcase maker
+Sulphur burner
+Super finishing technician
+Supervisor R&D testing
+Supervisor faceting and polishing
+Supplier
+Supply chain field assistant
+Supply chain management
+Support engineer
+Supreme court judge
+Surface grinder
+Surface treatment
+Surface treatment technician
+Surgeon
+Surgeon veterinarian
+Sweet meat maker
+Symmetry analyser machine operator
+Synthetic fibre maker
+Syrup maker
+Syrup mixing plant operator
+Syrup plant operator
+Syruper
+System administration assistant
+System administrator
+System analyst
+System analysts
+System programmer
+Systems designer
+TV repair technician
+Tabla maker
+Table cutter
+Tablet coater
+Tablet machine operator
+Tagger and labeller
+Tape librarian
+Tappers
+Tar supervisor
+Taster
+Tattoo artist
+Taxi driver
+Taxidermist
+Taxing master
+Taxonomist
+Tea blender
+Tea gardens pruner
+Tea plantation worker
+Tea taster
+Teacher for differently-abled
+Teacher for hearing-impaired
+Teacher for visually impaired
+Teacher pre-primary
+Teaser jute
+Technical assistant
+Technical demonstrator
+Technical documentation
+Technical sales representative
+Technical support
+Technical support executive
+Technical writer
+Technician electrical engineering
+Technician instrumentation
+Technician telecommunication
+Telecom terminal equipment application
+Telecommunication engineer
+Telecommunication microwave engineer
+Telecommunication radio engineer
+Telemarketing sales operator
+Telemarketing sales person
+Telephone and telegraph lineman
+Telephone contract officer
+Telephone engineering supervisor
+Telephone inspector
+Telephone line inspector
+Telephone monitor
+Telephone sub-inspector
+Telephone supervisor
+Telephones fault controller
+Teleprinter operator
+Television broadcasting station operator
+Television chassis inspector
+Television installation man
+Television repair technician
+Television service and repairman
+Television technician
+Tennoning machine operator
+Tent sewer
+Tent tailor
+Terminal manager
+Territory sales manager
+Territory service manager
+Test and repair technician
+Test driver
+Test engineer
+Test engineer product
+Test technician
+Tester
+Testing and validation engineer
+Testing manager
+Testing technician
+Textile carbonizer
+Textile designer
+Textile hand printer
+Textile machinery assembler
+Textile machinery mechanic
+Textile technologist
+Textile waterproofer
+Texturing artist
+Thatch cutter
+Thatcher
+Theatrical director
+Thread grinder
+Through hole assembly operator
+Tidal surveyor
+Tile presser
+Tile setter
+Timber estimator
+Timber sorter
+Time and motion study technician methods
+Timekeeper
+Tin coater
+Tindal boiler
+Tinsmith
+Tobacco blender
+Tobacco conditioner
+Tobacco curer
+Tobacco cutting machine operator
+Tobacco drier and cooler operator
+Tobacco grader
+Tool and cutter grinder
+Tool designer
+Tool engineer
+Tool maker
+Tool making supervisor and foreman
+Tool room supervisor
+Tool setter
+Topographical auxiliary
+Topographical draughtperson
+Topographical surveyor
+Tourist guide
+Tower technician
+Town planner
+Toxicologist
+Tracer
+Track repairer
+Tracker
+Tractor assembler
+Tractor mechanic
+Traditional crafts hand embroider
+Traffic co-ordinator
+Traffic controller
+Traffic manager
+Traffic planner
+Train examiner
+Trainee associate
+Tram accident officer
+Tram car driver
+Tram conductor
+Tram controller
+Tram depot starter
+Tram signalman
+Tram traffic inspector
+Tram traffic regulator
+Tram traffic timetable inspector
+Transactional finance and accounting
+Transfer moulding operator
+Translator
+Transmission engineer
+Transport associate loader
+Transport booking clerk
+Transport general manager
+Transport manager
+Transport reservation clerk
+Transport service operator
+Trapper
+Travel consultants and organizers
+Treating plant operator
+Tree trimmer and pruner
+Trench digging machine operator
+Trimmer
+Tripler machine operator
+Trolley driver
+Trouser maker
+Trunk telephone operator
+Tube and rod drawer
+Tube extruder operator
+Tuber crop cultivator
+Tuberculosis specialist
+Tug master
+Tungsten inert gas welder
+Turbine and steam engine assembler
+Turbine mechanic
+Turner
+Turner hand wood
+Turner pottery and porcelain
+Turning
+Turret and capstan lathe operator
+Twister
+Two wheeler delivery associate
+Type caster
+Type dresser
+Tyre builder
+Tyre building operator
+Tyre inflation attendant
+Tyre moulder
+Tyre moulding operator
+Tyre repairer
+UPS assembly operator
+Umbrella examiner
+Umbrella maker
+Umpire
+Unani physician
+Unarmed security guard
+Undertaker
+Unloader
+Upper making
+Urologist
+User interface developer
+Usher
+VFX editor
+Vacuum plant operator
+Vacuum plastic forming machine operator
+Valuer
+Vegetables cultivator
+Vehicle
+Vehicle assembly fitter
+Vehicle glazier
+Vehicle upholsterer
+Vending machine attendant
+Vendor development executive
+Veneer cutter
+Venereologist
+Ventriloquist
+Verification engineer
+Vertical machining centre
+Vertical pipe core maker
+Vertical pipe moulder
+Vertical pipe moulding rammer
+Veterinarian
+Veterinary science assistant professors
+Veterinary vaccinator
+Village blacksmith
+Village carpenter
+Village level worker
+Village postman
+Viniculturist
+Vision technician
+Visual inspection
+Vocational guidance officer
+Vocational rehabilitation counsellor
+Voice
+Voice over artist
+Voice pathologist
+Volume man
+Wafer baking machine operator
+Wagon driller
+Wallpaper fixer
+Warehouse binner
+Warehouse packer
+Warehouse picker
+Warehouse supervisor
+Warp knitter
+Warp tying machineman
+Warping boy
+Warranty in-charge
+Warranty processor
+Washer
+Washing machine operator
+Washing machineman
+Washing plant operator
+Waste machine man
+Wastewater systems design
+Wastewater treatment plant operator
+Watch repairer
+Watchman
+Water carrier
+Water purification chemist
+Water supply general manager
+Water supply manager
+Water treatment
+Waterworks engineer
+Waterworks hydrographer
+Waterworks pump station operator
+Wave soldering machine operator
+Wax model making supervisor
+Wax piece maker
+Wax setter
+Wax tree maker
+Waxing man
+Weather observer
+Weaver power loom
+Weaving master
+Web designer
+Web developer
+Weigher
+Welding assistant
+Welding machine setter
+Welding operator
+Welding supervisor
+Welding technician
+Well digger
+Well digger helper
+Well drilling general manager
+Well drilling manager
+Well drilling supervisor and foreman
+Well puller
+Well pulling supervisor
+Welt sewing machine operator
+Wet disk operator
+Wet operations
+Wet sweeper
+Wheat and oats flake miller
+Wheat cultivator
+Wheel grinder
+Whip maker
+White washer
+Whitesmith
+Wholesale dealer
+Wholesale trade general manager
+Wholesale trade manager
+Wholesale trade sales supervisor
+Wholesale trade salesman
+Wig maker
+Wigman
+Winchman
+Wind instrument instrumental musician
+Winder textile
+Winding engineman
+Winding operator
+Window cleaner
+Window opener
+Wire bonding operator
+Wire drawer
+Wire drawing machine operator
+Wire saw operator
+Wireless inspector electronics
+Wireless operator
+Wireless supervisor
+Wiring electrical supervisor
+Wiring inspector and bank tester
+Withering loft attendant
+Women patroller
+Women's welfare officer
+Women's welfare organizer
+Wood anatomist
+Wood bender
+Wood charcoal burner
+Wood chopping machine operator
+Wood cutter
+Wood digester operator
+Wood furniture maker
+Wood impregnator
+Wood inlayer
+Wood joiner
+Wood kiln operator
+Wood lacquerer
+Wood machinist
+Wood marker
+Wood moulder
+Wood pattern marker
+Wood pith worker
+Wood planer
+Wood polisher
+Wood router
+Wood sports goods maker
+Wood technologist
+Wood toy maker
+Wood treater
+Wood wool machine operator
+Wood work and furniture painter
+Wood working examiner
+Wood working supervisor and foreman
+Wool batching worker
+Wool dyer
+Wool scouring man
+Wool scouring supervisor
+Wool sorter
+Wool washing and scouring operator
+Woollen garnett machineman
+Woollen yarn scouringman
+Works poor attendant
+Workshop machine and equipment assembler
+Workshop manager
+Workshop viewer
+Wrapper
+Writing
+X-ray mechanic
+Yard officer
+Yarn tester
+Yeast maker
+Zari hand embroiderer
+Zoo veterinarian
+Zoological laboratory assistant
+Zoologist

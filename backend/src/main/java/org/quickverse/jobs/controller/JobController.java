@@ -9,6 +9,7 @@ import org.quickverse.jobs.dto.OtherDTO;
 import org.quickverse.jobs.entity.Job;
 import org.quickverse.jobs.interceptor.Caller;
 import org.quickverse.jobs.service.BookingService;
+import org.quickverse.jobs.service.JobNameService;
 import org.quickverse.jobs.service.JobService;
 import org.quickverse.jobs.service.ReportService;
 import org.springframework.data.domain.Page;
@@ -27,6 +28,7 @@ public class JobController {
     private final JobService jobs;
     private final BookingService bookings;
     private final ReportService reports;
+    private final JobNameService names;
 
     @GetMapping("/jobs")
     public Page<JobDTO.Card> browse(Caller caller, @RequestParam Job.Kind kind,
@@ -39,6 +41,12 @@ public class JobController {
     @GetMapping("/jobs/counts")
     public JobDTO.Counts counts(Caller caller) {
         return jobs.counts(caller);
+    }
+
+    /** Job names for the search box when posting. */
+    @GetMapping("/job-names")
+    public List<String> jobNames(Caller caller, @RequestParam String q) {
+        return names.search(q);
     }
 
     @GetMapping("/jobs/{id}")

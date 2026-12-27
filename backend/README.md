@@ -16,6 +16,8 @@ Java 25, Spring Boot 3.5.16, PostgreSQL 17, Flyway, Lombok, Firebase Admin 9.1.1
 | Booking | 2 at a time, not at the same time. Interviews open 3 days ahead. Closes 3 hours before |
 | Interviews | Start times from 10 AM to 5 PM, India time |
 | Misses | 2 in 30 days stops booking for 7 days. The worker can object (`/dispute`), and that miss stops counting |
+| Job names | The owner can post any job name and it is live at once. Bad words, links and phone numbers are refused (`TextRules`) |
+| Pay | Per month, week, day, piece or whole job |
 | Still open? | Asked after 3 days. No answer in 24 hours hides the job |
 | Fake jobs | 3 different people reporting a job puts it on hold until an admin decides |
 | Not allowed in text | Phone numbers (public text), 12-digit ID numbers, "men only" / "women only" |
@@ -82,9 +84,9 @@ The service refuses to start if one of the first six is missing or unsafe.
 | Devices | `POST /devices`, `DELETE /devices/{deviceId}` |
 | Find work | `GET /jobs?kind=REGULAR&indoor&lat&lng&page&size`, `GET /jobs/counts`, `GET /jobs/{id}` |
 | Book | `POST /jobs/{id}/bookings`, `GET /bookings`, `GET /bookings/{id}`, `PUT /bookings/{id}/slot`, `POST /bookings/{id}/cancel`, `/outcome`, `/dispute` |
-| Hire | `POST` `GET /employer/jobs`, `GET` `PUT /employer/jobs/{id}`, `POST /employer/jobs/{id}/slots`, `/still-open`, `/show`, `/hide`, `/close`, `GET /employer/jobs/{id}/bookings`, `POST /employer/bookings/{id}/attendance`, `/cancel`, `POST /photos` |
+| Hire | `GET /job-names?q=`, `POST` `GET /employer/jobs`, `GET` `PUT /employer/jobs/{id}`, `POST /employer/jobs/{id}/slots`, `/still-open`, `/show`, `/hide`, `/close`, `GET /employer/jobs/{id}/bookings`, `POST /employer/bookings/{id}/attendance`, `/cancel`, `POST /photos` |
 | Report | `POST /reports` |
-| Admin | `GET /admin/jobs`, `GET /admin/reports`, `POST /admin/reports/{id}/resolve`, `/admin/jobs/{id}/remove`, `/restore`, `/admin/users/{id}/block`, `/unblock` |
+| Admin | `GET /admin/job-names` (names owners typed that we don't have), `GET /admin/jobs`, `GET /admin/reports`, `POST /admin/reports/{id}/resolve`, `/admin/jobs/{id}/remove`, `/restore`, `/admin/users/{id}/block`, `/unblock` |
 | Cloud Scheduler | `POST /internal/dispatch` (every minute), `POST /internal/housekeeping` (every hour) |
 
 Errors have the same shape as the live server. Codes are in `JobsErrorEnum`. Only 1042 and 1047 mean "log the person out".
@@ -94,3 +96,13 @@ Pushes hold one `data` key with a JSON string: `type`, `jobId`, `bookingId`, `de
 ## Minimum wage warning
 
 Off until a rate is loaded. Add a row to `minimum_wage_rate` only after the labour office confirms Beed's zone and the dates.
+
+## Job names
+
+`GET /job-names?q=` finds jobs while the owner types, also in local words ("gadi" finds Driver) and with small spelling mistakes.
+
+- `src/main/resources/job-names.tsv`: our own list, one job per line with its local words. These always come first.
+- `src/main/resources/job-names-government.txt`: names from the National Classification of Occupations 2015, one per line.
+- A new name typed by two or more owners is suggested to others too.
+
+To add a job, add a line to `job-names.tsv` and deploy again.

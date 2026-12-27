@@ -18,6 +18,7 @@ export const payText = (job: { payMin: number; payMax: number }) =>
 
 export const UNIT: Record<PayUnit, string> = {
   MONTH: 'per month',
+  WEEK: 'per week',
   DAY: 'per day',
   PIECE: 'per piece',
   JOB: 'for the whole job',
@@ -239,6 +240,13 @@ export const box = StyleSheet.create({
 });
 
 const s = StyleSheet.create({
+  preview: {
+    backgroundColor: C.card,
+    borderRadius: 22,
+    borderWidth: 1,
+    borderColor: C.line,
+    overflow: 'hidden',
+  },
   home: {
     flexDirection: 'row',
     gap: 12,
@@ -289,3 +297,47 @@ const s = StyleSheet.create({
     marginTop: 4,
   },
 });
+
+/** What people will see, for the owner to check. The shop name and address stay hidden until someone books. */
+export const Preview = ({
+  job,
+  photoUrl,
+  lines,
+}: {
+  job: { title: string; payMin: number; payMax: number; payUnit: PayUnit; payday: string | null };
+  photoUrl?: string | null;
+  lines: [IconName, string][];
+}) => {
+  const { t } = useJobs();
+  return (
+    <View style={s.preview}>
+      {photoUrl && <Photo uri={photoUrl} style={{ height: 160 }} />}
+      <View style={{ padding: 18, gap: 4 }}>
+        <Txt kind="h2">{t(job.title)}</Txt>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', gap: 6 }}>
+          <Txt kind="pay" style={{ fontSize: 24, letterSpacing: -0.5 }}>
+            {payText(job)}
+          </Txt>
+          <Txt kind="small" color={C.ink2}>
+            {t(UNIT[job.payUnit])}
+          </Txt>
+        </View>
+        {job.payday && (
+          <Txt kind="small" color={C.ink2} style={{ marginBottom: 6 }}>
+            {`${t(job.payday === 'Same day' ? 'Money paid' : 'Salary paid')}: ${t(job.payday)}`}
+          </Txt>
+        )}
+        {lines.map(([icon, text]) => (
+          <Row key={icon + text} style={{ alignItems: 'flex-start', paddingVertical: 3 }}>
+            <View style={{ paddingTop: 2 }}>
+              <Icon name={icon} size={18} color={C.ink2} />
+            </View>
+            <Txt kind="small" style={[{ flex: 1, fontSize: 15, lineHeight: 22 }, font(500)]}>
+              {text}
+            </Txt>
+          </Row>
+        ))}
+      </View>
+    </View>
+  );
+};

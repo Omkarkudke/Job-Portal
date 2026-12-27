@@ -21,7 +21,7 @@ import {
   Txt,
 } from '../ui';
 import { useLoad } from '../useLoad';
-import { DOC } from './Job';
+import { DOC } from '../draft';
 
 export const phoneText = (phone: string) => phone.replace(/^91(\d{5})(\d{5})$/, '$1 $2');
 export const callPhone = (phone: string) => Linking.openURL(`tel:+${phone}`).catch(() => undefined);

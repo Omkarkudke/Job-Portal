@@ -1,44 +1,35 @@
 import { createApi, JobsError } from '../api';
 import { pushTarget } from '../push';
-import { missing, toSave } from '../screens/PostJob';
+import {
+  convertPay,
+  Draft,
+  EMPTY,
+  missing,
+  moveTime,
+  pickJob,
+  setOneDay,
+  slotsOf,
+  StepName,
+  toSave,
+} from '../draft';
+import { findHere, JOBS } from '../joblist';
+import { flip } from '../screens/Details';
 import { translate } from '../text';
 import { clockText, dayOf, hoursLong, hoursText, momentOf, timeOf, weekday } from '../time';
 import { WORDS } from '../words';
 
-const draft = {
+const NOON = Date.parse('2026-12-28T06:30:00.000Z'); // Monday 12:00 in India
+const draft: Draft = {
+  ...EMPTY,
   title: ' Painter ',
-  kind: 'REGULAR' as const,
-  photoKey: null,
-  photoUrl: null,
-  indoor: true,
-  urgency: 'THIS_WEEK' as const,
   people: 2,
   payMin: '14000',
-  payMax: '',
-  payUnit: 'MONTH' as const,
-  payday: null,
-  shift: 'DAY' as const,
-  from: '10:00:00',
-  to: '19:00:00',
-  weeklyOff: 'Mon',
-  startsAt: null,
-  extras: [],
-  tasks: [
-    { text: 'Paint', yes: true },
-    { text: 'Clean', yes: false },
-    { text: 'Not answered', yes: null },
-  ],
-  must: ['Speaks Marathi'],
-  docs: ['Any one photo ID'],
-  dress: '',
-  note: ' ',
   business: 'Shop',
-  second: '9876543210',
+  second: '919876543210',
   address: 'Lane 1',
   area: 'Mondha',
   point: { lat: 18.99, lng: 75.76 },
 };
-const slots = [{ startsAt: '2026-12-28T05:30:00.000Z', capacity: 1 }];
 
 describe('India time', () => {
   it('does not depend on the time zone of the phone', () => {
@@ -56,35 +47,94 @@ describe('India time', () => {
 
 describe('Posting a job', () => {
   it('sends what the backend expects', () => {
-    const body = toSave(draft, slots, 'ref');
-    expect(body).toMatchObject({
+    const slots = [{ startsAt: '2026-12-28T05:30:00.000Z', capacity: 1 }];
+    expect(toSave(draft, slots, 'ref')).toMatchObject({
+      clientRef: 'ref',
       title: 'Painter',
       payMin: 14000,
       payMax: 14000,
+      payday: '5th of the month',
+      shift: 'DAY',
+      weeklyOff: 'Mon',
       secondPhone: '919876543210',
       note: null,
       startsAt: null,
+      details: [{ type: 'DOCUMENT', text: 'Any one photo ID', must: true }],
       slots,
     });
-    expect(body.details).toEqual([
-      { type: 'TASK', text: 'Paint', yes: true, must: false },
-      { type: 'TASK', text: 'Clean', yes: false, must: false },
-      { type: 'REQUIREMENT', text: 'Speaks Marathi', must: true },
-      { type: 'DOCUMENT', text: 'Any one photo ID', must: true },
-    ]);
   });
-  it('leaves out interview times and weekly off for one-time work', () => {
-    const body = toSave({ ...draft, kind: 'ONE_TIME', startsAt: slots[0].startsAt }, slots);
-    expect(body).toMatchObject({ startsAt: slots[0].startsAt, weeklyOff: null, shift: null });
+  it('makes one meeting time an hour for two weeks, not on the weekly off', () => {
+    const slots = slotsOf(draft, NOON);
+    expect(slots[0]).toEqual({ startsAt: '2026-12-29T05:30:00.000Z', capacity: 2 }); // Tuesday 11 AM
+    expect(slots).toHaveLength(12 * 6);
+    // Today still counts when the time is 3 hours away or more
+    expect(slotsOf({ ...draft, weeklyOff: null }, NOON)[0].startsAt).toBe(
+      '2026-12-28T10:30:00.000Z'
+    );
+    // Never more than the backend takes in one go
+    expect(
+      slotsOf({ ...draft, weeklyOff: null, meetFrom: 10, meetTo: 18 }, NOON - 11 * 3600_000).length
+    ).toBeLessThanOrEqual(120);
+  });
+  it('fills in a known job and leaves the pay of an unknown job empty', () => {
+    expect(pickJob(draft, 'Driver')).toMatchObject({
+      payMin: '16000',
+      payMax: '20000',
+      indoor: false,
+    });
+    expect(pickJob(draft, 'Driver').details).toHaveLength(2);
+    expect(pickJob(draft, 'Electrician').kind).toBe('SKILLED');
+    expect(pickJob(draft, 'Band master')).toMatchObject({
+      payMin: '',
+      payMax: '',
+      kind: 'REGULAR',
+    });
+  });
+  it('switches to one day and back', () => {
+    const once = setOneDay(pickJob(draft, 'Electrician'), true);
+    expect(once).toMatchObject({ kind: 'ONE_TIME', payUnit: 'DAY', payMin: '500' });
+    const body = toSave(once, []);
+    expect(body).toMatchObject({ weeklyOff: null, shift: null, payday: 'Same day' });
+    expect(body.startsAt).toBe(momentOf(once.day, 10));
     expect(body.slots).toBeUndefined();
+    expect(setOneDay(once, false)).toMatchObject({ kind: 'SKILLED', payUnit: 'MONTH' });
+    expect(convertPay('', 'MONTH', 'DAY')).toBe('');
   });
   it('says what is missing', () => {
-    expect(missing(1, { ...draft, title: ' ' }, null)).toBeTruthy();
-    expect(missing(2, { ...draft, payMax: '100' }, null)).toBeTruthy();
-    expect(missing(4, draft, [])).toBeTruthy();
-    expect(missing(4, { ...draft, second: '12345' }, slots)).toBeTruthy();
-    expect(missing(4, { ...draft, point: null }, slots)).toBeTruthy();
-    expect([1, 2, 3, 4].map(step => missing(step, draft, slots))).toEqual([null, null, null, null]);
+    const steps: StepName[] = ['job', 'pay', 'time', 'shop', 'meet', 'check'];
+    expect(steps.map(step => missing(step, draft))).toEqual(steps.map(() => null));
+    expect(missing('job', { ...draft, title: ' ' })).toBeTruthy();
+    expect(missing('pay', { ...draft, payMin: '' })).toBeTruthy();
+    expect(missing('pay', { ...draft, payMax: '100' })).toBeTruthy();
+    expect(missing('time', { ...draft, to: draft.from })).toBeTruthy();
+    expect(missing('time', { ...draft, kind: 'ONE_TIME', day: 0 })).toBeTruthy();
+    expect(missing('shop', { ...draft, point: null })).toBeTruthy();
+    expect(missing('meet', { ...draft, meetDays: [] })).toBeTruthy();
+  });
+  it('moves the clock by half an hour, also past midnight', () => {
+    expect(moveTime('10:00:00', -1)).toBe('09:30:00');
+    expect(moveTime('23:30:00', 1)).toBe('00:00:00');
+    expect(moveTime('00:00:00', -1)).toBe('23:30:00');
+  });
+  it('ticks and unticks a line', () => {
+    const on = flip([], 'TASK', 'Cook food');
+    expect(on).toEqual([{ type: 'TASK', text: 'Cook food', yes: true, must: false }]);
+    expect(flip(on, 'TASK', 'Cook food')).toEqual([]);
+  });
+});
+
+describe('Job list', () => {
+  it('has no job twice and every text in Marathi and Hindi', () => {
+    expect(new Set(JOBS.map(x => x.title)).size).toBe(JOBS.length);
+    const texts = JOBS.flatMap(x => [x.title, ...x.tasks, ...(x.must ?? [])]);
+    expect(texts.filter(x => !(x in WORDS))).toEqual([]);
+    JOBS.forEach(x => expect(x.pay[0]).toBeLessThan(x.pay[1]));
+  });
+  it('finds a job without the internet, in English and Marathi', () => {
+    const mr = (text: string) => translate('mr', text);
+    expect(findHere('dri', x => x)).toEqual(['Driver', 'Truck driver']);
+    expect(findHere('सुता', mr)).toEqual(['Carpenter']);
+    expect(findHere(' ', mr)).toEqual([]);
   });
 });
 
@@ -99,6 +149,9 @@ describe('Languages', () => {
     expect(translate('en', '{n} km', { n: 2 })).toBe('2 km');
     expect(translate('mr', '{n} km', { n: 2 })).toBe('2 किमी');
     expect(translate('hi', 'My own words')).toBe('My own words');
+    expect(translate('mr', '5th of the month')).toBe('5 तारखेला');
+    expect(translate('hi', 'Every Sat')).toBe('हर शनिवार');
+    expect(translate('en', 'Every Sat')).toBe('Every Sat');
   });
 });
 

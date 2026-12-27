@@ -1,1086 +1,975 @@
-import React, { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import type { Detail, Kind, MyJob, NewSlot, PayUnit, SaveJob, Shift, Slot, Urgency } from '../api';
-import { UNIT } from '../cards';
+import React, { useEffect, useRef, useState } from 'react';
+import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import type { MyJob, PayUnit, Urgency } from '../api';
+import { payText, Preview } from '../cards';
+import {
+  convertPay,
+  Draft,
+  EMPTY,
+  fromJob,
+  meetDays,
+  missing,
+  moveTime,
+  payStep,
+  pickJob,
+  setOneDay,
+  shopOf,
+  slotsOf,
+  StepName,
+  toSave,
+  WEEK,
+} from '../draft';
+import type { IconName } from '../icons';
+import { findHere, FIRST, JOBS, MORE, readyJob } from '../joblist';
 import { useJobs } from '../JobsContext';
 import type { Props } from '../routes';
-import { TEMPLATES } from '../templates';
 import {
-  clockText,
-  dayNumber,
-  dayOf,
-  hoursLong,
-  momentOf,
-  T,
-  timeOf,
-  today,
-  weekday,
-  whenText,
-} from '../time';
+  Boxes,
+  Hint,
+  Open,
+  Pair,
+  PlusMinus,
+  SmallWindow,
+  Step,
+  StepTitle,
+  TextBtn,
+  Tile,
+  Tiles,
+} from '../steps';
+import { clock, clockText, hoursLong, hoursText, nearDay, T, today } from '../time';
 import {
-  AppBar,
   Btn,
   C,
-  Card,
   Choice,
   Failed,
   Field,
+  font,
   Icon,
   Input,
+  Link,
   Loading,
-  Page,
-  Photo,
-  Pick,
-  Picks,
   Problem,
-  Row,
-  Seg,
-  Sheet,
   Stepper,
+  TextInput,
   Txt,
 } from '../ui';
 import { useLoad } from '../useLoad';
-import { DOC, SHIFT } from './Job';
-import { phoneText } from './Bookings';
+import { Days, HourSheet } from './Times';
 
-const PAYDAYS = ['1st–5th of month', 'Every week', 'Same day'];
-const EXTRAS = [
-  'Bonus on sales',
-  'Tea and snacks',
-  'Meals',
-  'Room to stay',
-  'Petrol',
-  'Uniform',
-  'Tools',
-  'Overtime pay',
-  'PF and ESI',
-];
-const WEEK = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const DOCS = [DOC, 'Driving licence', 'Certificates', 'Resume', 'Passport photo'];
-const HOUR = 3600_000;
+const digits = (text: string, max: number) => text.replace(/\D/g, '').slice(0, max);
+const hour = (h: number) => clock(h, 0).replace(':00', '');
 
-const KINDS: [Kind, string, string][] = [
-  ['REGULAR', 'Regular job', 'A steady job. Easy to start, little or no training.'],
-  ['ONE_TIME', 'One time job', 'A few hours, one day or one event. Paid the same day.'],
-  ['SKILLED', 'Skilled job', 'They need training or experience.'],
-];
-const URGENCY: [Urgency, string, string, 'zap' | 'calendar' | 'briefcase'][] = [
-  ['URGENT', 'Urgent', 'Join today or tomorrow. The red label turns off after 24 hours.', 'zap'],
+const DAY_NAMES: Record<string, string> = {
+  Mon: 'Monday',
+  Tue: 'Tuesday',
+  Wed: 'Wednesday',
+  Thu: 'Thursday',
+  Fri: 'Friday',
+  Sat: 'Saturday',
+  Sun: 'Sunday',
+};
+const START: [Urgency, string, string, IconName][] = [
+  ['URGENT', 'Today or tomorrow', 'We mark the job as urgent for 24 hours.', 'zap'],
   ['THIS_WEEK', 'This week', 'Join within 7 days', 'calendar'],
   ['NO_HURRY', 'No hurry', 'Take time to find the right person', 'briefcase'],
 ];
+const startText = (u: Urgency) => START.find(x => x[0] === u)?.[1] ?? '';
 
-type Task = { text: string; yes: boolean | null };
-type Draft = {
-  title: string;
-  kind: Kind;
-  photoKey: string | null;
-  photoUrl: string | null;
-  indoor: boolean;
-  urgency: Urgency;
-  people: number;
-  payMin: string;
-  payMax: string;
-  payUnit: PayUnit;
-  payday: string | null;
-  shift: Shift;
-  from: string | null;
-  to: string | null;
-  weeklyOff: string | null;
-  startsAt: string | null;
-  extras: Detail[];
-  tasks: Task[];
-  must: string[];
-  docs: string[];
-  dress: string;
-  note: string;
-  business: string;
-  second: string;
-  address: string;
-  area: string;
-  point: { lat: number; lng: number } | null;
+const PAY_FOR: Record<PayUnit, string> = {
+  MONTH: 'For one month',
+  WEEK: 'For one week',
+  DAY: 'For one day',
+  PIECE: 'For one piece',
+  JOB: 'For the whole job',
 };
 
-const EMPTY: Draft = {
-  title: '',
-  kind: 'REGULAR',
-  photoKey: null,
-  photoUrl: null,
-  indoor: true,
-  urgency: 'THIS_WEEK',
-  people: 1,
-  payMin: '',
-  payMax: '',
-  payUnit: 'MONTH',
-  payday: null,
-  shift: 'DAY',
-  from: '10:00:00',
-  to: '19:00:00',
-  weeklyOff: null,
-  startsAt: null,
-  extras: [],
-  tasks: [],
-  must: [],
-  docs: [DOC],
-  dress: '',
-  note: '',
-  business: '',
-  second: '',
-  address: '',
-  area: '',
-  point: null,
+const ordinal = (n: number) =>
+  n +
+  (n % 10 === 1 && n !== 11
+    ? 'st'
+    : n % 10 === 2 && n !== 12
+      ? 'nd'
+      : n % 10 === 3 && n !== 13
+        ? 'rd'
+        : 'th');
+const onDate = (n: number) => `${ordinal(n)} of the month`;
+const LAST = 'Last day of the month';
+
+const offText = (off: string | null, t: T) =>
+  !off || off === 'No day off'
+    ? t('No day off')
+    : off === 'Day changes'
+      ? t('Weekly off, day changes')
+      : t('{day} off', { day: t(DAY_NAMES[off] ?? off) });
+
+const daysText = (d: Draft, t: T) => {
+  const days = meetDays(d);
+  if (days.length === 7) return t('Every day');
+  const closed = WEEK.filter(x => !days.includes(x));
+  return closed.length === 1
+    ? t('Every day except {day}', { day: t(DAY_NAMES[closed[0]]) })
+    : days.map(x => t(x)).join(', ');
 };
 
-const fromJob = (j: MyJob): Draft => {
-  const texts = (type: Detail['type']) => j.details.filter(d => d.type === type);
-  return {
-    title: j.title,
-    kind: j.kind,
-    photoKey: j.photoKey,
-    photoUrl: j.photoUrl,
-    indoor: j.indoor,
-    urgency: j.urgency,
-    people: j.peopleNeeded,
-    payMin: String(j.payMin),
-    payMax: j.payMax === j.payMin ? '' : String(j.payMax),
-    payUnit: j.payUnit,
-    payday: j.payday,
-    shift: j.shift ?? 'DAY',
-    from: j.workFrom,
-    to: j.workTo,
-    weeklyOff: j.weeklyOff,
-    startsAt: j.startsAt,
-    extras: texts('EXTRA'),
-    tasks: texts('TASK').map(d => ({ text: d.text, yes: !!d.yes })),
-    must: texts('REQUIREMENT').map(d => d.text),
-    docs: texts('DOCUMENT').map(d => d.text),
-    dress: texts('DRESS')[0]?.text ?? '',
-    note: j.note ?? '',
-    business: j.businessName,
-    second: j.secondPhone?.slice(2) ?? '',
-    address: j.address,
-    area: j.area,
-    point: { lat: j.lat, lng: j.lng },
-  };
-};
-
-export const toSave = (d: Draft, slots: NewSlot[] | undefined, clientRef?: string): SaveJob => {
-  const once = d.kind === 'ONE_TIME';
-  const min = Number(d.payMin);
-  const line = (type: Detail['type'], text: string): Detail => ({
-    type,
-    text,
-    must: type !== 'DRESS',
-  });
-  return {
-    clientRef,
-    kind: d.kind,
-    category: d.title.trim().slice(0, 60),
-    title: d.title.trim(),
-    photoKey: d.photoKey,
-    indoor: d.indoor,
-    urgency: d.urgency,
-    peopleNeeded: d.people,
-    payMin: min,
-    payMax: d.payMax ? Number(d.payMax) : min,
-    payUnit: d.payUnit,
-    payday: d.payday,
-    shift: once ? null : d.shift,
-    workFrom: d.from,
-    workTo: d.to,
-    weeklyOff: once ? null : d.weeklyOff,
-    startsAt: once ? d.startsAt : null,
-    details: [
-      ...d.extras,
-      ...d.tasks
-        .filter(x => x.yes !== null)
-        .map((x): Detail => ({ type: 'TASK', text: x.text, yes: x.yes, must: false })),
-      ...d.must.map(x => line('REQUIREMENT', x)),
-      ...d.docs.map(x => line('DOCUMENT', x)),
-      ...(d.dress.trim() ? [line('DRESS', d.dress.trim())] : []),
-    ],
-    note: d.note.trim() || null,
-    businessName: d.business.trim(),
-    secondPhone: d.second ? `91${d.second}` : null,
-    address: d.address.trim(),
-    area: d.area.trim(),
-    lat: d.point?.lat ?? 0,
-    lng: d.point?.lng ?? 0,
-    slots: once ? undefined : slots,
-  };
-};
-
-/** What still has to be filled in on this step, or null when it is fine. */
-export const missing = (step: number, d: Draft, slots: NewSlot[] | null): string | null => {
-  if (step === 1) return d.title.trim() ? null : 'Choose the job, or type its name';
-  if (step === 2) {
-    if (!Number(d.payMin)) return 'Type the pay';
-    if (d.payMax && Number(d.payMax) < Number(d.payMin)) return 'The second amount must be bigger';
-    if (d.kind === 'ONE_TIME' && !d.startsAt) return 'Choose when the work starts';
-    return null;
-  }
-  if (step === 4) {
-    if (slots && !slots.length) return 'Pick at least one day and one time';
-    if (slots && slots.length > 30) return 'Too many times. Pick 30 or fewer';
-    if (!d.business.trim()) return 'Type your business name';
-    if (d.second && !/^[6-9]\d{9}$/.test(d.second)) return 'Check the second number';
-    if (!d.area.trim()) return 'Type the area';
-    if (!d.address.trim()) return 'Type the exact address';
-    if (!d.point) return 'Mark the place on the map';
-  }
-  return null;
-};
-
-const digits = (text: string, max: number) => text.replace(/\D/g, '').slice(0, max);
-const toggle = (list: string[], x: string) =>
-  list.includes(x) ? list.filter(y => y !== x) : [...list, x];
-
-/** A row of days. Only whole Indian days, so nobody gets a time in another time zone. */
-const Days = ({
-  from,
-  count,
-  picked,
-  onPick,
-}: {
-  from: number;
-  count: number;
-  picked: number[];
-  onPick: (day: number) => void;
-}) => {
-  const { t } = useJobs();
-  return (
-    <ScrollView
-      horizontal
-      showsHorizontalScrollIndicator={false}
-      contentContainerStyle={{ gap: 6 }}
-    >
-      {Array.from({ length: count }, (_, i) => from + i).map(d => {
-        const on = picked.includes(d);
-        return (
-          <Pressable
-            key={d}
-            accessibilityRole="button"
-            accessibilityState={{ selected: on }}
-            onPress={() => onPick(d)}
-            style={[s.day, on && s.on]}
-          >
-            <Txt kind="label" color={on ? '#ddd' : C.ink3}>
-              {t(weekday(d))}
-            </Txt>
-            <Txt kind="h3" color={on ? '#fff' : C.ink}>
-              {dayNumber(d)}
-            </Txt>
-          </Pressable>
-        );
-      })}
-    </ScrollView>
-  );
-};
-
-/** Interview times. Gives back every day × time that is still possible and not already there. */
-export const Times = ({
-  existing,
-  onChange,
-}: {
-  existing: Slot[];
-  onChange: (slots: NewSlot[]) => void;
-}) => {
-  const { t } = useJobs();
-  const [days, setDays] = useState<number[]>([]);
-  const [hours, setHours] = useState<number[]>([]);
-  const [each, setEach] = useState(1);
-  const has = new Set(existing.map(x => new Date(x.startsAt).getTime()));
-  const update = (d: number[], h: number[], n: number) => {
-    setDays(d);
-    setHours(h);
-    setEach(n);
-    onChange(
-      d.flatMap(day =>
-        h
-          .map(hour => momentOf(day, hour))
-          .filter(
-            at =>
-              new Date(at).getTime() > Date.now() + 3 * HOUR + 60_000 &&
-              !has.has(new Date(at).getTime())
-          )
-          .map(startsAt => ({ startsAt, capacity: n }))
-      )
-    );
-  };
-  const flip = (list: number[], x: number) =>
-    list.includes(x) ? list.filter(y => y !== x) : [...list, x].sort((a, b) => a - b);
-  // Too late for a first interview today once 5 PM is less than 3 hours away
-  const first =
-    new Date(momentOf(today(), 17)).getTime() > Date.now() + 3 * HOUR + 60_000
-      ? today()
-      : today() + 1;
-  return (
-    <>
-      <Field label={t('Days')} hint={t('{n} picked', { n: days.length })}>
-        <Days
-          from={first}
-          count={10}
-          picked={days}
-          onPick={d => update(flip(days, d), hours, each)}
-        />
-      </Field>
-      <Field
-        label={t('Times')}
-        hint={t('{n} picked', { n: hours.length })}
-        help={t('A time must be at least 3 hours from now.')}
-      >
-        <View style={s.times}>
-          {[10, 11, 12, 13, 14, 15, 16, 17].map(h => {
-            const on = hours.includes(h);
-            return (
-              <Pressable
-                key={h}
-                accessibilityRole="button"
-                accessibilityState={{ selected: on }}
-                onPress={() => update(days, flip(hours, h), each)}
-                style={[s.time, on && s.on]}
-              >
-                <Txt kind="strong" color={on ? '#fff' : C.ink} style={{ fontSize: 15 }}>
-                  {clockText(`${h}:0`).replace(':00', '')}
-                </Txt>
-              </Pressable>
-            );
-          })}
-        </View>
-      </Field>
-      <View style={{ height: 14 }} />
-      <Stepper
-        title={t('People per time')}
-        text={t('1 keeps interviews short')}
-        value={each}
-        max={20}
-        onChange={n => update(days, hours, n)}
-      />
-    </>
-  );
-};
-
-const HALF_HOURS = Array.from(
-  { length: 48 },
-  (_, i) => `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}:00`
-);
-
-const Hour = ({ value, onChange }: { value: string | null; onChange: (time: string) => void }) => {
-  const { t } = useJobs();
-  const [open, setOpen] = useState(false);
-  return (
-    <>
-      <Btn
-        plain
-        small
-        icon="clock"
-        label={value ? clockText(value) : t('Choose')}
-        onPress={() => setOpen(true)}
-        style={{ flex: 1, minHeight: 52 }}
-      />
-      <Sheet open={open} onClose={() => setOpen(false)}>
-        <Txt kind="h2" style={{ marginBottom: 14 }}>
-          {t('Choose a time')}
-        </Txt>
-        <ScrollView>
-          <View style={s.times}>
-            {[...HALF_HOURS.slice(10), ...HALF_HOURS.slice(0, 10)].map(x => (
-              <Pressable
-                key={x}
-                accessibilityRole="button"
-                onPress={() => {
-                  onChange(x);
-                  setOpen(false);
-                }}
-                style={[s.time, x === value && s.on]}
-              >
-                <Txt kind="label" color={x === value ? '#fff' : C.ink}>
-                  {clockText(x)}
-                </Txt>
-              </Pressable>
-            ))}
-          </View>
-        </ScrollView>
-      </Sheet>
-    </>
-  );
-};
-
-const Start = ({ value, onChange }: { value: string | null; onChange: (at: string) => void }) => {
-  const { t } = useJobs();
-  const [day, setDay] = useState(value ? dayOf(value) : today() + 1);
-  const [hour, setHour] = useState<string | null>(null);
-  const set = (d: number, h: string | null) => {
-    setDay(d);
-    setHour(h);
-    const [a, b] = (h ?? '').split(':').map(Number);
-    if (h) onChange(momentOf(d, a + b / 60));
-  };
-  const current = hour ?? (value ? to24(timeOf(value)) : null);
-  return (
-    <Field
-      label={t('When does the work start?')}
-      help={value ? whenText(value, t) : t('It must be at least 3 hours from now.')}
-    >
-      <Days from={today()} count={30} picked={[day]} onPick={d => set(d, current)} />
-      <Row style={{ marginTop: 10 }}>
-        <Hour value={current} onChange={h => set(day, h)} />
-      </Row>
-    </Field>
-  );
-};
-
-const to24 = (text: string) => {
-  const [, h, m, half] = /^(\d+):(\d+) (AM|PM)$/.exec(text) as RegExpExecArray;
-  return `${String((Number(h) % 12) + (half === 'PM' ? 12 : 0)).padStart(2, '0')}:${m}:00`;
-};
-
-/** Ready choices plus whatever the owner types. */
-const Options = ({
-  all,
-  on,
-  onChange,
-  add,
-}: {
-  all: string[];
-  on: string[];
-  onChange: (next: string[]) => void;
-  add: string;
-}) => {
-  const { t } = useJobs();
-  const [typing, setTyping] = useState<string | null>(null);
-  const save = () => {
-    const text = (typing ?? '').trim();
-    if (text && !on.includes(text)) onChange([...on, text]);
-    setTyping(null);
-  };
-  return (
-    <>
-      <Picks>
-        {[...new Set([...all, ...on])].map(x => (
-          <Pick key={x} label={t(x)} on={on.includes(x)} onPress={() => onChange(toggle(on, x))} />
-        ))}
-        <Pick icon="plus" label={add} onPress={() => setTyping('')} />
-      </Picks>
-      {typing !== null && <AddText value={typing} onChange={setTyping} onSave={save} />}
-    </>
-  );
-};
-
-const AddText = ({
-  value,
-  onChange,
-  onSave,
-}: {
-  value: string;
-  onChange: (text: string) => void;
-  onSave: () => void;
-}) => {
-  const { t } = useJobs();
-  return (
-    <Row style={{ marginTop: 10 }}>
-      <Input
-        autoFocus
-        value={value}
-        onChangeText={onChange}
-        onSubmitEditing={onSave}
-        maxLength={80}
-        style={{ flex: 1 }}
-      />
-      <Btn label={t('Add')} onPress={onSave} />
-    </Row>
-  );
+/** The lines on the preview card, the same when checking and at the end. */
+export const jobLines = (d: Draft, t: T, meet: boolean): [IconName, string][] => {
+  const hours = (hoursText(d.from, d.to) ?? '').replace(' – ', ` ${t('to')} `);
+  const extras = d.details.filter(x => x.type === 'EXTRA').map(x => t(x.text));
+  return [
+    d.kind === 'ONE_TIME'
+      ? ['clock', `${nearDay(toSave(d).startsAt as string, t)}, ${hours}`]
+      : ['clock', `${hours}, ${offText(d.weeklyOff, t)}`],
+    ['map-pin', `${t(d.area.trim())}, ${t('Beed')}`],
+    ...(meet && d.kind !== 'ONE_TIME'
+      ? ([
+          [
+            'calendar-check',
+            `${t('Meet')}: ${daysText(d, t)}, ${hour(d.meetFrom)} ${t('to')} ${hour(d.meetTo)}`,
+          ],
+        ] as [IconName, string][])
+      : []),
+    ...(extras.length ? ([['gift', extras.join(', ')]] as [IconName, string][]) : []),
+  ];
 };
 
 export const PostJob = ({ navigation, route }: Props<'PostJob'>) => {
   const { api } = useJobs();
   const id = route.params?.id;
-  const [job, setJob] = useState<MyJob | null>(null);
+  // A changed job needs its own answers. A new job only borrows the shop from the last one.
+  const [start, setStart] = useState<{ job: MyJob | null; draft: Draft } | null>(null);
   const { error, reload } = useLoad(async () => {
-    if (id && !job) setJob(await api.myJob(id));
+    if (id) {
+      const job = await api.myJob(id);
+      setStart({ job, draft: fromJob(job) });
+    } else if (!start) {
+      const last = await api.myJobs().then(
+        list => list[0],
+        () => undefined
+      );
+      setStart({ job: null, draft: last ? { ...EMPTY, ...shopOf(last) } : EMPTY });
+    }
   });
-  if (id && !job)
+  if (!start)
     return error ? (
       <Failed text={error} onRetry={reload} onBack={navigation.goBack} />
     ) : (
       <Loading />
     );
-  return <Form job={job} navigation={navigation} />;
+  return <Form key={start.job?.id} job={start.job} start={start.draft} navigation={navigation} />;
 };
 
 const Form = ({
   job,
+  start,
   navigation,
 }: {
   job: MyJob | null;
+  start: Draft;
   navigation: Props<'PostJob'>['navigation'];
 }) => {
-  const { api, host, t, me, problem } = useJobs();
-  const [d, setDraft] = useState<Draft>(() => (job ? fromJob(job) : EMPTY));
-  const [step, setStep] = useState(1);
-  const [other, setOther] = useState(() => !!job && !TEMPLATES.some(x => x.title === job.title));
-  const [newTask, setNewTask] = useState<string | null>(null);
-  const [slots, setSlots] = useState<NewSlot[]>([]);
+  const { api, t, problem } = useJobs();
+  const [d, setDraft] = useState(start);
+  // A new job goes through every question. Changing a job starts at the end and opens one question at a time.
+  const [step, setStep] = useState<StepName>(job ? 'check' : 'job');
+  const [before, setBefore] = useState(start);
   const [error, setError] = useState<string | null>(null);
   const [clientRef] = useState(() => `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+  const knownShop = !!start.point && !job;
+  const once = d.kind === 'ONE_TIME';
+  const locked = !!job && job.booked > 0;
+
+  const steps: StepName[] = once
+    ? ['job', 'pay', 'time', 'shop', 'check']
+    : ['job', 'pay', 'time', 'shop', 'meet', 'check'];
+  const at = steps.indexOf(step);
   const set = (change: Partial<Draft>) => {
     setDraft(old => ({ ...old, ...change }));
     setError(null);
   };
-  const template = TEMPLATES.find(x => x.title === d.title);
-  const once = d.kind === 'ONE_TIME';
-  const booked = !!job && job.booked > 0;
-
-  const setKind = (kind: Kind) =>
-    set({
-      kind,
-      ...(kind === 'ONE_TIME'
-        ? { payUnit: 'DAY' as const, payday: 'Same day' }
-        : { payUnit: 'MONTH' as const, payday: null }),
-    });
-  const choose = (title: string) => {
-    const x = TEMPLATES.find(y => y.title === title);
-    if (!x) return;
-    setOther(false);
-    set({
-      title,
-      ...(job ? {} : { indoor: x.indoor }),
-      tasks: x.tasks.map(text => ({ text, yes: null })),
-      must: [],
-      docs: x.docs.length ? x.docs : [DOC],
-    });
-    if (!job && x.kind !== d.kind) setKind(x.kind);
+  const go = (to: StepName) => {
+    setError(null);
+    setStep(to);
+  };
+  const open = (to: StepName) => {
+    setBefore(d);
+    go(to);
   };
   const back = () => {
-    setError(null);
-    if (step > 1) setStep(step - 1);
-    else navigation.goBack();
+    if (job && step !== 'check') {
+      // Leaves the question without keeping the new answer
+      setDraft(before);
+      return go('check');
+    }
+    if (job || at === 0) return navigation.goBack();
+    go(steps[at - 1]);
   };
-  const run = async (work: () => Promise<unknown>) => {
+  const next = () => {
+    const wrong = missing(step, d);
+    if (wrong) return setError(t(wrong));
+    go(job ? 'check' : steps[at + 1]);
+  };
+  const choose = (title: string) => {
+    if (job) {
+      set({ title, indoor: readyJob(title) ? !readyJob(title)?.outdoor : d.indoor });
+      return go('check');
+    }
+    if (title !== d.title) setDraft(pickJob(d, title));
+    go('pay');
+  };
+  const post = async () => {
+    // Times may have passed while the page was open
+    const wrong = steps.find(x => missing(x, d));
+    if (wrong && !locked) {
+      go(wrong);
+      return setError(t(missing(wrong, d) as string));
+    }
     try {
       setError(null);
-      await work();
+      if (job) {
+        await api.edit(job.id, toSave(d));
+        return navigation.goBack();
+      }
+      const posted = await api.post(toSave(d, slotsOf(d), clientRef));
+      navigation.reset({
+        index: 1,
+        routes: [{ name: 'MyJobs' }, { name: 'Posted', params: { id: posted.id } }],
+      });
     } catch (e) {
       setError(problem(e));
     }
   };
-  const next = async () => {
-    const wrong = missing(step, d, once || job ? null : slots);
-    if (wrong) return setError(t(wrong));
-    if (step < 4) return setStep(step + 1);
-    await run(async () => {
-      if (job) {
-        await api.edit(job.id, toSave(d, undefined));
-        navigation.goBack();
-      } else {
-        const posted = await api.post(toSave(d, slots, clientRef));
-        navigation.reset({
-          index: 1,
-          routes: [{ name: 'MyJobs' }, { name: 'Posted', params: { id: posted.id } }],
-        });
-      }
-    });
-  };
-  const addPhoto = () =>
-    run(async () => {
-      const file = await host.pickPhoto();
-      if (file) set(await api.photo(file));
-    });
-  const here = async () => {
+
+  /** Saves first, so nothing changed here is lost. */
+  const details = async () => {
+    if (!job) return;
     try {
-      set({ point: await host.getLocation() });
-    } catch {
-      setError(t('We couldn’t find your location. Turn on location and try again'));
+      await api.edit(job.id, toSave(d));
+      navigation.replace('Details', { id: job.id });
+    } catch (e) {
+      setError(problem(e));
     }
   };
 
-  const steps: Record<number, () => React.ReactNode> = {
-    1: () => (
-      <>
-        <Txt kind="title">{t('What job is this?')}</Txt>
-        <View style={{ height: 14 }} />
-        <Picks>
-          {TEMPLATES.map(x => (
-            <Pick
-              key={x.title}
-              label={t(x.title)}
-              on={!other && d.title === x.title}
-              onPress={() => choose(x.title)}
-            />
-          ))}
-          <Pick
-            icon="plus"
-            label={t('Other job')}
-            on={other}
-            onPress={() => {
-              setOther(true);
-              set({ title: '', tasks: [], must: [], docs: [DOC] });
-            }}
-          />
-        </Picks>
-        {other && (
-          <Input
-            value={d.title}
-            onChangeText={title => set({ title })}
-            maxLength={60}
-            placeholder={t('Name of the job')}
-            accessibilityLabel={t('Name of the job')}
-            style={{ marginTop: 10 }}
-          />
-        )}
-        {!job && (
-          <Field label={t('What kind of job is it?')}>
-            <View style={{ gap: 8 }}>
-              {KINDS.map(([kind, title, text]) => (
-                <Choice
-                  key={kind}
-                  title={t(title)}
-                  text={t(text)}
-                  on={d.kind === kind}
-                  onPress={() => setKind(kind)}
-                />
-              ))}
-            </View>
-          </Field>
-        )}
-        <Field
-          label={t('Photo of the work')}
-          hint={t('Optional')}
-          help={t('Use a real photo of your place or the work, not a poster.')}
-        >
-          {d.photoUrl && <Photo uri={d.photoUrl} style={s.photo} />}
-          <Btn
-            plain
-            icon="camera"
-            label={t(d.photoUrl ? 'Change photo' : 'Add a photo')}
-            onPress={addPhoto}
-          />
-        </Field>
-        <Field label={t('Where is the work?')}>
-          <Seg
-            options={[
-              ['in', t('Indoor')],
-              ['out', t('Outdoor')],
-            ]}
-            value={d.indoor ? 'in' : 'out'}
-            onChange={x => set({ indoor: x === 'in' })}
-          />
-        </Field>
-        <Field label={t('How soon do you need them?')}>
-          <View style={{ gap: 8 }}>
-            {URGENCY.map(([u, title, text, icon]) => (
-              <Choice
-                key={u}
-                icon={<Icon name={icon} color={u === 'URGENT' ? C.red : C.ink} />}
-                title={t(title)}
-                text={t(text)}
-                on={d.urgency === u}
-                onPress={() => set({ urgency: u })}
-              />
-            ))}
-          </View>
-        </Field>
-        <View style={{ height: 20 }} />
-        <Stepper
-          title={t('How many people?')}
-          text={t('You can change this later')}
-          value={d.people}
-          max={50}
-          onChange={people => set({ people })}
-        />
-      </>
+  if (step === 'job')
+    return (
+      <ChooseJob
+        progress={job ? 1 : 1 / steps.length}
+        title={d.title}
+        close={!job}
+        onBack={back}
+        onPick={choose}
+      />
+    );
+
+  const body = {
+    pay: () => <Pay d={d} set={set} change={setDraft} canSwitch={!job} />,
+    time: () => <Timings d={d} set={set} />,
+    shop: () => <Shop d={d} set={set} known={knownShop} fail={setError} />,
+    meet: () => <Meet d={d} set={set} />,
+    check: () => (
+      <Check d={d} set={set} job={job} locked={locked} onOpen={open} onDetails={details} />
     ),
-    2: () => (
-      <>
-        <Txt kind="title">{t('Pay and timing')}</Txt>
-        {booked && <Locked t={t} />}
-        <Field label={t(once ? 'Pay' : 'Salary')} hint={t('Second amount is optional')}>
-          <Row style={{ marginBottom: 10 }}>
-            <Input
-              before="₹"
-              keyboardType="number-pad"
-              editable={!booked}
-              accessibilityLabel={t('Pay')}
-              value={d.payMin}
-              onChangeText={x => set({ payMin: digits(x, 7) })}
-              style={{ flex: 1 }}
-            />
-            <Txt color={C.ink3}>{t('to')}</Txt>
-            <Input
-              before="₹"
-              keyboardType="number-pad"
-              editable={!booked}
-              accessibilityLabel={t('Second amount is optional')}
-              value={d.payMax}
-              onChangeText={x => set({ payMax: digits(x, 7) })}
-              style={{ flex: 1 }}
-            />
-          </Row>
-          <Picks>
-            {(Object.keys(UNIT) as PayUnit[]).map(u => (
-              <Pick
-                key={u}
-                label={t(UNIT[u])}
-                on={d.payUnit === u}
-                onPress={() => !booked && set({ payUnit: u })}
-              />
-            ))}
-          </Picks>
-        </Field>
-        <Field label={t(once ? 'Money is paid' : 'Salary is paid')}>
-          <Picks>
-            {PAYDAYS.map(x => (
-              <Pick
-                key={x}
-                label={t(x)}
-                on={d.payday === x}
-                onPress={() => set({ payday: d.payday === x ? null : x })}
-              />
-            ))}
-          </Picks>
-        </Field>
-        {once && !booked && (
-          <Start
-            value={d.startsAt}
-            onChange={startsAt => set({ startsAt, from: to24(timeOf(startsAt)) })}
-          />
-        )}
-        {!once && (
-          <Field label={t('Shift')}>
-            <Seg
-              options={(Object.keys(SHIFT) as Shift[]).map((x): [Shift, string] => [
-                x,
-                t(SHIFT[x]),
-              ])}
-              value={d.shift}
-              onChange={shift => set({ shift })}
-            />
-          </Field>
-        )}
-        {!booked && (
-          <Field
-            label={t(once ? 'When does the work end?' : 'Working hours')}
-            hint={d.from && d.to ? t('{n} hrs', { n: hoursLong(d.from, d.to) }) : undefined}
-          >
-            <Row>
-              {!once && (
-                <>
-                  <Hour value={d.from} onChange={from => set({ from })} />
-                  <Txt color={C.ink3}>{t('to')}</Txt>
-                </>
-              )}
-              <Hour value={d.to} onChange={to => set({ to })} />
-            </Row>
-          </Field>
-        )}
-        {!once && (
-          <Field label={t('Weekly off')} hint={t('Optional')}>
-            <Picks>
-              {WEEK.map(x => (
-                <Pick
-                  key={x}
-                  label={t(x)}
-                  on={d.weeklyOff === x}
-                  onPress={() => set({ weeklyOff: d.weeklyOff === x ? null : x })}
-                />
-              ))}
-            </Picks>
-          </Field>
-        )}
-        <Field label={t('What else do you give?')} hint={t('Optional')}>
-          <Options
-            all={EXTRAS}
-            on={d.extras.map(x => x.text)}
-            add={t('Other')}
-            onChange={list =>
-              set({
-                extras: list.map(
-                  text =>
-                    d.extras.find(x => x.text === text) ?? { type: 'EXTRA', text, must: false }
-                ),
-              })
-            }
-          />
-        </Field>
-      </>
-    ),
-    3: () => (
-      <>
-        <Txt kind="title">{t('Tell them about the work')}</Txt>
-        <Field label={t('What will they do?')} help={t('Answer yes or no. People see both.')}>
-          <Card>
-            {d.tasks.map((task, i) => (
-              <Row key={task.text} style={s.task}>
-                <Txt style={{ flex: 1 }}>{t(task.text)}</Txt>
-                <View style={s.yesNo}>
-                  {[true, false].map(yes => (
-                    <Pressable
-                      key={String(yes)}
-                      accessibilityRole="button"
-                      accessibilityState={{ selected: task.yes === yes }}
-                      accessibilityLabel={`${t(task.text)}: ${t(yes ? 'Yes' : 'No')}`}
-                      onPress={() =>
-                        set({
-                          tasks: d.tasks.map((x, n) =>
-                            n === i ? { ...x, yes: x.yes === yes ? null : yes } : x
-                          ),
-                        })
-                      }
-                      style={[s.yn, task.yes === yes && s.on]}
-                    >
-                      <Txt
-                        kind="strong"
-                        color={task.yes === yes ? '#fff' : C.ink2}
-                        style={{ fontSize: 14 }}
-                      >
-                        {t(yes ? 'Yes' : 'No')}
-                      </Txt>
-                    </Pressable>
-                  ))}
-                </View>
-              </Row>
-            ))}
-            <Pressable accessibilityRole="button" onPress={() => setNewTask('')} style={s.add}>
-              <Icon name="plus" size={18} />
-              <Txt kind="strong">{t('Add other work')}</Txt>
-            </Pressable>
-          </Card>
-          {newTask !== null && (
-            <AddText
-              value={newTask}
-              onChange={setNewTask}
-              onSave={() => {
-                const text = newTask.trim();
-                if (text && !d.tasks.some(x => x.text === text))
-                  set({ tasks: [...d.tasks, { text, yes: true }] });
-                setNewTask(null);
-              }}
-            />
-          )}
-        </Field>
-        <Field label={t('What must they have?')} hint={t('Optional')}>
-          <Options
-            all={
-              template?.must ?? ['Speaks Marathi', 'Speaks Hindi', '1 year experience', '10th pass']
-            }
-            on={d.must}
-            add={t('Other')}
-            onChange={must => set({ must })}
-          />
-        </Field>
-        <Field
-          label={t('Documents to bring')}
-          help={t('Only look at the papers. Do not keep copies.')}
-        >
-          <Options all={DOCS} on={d.docs} add={t('Other')} onChange={docs => set({ docs })} />
-        </Field>
-        <Field label={t('Dress code')} hint={t('Optional')}>
-          <Input
-            value={d.dress}
-            onChangeText={dress => set({ dress })}
-            maxLength={80}
-            accessibilityLabel={t('Dress code')}
-            placeholder={t(template?.dress ?? 'White shirt or kurta')}
-          />
-        </Field>
-        <Field
-          label={t('Anything they should know?')}
-          hint={t('Optional')}
-          help={t('Do not write a phone number here.')}
-        >
-          <Input
-            multiline
-            value={d.note}
-            onChangeText={note => set({ note })}
-            maxLength={500}
-            accessibilityLabel={t('Anything they should know?')}
-          />
-        </Field>
-      </>
-    ),
-    4: () => (
-      <>
-        <Txt kind="title">
-          {t(once || job ? 'Where should they come?' : 'When can you meet them?')}
-        </Txt>
-        {!once && !job && (
-          <>
-            <Txt color={C.ink2} style={{ marginTop: 6 }}>
-              {t('People pick one of your times.')}
-            </Txt>
-            <Times existing={[]} onChange={setSlots} />
-          </>
-        )}
-        {booked && <Locked t={t} />}
-        <Field label={t('Area')} hint={t('Everyone sees this')}>
-          <Input
-            value={d.area}
-            onChangeText={area => set({ area })}
-            maxLength={60}
-            accessibilityLabel={t('Area')}
-            placeholder={t('Subhash Road')}
-          />
-        </Field>
-        <Card style={s.private}>
-          <Row style={{ alignItems: 'flex-start' }}>
-            <Icon name="lock" />
-            <View style={{ flex: 1 }}>
-              <Txt kind="strong">{t('Shown only after someone books')}</Txt>
-              <Txt kind="small" color={C.ink2}>
-                {t('Other people never see these')}
-              </Txt>
-            </View>
-          </Row>
-          <Field label={t('Business name')}>
-            <Input
-              value={d.business}
-              editable={!booked}
-              onChangeText={business => set({ business })}
-              maxLength={120}
-              accessibilityLabel={t('Business name')}
-            />
-          </Field>
-          <Field label={t('Your phone')} hint={t('From QuickVerse')}>
-            <Input
-              value={me ? phoneText(me.phone) : ''}
-              editable={false}
-              accessibilityLabel={t('Your phone')}
-            />
-          </Field>
-          <Field label={t('Second number')} hint={t('Optional')}>
-            <Input
-              keyboardType="phone-pad"
-              value={d.second}
-              onChangeText={x => set({ second: digits(x, 10) })}
-              accessibilityLabel={t('Second number')}
-            />
-          </Field>
-          <Field label={t('Exact address')}>
-            <Input
-              multiline
-              editable={!booked}
-              value={d.address}
-              onChangeText={address => set({ address })}
-              maxLength={300}
-              accessibilityLabel={t('Exact address')}
-            />
-          </Field>
-          {!booked && (
-            <Field
-              label={t('Place on the map')}
-              help={t('This is for directions. Use it while you are at the shop.')}
-            >
-              {d.point && (
-                <Row style={{ marginBottom: 10 }}>
-                  <Icon name="check" size={18} color={C.accent} />
-                  <Txt kind="strong" color={C.accent}>
-                    {t('Place is marked')}
-                  </Txt>
-                </Row>
-              )}
-              <Btn plain icon="navigation" label={t('Use where I am now')} onPress={here} />
-              {host.home && (
-                <Btn
-                  plain
-                  icon="home"
-                  style={{ marginTop: 8 }}
-                  label={t('Use my QuickVerse address')}
-                  onPress={() =>
-                    host.home &&
-                    set({
-                      point: { lat: host.home.lat, lng: host.home.lng },
-                      address: d.address || host.home.address || '',
-                      area: d.area || host.home.label,
-                    })
-                  }
-                />
-              )}
-            </Field>
-          )}
-        </Card>
-      </>
-    ),
-  };
+  }[step];
 
   return (
-    <Page
+    <Step
       key={step}
-      bar={
-        <>
-          <AppBar
-            close={step === 1}
-            title={t(job ? 'Change this job' : 'Post a job')}
-            onBack={back}
-            right={
-              <Txt kind="label" color={C.ink3}>
-                {t('Step {n} of 4', { n: step })}
-              </Txt>
-            }
-          />
-          <View style={s.progress}>
-            {[1, 2, 3, 4].map(n => (
-              <View key={n} style={[s.bar, n <= step && { backgroundColor: C.ink }]} />
-            ))}
-          </View>
-        </>
-      }
-      dock={
+      progress={job ? 1 : (at + 1) / steps.length}
+      close={!!job && step === 'check'}
+      onBack={back}
+      buttons={
         <>
           <Problem text={error} />
-          <Btn label={t(step < 4 ? 'Next' : job ? 'Save' : 'Post job')} onPress={next} />
-          {step === 4 && !job && (
-            <Txt kind="label" color={C.ink3} style={{ textAlign: 'center', marginTop: 8 }}>
-              {t('Free. You can close the job anytime.')}
-            </Txt>
+          {step === 'check' ? (
+            <Btn label={t(job ? 'Save' : 'Post job')} onPress={post} />
+          ) : (
+            <Btn label={t(job ? 'OK' : 'Next')} onPress={next} />
           )}
         </>
       }
     >
-      {steps[step]()}
-    </Page>
+      {body()}
+    </Step>
   );
 };
 
-const Locked = ({ t }: { t: T }) => (
-  <Problem text={t('People have booked, so pay, hours and address can’t change now.')} />
+// ---------- 1. Who do you need? ----------
+
+const ChooseJob = ({
+  progress,
+  title,
+  close,
+  onBack,
+  onPick,
+}: {
+  progress: number;
+  title: string;
+  close: boolean;
+  onBack: () => void;
+  onPick: (title: string) => void;
+}) => {
+  const { api, t } = useJobs();
+  const picked = JOBS.findIndex(x => x.title === title);
+  const [count, setCount] = useState(() => {
+    let n = FIRST;
+    while (picked >= n) n += MORE;
+    return n;
+  });
+  const [text, setText] = useState('');
+  const [found, setFound] = useState<{ query: string; names: string[] } | null>(null);
+  const query = text.trim();
+
+  useEffect(() => {
+    if (!query) return;
+    let old = false;
+    const timer = setTimeout(() => {
+      api.jobNames(query).then(
+        names => !old && setFound({ query, names }),
+        // No internet: our own short list still answers, and the owner can post what they typed
+        () => undefined
+      );
+    }, 250);
+    return () => {
+      old = true;
+      clearTimeout(timer);
+    };
+  }, [api, query]);
+
+  const here = findHere(query, t);
+  const names = [...new Set([...here, ...(found?.query === query ? found.names : [])])].slice(0, 8);
+  const same = names.some(x => [x, t(x)].some(y => y.toLowerCase() === query.toLowerCase()));
+  const enough = (query.match(/\p{L}/gu) ?? []).length >= 2;
+  const own = query.charAt(0).toUpperCase() + query.slice(1);
+  const waiting = !names.length && found?.query !== query;
+
+  return (
+    <Step
+      progress={progress}
+      close={close && !query}
+      onBack={query ? () => setText('') : onBack}
+      head={
+        <>
+          {!query && <StepTitle title={t('Who do you need?')} />}
+          <View key="search" style={s.search}>
+            <Icon name="search" size={20} color={C.ink2} />
+            <TextInput
+              value={text}
+              onChangeText={setText}
+              maxLength={60}
+              maxFontSizeMultiplier={1.3}
+              placeholder={t('Search any job')}
+              placeholderTextColor={C.ink3}
+              accessibilityLabel={t('Search any job')}
+              returnKeyType="search"
+              style={[s.searchText, Platform.OS === 'web' && ({ outlineStyle: 'none' } as object)]}
+            />
+            {!!text && (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={t('Clear')}
+                hitSlop={12}
+                onPress={() => setText('')}
+              >
+                <Icon name="x" size={20} color={C.ink2} />
+              </Pressable>
+            )}
+          </View>
+        </>
+      }
+    >
+      {query ? (
+        <>
+          {names.length > 0 && (
+            <View style={{ marginTop: 4 }}>
+              {names.map(name => (
+                <Open key={name} strong label={t(name)} onPress={() => onPick(name)} />
+              ))}
+            </View>
+          )}
+          {!names.length && !waiting && (
+            <View style={{ marginTop: 32 }}>
+              <StepTitle
+                title={t('We could not find this job')}
+                text={t('No problem. You can still post it.')}
+              />
+            </View>
+          )}
+          {!same && enough && !waiting && (
+            <Btn
+              plain={names.length > 0}
+              icon="plus"
+              label={t('Post “{job}”', { job: own })}
+              onPress={() => onPick(own)}
+              style={{ marginTop: 12 }}
+            />
+          )}
+          {waiting && (
+            <TextBtn
+              label={t('Post “{job}”', { job: own })}
+              onPress={() => enough && onPick(own)}
+            />
+          )}
+        </>
+      ) : (
+        <>
+          <Tiles>
+            {JOBS.slice(0, count).map(x => (
+              <Tile
+                key={x.title}
+                icon={x.icon}
+                label={t(x.title)}
+                on={x.title === title}
+                onPress={() => onPick(x.title)}
+              />
+            ))}
+          </Tiles>
+          {count < JOBS.length ? (
+            <Btn
+              plain
+              icon="chevron-down"
+              label={t('More jobs')}
+              onPress={() => setCount(count + MORE)}
+              style={{ marginTop: 16 }}
+            />
+          ) : (
+            <Txt color={C.ink2} style={{ textAlign: 'center', marginTop: 16 }}>
+              {t('Not here? Type the job in the search on top.')}
+            </Txt>
+          )}
+        </>
+      )}
+    </Step>
+  );
+};
+
+type PartProps = { d: Draft; set: (change: Partial<Draft>) => void };
+
+// ---------- 2. Pay ----------
+
+const money = (text: string) => text.replace(/\B(?=(\d{2})*(\d{3})$)/g, ',');
+
+const PayCard = ({
+  label,
+  value,
+  onChange,
+  onStep,
+}: {
+  label: string;
+  value: string;
+  onChange: (text: string) => void;
+  onStep: (direction: -1 | 1) => void;
+}) => (
+  <PlusMinus label={label} onStep={onStep}>
+    <View style={s.pay}>
+      <Txt kind="h2" color={value ? C.ink : C.ink3}>
+        ₹
+      </Txt>
+      <TextInput
+        value={money(value)}
+        onChangeText={x => onChange(digits(x, 7).replace(/^0+/, ''))}
+        keyboardType="number-pad"
+        selectTextOnFocus
+        maxFontSizeMultiplier={1.2}
+        accessibilityLabel={label}
+        placeholder="0"
+        placeholderTextColor={C.ink3}
+        style={[
+          s.payText,
+          { width: Math.max(1, money(value).length) * 12 + 6 },
+          Platform.OS === 'web' && ({ outlineStyle: 'none' } as object),
+        ]}
+      />
+    </View>
+  </PlusMinus>
 );
 
+const Pay = ({
+  d,
+  set,
+  change,
+  canSwitch,
+}: PartProps & { change: (d: Draft) => void; canSwitch: boolean }) => {
+  const { t } = useJobs();
+  const [open, setOpen] = useState(false);
+  const once = d.kind === 'ONE_TIME';
+  const step = payStep(d.payUnit);
+  const min = Number(d.payMin);
+  const max = Number(d.payMax);
+  const move = (value: number, by: number) =>
+    Math.min(9_999_999, Math.max(step, value + by * step));
+  return (
+    <>
+      <StepTitle title={t('How much will you pay?')} text={t(PAY_FOR[d.payUnit])} />
+      <Pair>
+        <PayCard
+          label={t('At least')}
+          value={d.payMin}
+          onChange={payMin => set({ payMin })}
+          onStep={by => {
+            const value = move(min, by);
+            set({
+              payMin: String(value),
+              ...(max && max < value ? { payMax: String(value) } : {}),
+            });
+          }}
+        />
+        <PayCard
+          label={t('Up to')}
+          value={d.payMax}
+          onChange={payMax => set({ payMax })}
+          onStep={by => set({ payMax: String(Math.max(min, max ? move(max, by) : min + step)) })}
+        />
+      </Pair>
+      {!once && (
+        <Open
+          label={t('Salary day')}
+          value={d.payday ? t(d.payday) : t('Choose')}
+          onPress={() => setOpen(true)}
+        />
+      )}
+      <Hint
+        text={t(
+          once ? 'Pay them the same day, after the work.' : 'Fix the exact pay when you meet.'
+        )}
+      />
+      {canSwitch && (
+        <Link
+          label={t(once ? 'I need someone for longer' : 'I need someone for one day only')}
+          onPress={() => change(setOneDay(d, !once))}
+        />
+      )}
+      <SalaryDay open={open} d={d} set={set} onClose={() => setOpen(false)} />
+    </>
+  );
+};
+
+const DATES = [1, 5, 7, 10, 15];
+
+const SalaryDay = ({
+  open,
+  d,
+  set,
+  onClose,
+}: PartProps & { open: boolean; onClose: () => void }) => {
+  const { t } = useJobs();
+  const [all, setAll] = useState(false);
+  const how = d.payUnit === 'WEEK' ? 'WEEK' : d.payUnit === 'DAY' ? 'DAY' : 'MONTH';
+  const pick = (unit: PayUnit, payday: string) =>
+    set({
+      payUnit: unit,
+      payday,
+      payMin: convertPay(d.payMin, d.payUnit, unit),
+      payMax: convertPay(d.payMax, d.payUnit, unit),
+    });
+  const other = d.payday && /^\d/.test(d.payday) && !DATES.some(n => onDate(n) === d.payday);
+  return (
+    <SmallWindow open={open} title={t('When do you pay?')} onClose={onClose}>
+      <Boxes
+        width="30%"
+        picked={[how]}
+        options={[
+          ['MONTH', t('Monthly')],
+          ['WEEK', t('Weekly')],
+          ['DAY', t('Daily')],
+        ]}
+        onPick={x =>
+          x === 'MONTH'
+            ? pick('MONTH', EMPTY.payday as string)
+            : x === 'WEEK'
+              ? pick('WEEK', 'Every Sat')
+              : pick('DAY', 'Same day')
+        }
+      />
+      {how === 'MONTH' && (
+        <>
+          <Txt kind="small" color={C.ink2} style={s.ask}>
+            {t('Which date?')}
+          </Txt>
+          {all || other ? (
+            <Boxes
+              width="12%"
+              picked={d.payday ? [d.payday] : []}
+              options={Array.from({ length: 28 }, (_, i) => [onDate(i + 1), String(i + 1)])}
+              onPick={x => pick('MONTH', x)}
+            />
+          ) : (
+            <>
+              <Boxes
+                width="30%"
+                picked={d.payday ? [d.payday] : []}
+                options={[
+                  ...DATES.map((n): [string, string] => [onDate(n), t('Date {n}', { n })]),
+                  [LAST, t('Last day')],
+                ]}
+                onPick={x => pick('MONTH', x)}
+              />
+              <TextBtn label={t('Pick another date')} onPress={() => setAll(true)} />
+            </>
+          )}
+        </>
+      )}
+      {how === 'WEEK' && (
+        <>
+          <Txt kind="small" color={C.ink2} style={s.ask}>
+            {t('Which day?')}
+          </Txt>
+          <Boxes
+            width="22%"
+            picked={d.payday ? [d.payday.replace('Every ', '')] : []}
+            options={WEEK.map(x => [x, t(x)])}
+            onPick={x => pick('WEEK', `Every ${x}`)}
+          />
+          <Hint text={t('Now check the pay for one week.')} />
+        </>
+      )}
+      {how === 'DAY' && (
+        <Hint text={t('Pay the same day, after work. Now check the pay for one day.')} />
+      )}
+      <Btn label={t('OK')} onPress={onClose} style={{ marginTop: 16 }} />
+    </SmallWindow>
+  );
+};
+
+// ---------- 3. Timings ----------
+
+const Timings = ({ d, set }: PartProps) => {
+  const { t } = useJobs();
+  const [open, setOpen] = useState<'from' | 'to' | 'off' | null>(null);
+  const once = d.kind === 'ONE_TIME';
+  const card = (which: 'from' | 'to', label: string) => (
+    <PlusMinus label={label} onStep={by => set({ [which]: moveTime(d[which], by) })}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`${label} ${clockText(d[which])}`}
+        onPress={() => setOpen(which)}
+      >
+        <Txt kind="h2" style={s.big}>
+          {clockText(d[which]).replace(':00', '')}
+        </Txt>
+      </Pressable>
+    </PlusMinus>
+  );
+  return (
+    <>
+      <StepTitle title={t(once ? 'When is the work?' : 'What are the timings?')} />
+      {once && (
+        <View style={{ marginBottom: 14 }}>
+          <Days from={today()} count={30} picked={[d.day]} onPick={day => set({ day })} />
+        </View>
+      )}
+      <Pair>
+        {card('from', t('Starts'))}
+        {card('to', t('Ends'))}
+      </Pair>
+      {!once && (
+        <Open
+          label={t('Weekly off')}
+          value={d.weeklyOff ? t(DAY_NAMES[d.weeklyOff] ?? d.weeklyOff) : t('No day off')}
+          onPress={() => setOpen('off')}
+        />
+      )}
+      <Hint
+        icon="clock"
+        text={t(once ? 'This is {n} hours of work.' : 'This is {n} hours a day.', {
+          n: hoursLong(d.from, d.to),
+        })}
+      />
+      <HourSheet
+        open={open === 'from' || open === 'to'}
+        value={open === 'to' ? d.to : d.from}
+        onPick={x => set(open === 'to' ? { to: x } : { from: x })}
+        onClose={() => setOpen(null)}
+      />
+      <SmallWindow
+        open={open === 'off'}
+        title={t('Which day is off?')}
+        onClose={() => setOpen(null)}
+      >
+        <Boxes
+          width="22%"
+          picked={[d.weeklyOff ?? 'No day off']}
+          options={[
+            ...WEEK.map((x): [string, string] => [x, t(x)]),
+            ['Day changes', t('Day changes')],
+            ['No day off', t('No day off')],
+          ]}
+          onPick={weeklyOff => set({ weeklyOff })}
+        />
+        <Btn label={t('OK')} onPress={() => setOpen(null)} style={{ marginTop: 16 }} />
+      </SmallWindow>
+    </>
+  );
+};
+
+// ---------- 4. Shop ----------
+
+const Shop = ({
+  d,
+  set,
+  known,
+  fail,
+}: PartProps & { known: boolean; fail: (text: string) => void }) => {
+  const { host, t } = useJobs();
+  const [busy, setBusy] = useState(false);
+  const mounted = useRef(true);
+  useEffect(
+    () => () => {
+      mounted.current = false;
+    },
+    []
+  );
+  const here = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const point = await host.getLocation();
+      if (mounted.current) set({ point });
+    } catch {
+      if (mounted.current)
+        fail(t('We couldn’t find your location. Turn on location and try again'));
+    }
+    if (mounted.current) setBusy(false);
+  };
+  const home = host.home;
+  return (
+    <>
+      <StepTitle title={t('Where is your shop?')} />
+      <Field label={t('Shop name')} hint={t('Only after they book')}>
+        <Input
+          value={d.business}
+          onChangeText={business => set({ business })}
+          maxLength={120}
+          accessibilityLabel={t('Shop name')}
+        />
+      </Field>
+      <Field label={t('Area or road')} hint={t('Everyone sees this')}>
+        <Input
+          value={d.area}
+          onChangeText={area => set({ area })}
+          maxLength={60}
+          accessibilityLabel={t('Area or road')}
+          placeholder={t('Subhash Road')}
+        />
+      </Field>
+      <Field label={t('Exact address')} hint={t('Only after they book')}>
+        <Input
+          value={d.address}
+          onChangeText={address => set({ address })}
+          maxLength={300}
+          accessibilityLabel={t('Exact address')}
+        />
+      </Field>
+      <TextBtn
+        icon={d.point ? 'check' : 'map-pin'}
+        label={t(
+          busy
+            ? 'Finding your place…'
+            : d.point
+              ? 'Place is marked. Tap to mark again'
+              : 'Use where I am now'
+        )}
+        onPress={here}
+      />
+      {home && !d.point && (
+        <TextBtn
+          icon="home"
+          label={t('Use my QuickVerse address')}
+          onPress={() =>
+            set({
+              point: { lat: home.lat, lng: home.lng },
+              address: d.address || home.address || '',
+              area: d.area || home.label,
+            })
+          }
+        />
+      )}
+      <Hint text={t(known ? 'We filled this from your last job.' : 'We ask this only once.')} />
+    </>
+  );
+};
+
+// ---------- 5. Meet ----------
+
+const Meet = ({ d, set }: PartProps) => {
+  const { t } = useJobs();
+  const [open, setOpen] = useState(false);
+  const days = meetDays(d);
+  return (
+    <>
+      <StepTitle title={t('When can people come to meet you?')} />
+      <Pair>
+        <PlusMinus
+          label={t('From')}
+          onStep={by => {
+            const from = Math.min(17, Math.max(10, d.meetFrom + by));
+            set({ meetFrom: from, meetTo: Math.max(from + 1, d.meetTo) });
+          }}
+        >
+          <Txt kind="h2" style={s.big}>
+            {hour(d.meetFrom)}
+          </Txt>
+        </PlusMinus>
+        <PlusMinus
+          label={t('Until')}
+          onStep={by => {
+            const to = Math.min(18, Math.max(11, d.meetTo + by));
+            set({ meetTo: to, meetFrom: Math.min(to - 1, d.meetFrom) });
+          }}
+        >
+          <Txt kind="h2" style={s.big}>
+            {hour(d.meetTo)}
+          </Txt>
+        </PlusMinus>
+      </Pair>
+      <Open label={t('Days')} value={daysText(d, t)} onPress={() => setOpen(true)} />
+      <Hint text={t('They pick a time and come to you.')} />
+      <SmallWindow open={open} title={t('Which days?')} onClose={() => setOpen(false)}>
+        <Boxes
+          width="22%"
+          picked={days}
+          options={WEEK.map(x => [x, t(x)])}
+          onPick={x =>
+            set({ meetDays: WEEK.filter(y => (y === x ? !days.includes(y) : days.includes(y))) })
+          }
+        />
+        <Btn label={t('OK')} onPress={() => setOpen(false)} style={{ marginTop: 16 }} />
+      </SmallWindow>
+    </>
+  );
+};
+
+// ---------- 6. Check and post ----------
+
+const Check = ({
+  d,
+  set,
+  job,
+  locked,
+  onOpen,
+  onDetails,
+}: PartProps & {
+  job: MyJob | null;
+  locked: boolean;
+  onOpen: (step: StepName) => void;
+  onDetails: () => void;
+}) => {
+  const { t } = useJobs();
+  const [open, setOpen] = useState<'people' | 'start' | null>(null);
+  const pay = { payMin: Number(d.payMin), payMax: Number(d.payMax) || Number(d.payMin) };
+  const once = d.kind === 'ONE_TIME';
+  return (
+    <>
+      <StepTitle
+        title={t(job ? 'What do you want to change?' : 'All good?')}
+        text={job ? undefined : t('This is what people will see.')}
+      />
+      <Preview job={{ ...d, ...pay }} photoUrl={job?.photoUrl} lines={jobLines(d, t, !job)} />
+      {locked && (
+        <Problem text={t('People have booked, so pay, hours and address can’t change now.')} />
+      )}
+      {job && (
+        <>
+          <Open label={t('Job name')} value={t(d.title)} onPress={() => onOpen('job')} />
+          <Open
+            label={t('Pay')}
+            value={payText(pay)}
+            disabled={locked}
+            onPress={() => onOpen('pay')}
+          />
+          <Open
+            label={t('Timings')}
+            value={hoursText(d.from, d.to) ?? ''}
+            disabled={locked}
+            onPress={() => onOpen('time')}
+          />
+          <Open
+            label={t('Place')}
+            value={t(d.area)}
+            disabled={locked}
+            onPress={() => onOpen('shop')}
+          />
+        </>
+      )}
+      {job && <Open label={t('Photo, work and extras')} onPress={onDetails} />}
+      <Open
+        label={t('How many people?')}
+        value={String(d.people)}
+        onPress={() => setOpen('people')}
+      />
+      {!once && (
+        <Open
+          label={t('Start when?')}
+          value={t(startText(d.urgency))}
+          onPress={() => setOpen('start')}
+        />
+      )}
+      {!job && (
+        <Hint
+          icon="lock"
+          text={t('Your shop name, phone and address are shown only after they book.')}
+        />
+      )}
+      <SmallWindow
+        open={open === 'people'}
+        title={t('How many people?')}
+        onClose={() => setOpen(null)}
+      >
+        <Stepper
+          title={t('People')}
+          value={d.people}
+          max={50}
+          onChange={people => set({ people })}
+        />
+        <Btn label={t('OK')} onPress={() => setOpen(null)} style={{ marginTop: 16 }} />
+      </SmallWindow>
+      <SmallWindow
+        open={open === 'start'}
+        title={t('When should they start?')}
+        onClose={() => setOpen(null)}
+      >
+        <View style={{ gap: 8 }}>
+          {START.map(([u, title, text, icon]) => (
+            <Choice
+              key={u}
+              icon={<Icon name={icon} color={u === 'URGENT' ? C.red : C.ink} />}
+              title={t(title)}
+              text={t(text)}
+              on={d.urgency === u}
+              onPress={() => {
+                set({ urgency: u });
+                setOpen(null);
+              }}
+            />
+          ))}
+        </View>
+      </SmallWindow>
+    </>
+  );
+};
+
 const s = StyleSheet.create({
-  day: {
-    width: 50,
-    minHeight: 62,
-    borderRadius: 12,
-    backgroundColor: C.card,
+  search: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    minHeight: 56,
+    marginBottom: 16,
+    paddingHorizontal: 18,
+    borderRadius: 18,
     borderWidth: 1,
     borderColor: C.edge,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  on: { backgroundColor: C.ink, borderColor: C.ink },
-  times: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  time: {
-    width: '23%',
-    minHeight: 48,
-    borderRadius: 12,
     backgroundColor: C.card,
-    borderWidth: 1,
-    borderColor: C.edge,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
-  photo: { height: 190, borderRadius: 18, marginBottom: 10 },
-  task: { minHeight: 60, borderBottomWidth: 1, borderColor: C.line2, paddingVertical: 8 },
-  yesNo: { flexDirection: 'row', gap: 3, padding: 3, borderRadius: 11, backgroundColor: C.fill },
-  yn: {
-    minWidth: 56,
-    minHeight: 38,
-    borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 6,
+  searchText: {
+    flex: 1,
+    minWidth: 0,
+    paddingVertical: 14,
+    fontSize: 17,
+    color: C.ink,
+    ...font(400),
   },
-  add: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 56 },
-  private: { marginTop: 26, paddingVertical: 18, borderRadius: 22 },
-  progress: { flexDirection: 'row', gap: 6, paddingHorizontal: 24, paddingBottom: 20 },
-  bar: { flex: 1, height: 4, borderRadius: 2, backgroundColor: C.fill },
+  pay: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', minHeight: 40 },
+  payText: { padding: 0, fontSize: 24, color: C.ink, textAlign: 'center', ...font(600) },
+  big: { fontSize: 24, lineHeight: 34, textAlign: 'center' },
+  ask: { marginTop: 18, marginBottom: 8 },
 });

@@ -22,7 +22,7 @@ public class Job {
 
     public enum Urgency { URGENT, THIS_WEEK, NO_HURRY }
 
-    public enum PayUnit { MONTH, DAY, PIECE, JOB }
+    public enum PayUnit { MONTH, WEEK, DAY, PIECE, JOB }
 
     public enum Shift { DAY, NIGHT, CHANGES }
 

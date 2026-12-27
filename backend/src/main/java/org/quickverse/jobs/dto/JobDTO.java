@@ -20,7 +20,7 @@ public final class JobDTO {
     public record Slot(@NotNull Instant startsAt, @Min(1) @Max(20) int capacity) {
     }
 
-    public record Slots(@NotEmpty @Size(max = 30) List<@NotNull @Valid Slot> slots) {
+    public record Slots(@NotEmpty @Size(max = 120) List<@NotNull @Valid Slot> slots) {
     }
 
     /** clientRef: a random ID made once by the app for each form, so a double tap posts only one job. */
@@ -51,7 +51,7 @@ public final class JobDTO {
             @NotBlank @Size(max = 60) String area,
             @NotNull @DecimalMin("-90") @DecimalMax("90") Double lat,
             @NotNull @DecimalMin("-180") @DecimalMax("180") Double lng,
-            @Size(max = 30) List<@NotNull @Valid Slot> slots) {
+            @Size(max = 120) List<@NotNull @Valid Slot> slots) {
     }
 
     /** Safe for everyone. Never add the shop name, phone, address or map point here. */

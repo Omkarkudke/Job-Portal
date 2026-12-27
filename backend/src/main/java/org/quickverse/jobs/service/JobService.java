@@ -39,7 +39,7 @@ public class JobService {
     private static final LocalTime INTERVIEWS_TO = LocalTime.of(17, 0);
     private static final int POSTS_PER_DAY = 5;
     private static final int OPEN_JOBS = 10;
-    private static final int MAX_SLOTS = 60;
+    private static final int MAX_SLOTS = 300;
 
     private final JobRepository jobs;
     private final InterviewSlotRepository slots;
@@ -313,6 +313,7 @@ public class JobService {
             throw JobsErrorEnum.BAD_PHOTO.toException();
         }
         List<JobDetail> details = r.details() == null ? List.of() : r.details();
+        TextRules.checkJobName(r.title());
         for (String text : Arrays.asList(r.title(), r.category(), r.note(), r.area(), r.payday(), r.weeklyOff())) {
             TextRules.checkPublic(text);
         }

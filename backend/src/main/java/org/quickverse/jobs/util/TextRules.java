@@ -17,12 +17,27 @@ public final class TextRules {
                     + "|(?:फक्त|केवल|सिर्फ|सिर्फ़|केवळ) " + IN + "|" + IN + "\\S* (?:फक्त|केवल|सिर्फ|ही)(?!\\S)",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE | Pattern.UNICODE_CHARACTER_CLASS);
 
+    // Sexual services, drugs and common abuse. Whole words only, so "Sussex" or "drug store" still pass.
+    private static final Pattern BAD_WORDS = Pattern.compile("\\b(?:sex|sexy|sexual|escorts?|call ?girls?|prostitut\\w*"
+                    + "|porn\\w*|nude|randi|ganja|charas|brown sugar|cocaine|heroin|fuck\\w*|bitch|bastard"
+                    + "|madarchod|behenchod|bhenchod|bhosdi\\w*|chutiya|gandu|zavad[ya]\\w*|aighal\\w*)\\b"
+                    + "|(?<![\\p{L}\\p{M}])(?:सेक्स|कॉल ?गर्ल|वेश्या|रंडी|रांड|गांजा|चरस|सुपारी किलर|मादरचोद|बहनचोद|भोसडी\\S*|चूतिया|झवाड\\S*)(?![\\p{L}\\p{M}])",
+            Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE | Pattern.UNICODE_CHARACTER_CLASS);
+    private static final Pattern LINK = Pattern.compile("https?:|www\\.|\\w{3,}\\.com\\b", Pattern.CASE_INSENSITIVE);
+
     private TextRules() {
     }
 
     /** For text everyone can see. A phone number here would skip the booking step. */
     public static void checkPublic(String text) {
         check(text, true);
+    }
+
+    /** An owner can type any job, but it has to look like words. */
+    public static void checkJobName(String name) {
+        if (name.codePoints().filter(Character::isLetter).count() < 2 || LINK.matcher(name).find()) {
+            throw JobsErrorEnum.BAD_JOB_NAME.toException();
+        }
     }
 
     /** For text shown only after booking. */
@@ -37,6 +52,9 @@ public final class TextRules {
         String plain = westernDigits(text).replaceAll("\\s+", " ");
         if (AADHAAR.matcher(plain).find() || (noPhone && PHONE.matcher(plain).find())) {
             throw JobsErrorEnum.BAD_TEXT.toException();
+        }
+        if (BAD_WORDS.matcher(plain).find()) {
+            throw JobsErrorEnum.BAD_WORDS.toException();
         }
         if (GENDER.matcher(plain).find()) {
             throw JobsErrorEnum.GENDER_TEXT.toException();

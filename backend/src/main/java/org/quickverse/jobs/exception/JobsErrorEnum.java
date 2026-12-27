@@ -33,6 +33,8 @@ public enum JobsErrorEnum {
     WRONG_JOB_STATE(HttpStatus.CONFLICT, "2108", "This job can't be changed that way now"),
     NEEDS_NEW_TIMES(HttpStatus.CONFLICT, "2109", "Add new interview times first"),
     BAD_PHOTO(HttpStatus.UNPROCESSABLE_ENTITY, "2110", "Choose a JPG or PNG photo"),
+    BAD_WORDS(HttpStatus.UNPROCESSABLE_ENTITY, "2111", "This can't be posted. Please change the words"),
+    BAD_JOB_NAME(HttpStatus.UNPROCESSABLE_ENTITY, "2112", "Type a real job name"),
 
     BOOKING_NOT_FOUND(HttpStatus.NOT_FOUND, "2201", "Booking not found"),
     SLOT_FULL(HttpStatus.CONFLICT, "2202", "This time is full. Pick another"),

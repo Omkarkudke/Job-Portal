@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { JobsError, MyJob, NewSlot, Person } from '../api';
-import { BandCard, box, HomeCard, neededText, postedText, SmallJob, soon, useTick } from '../cards';
+import { BandCard, box, neededText, postedText, SmallJob, soon, useTick } from '../cards';
 import { useJobs } from '../JobsContext';
 import type { Props } from '../routes';
 import { agoText, dayNumber, dayOf, nearDay, T, timeOf, today, weekday, whenText } from '../time';
@@ -24,9 +24,10 @@ import {
   Tag,
   Txt,
 } from '../ui';
+import { Hint, Step, StepTitle } from '../steps';
 import { useLoad } from '../useLoad';
 import { callPhone, phoneText } from './Bookings';
-import { Times } from './PostJob';
+import { Times } from './Times';
 
 const NEEDS_NEW_TIMES = '2109';
 
@@ -276,6 +277,7 @@ export const MyJobs = ({ navigation }: Props<'MyJobs'>) => {
   );
 };
 
+/** The job is live. Now they can add more, or stop here. */
 export const Posted = ({ navigation, route }: Props<'Posted'>) => {
   const { api, t } = useJobs();
   const { data: job, error, reload } = useLoad(() => api.myJob(route.params.id));
@@ -286,27 +288,24 @@ export const Posted = ({ navigation, route }: Props<'Posted'>) => {
       <Loading />
     );
   return (
-    <Page
-      bar={<AppBar close onBack={navigation.goBack} />}
-      dock={<Btn label={t('Go to my jobs')} onPress={navigation.goBack} />}
+    <Step
+      buttons={
+        <>
+          <Btn
+            label={t('Add a photo')}
+            onPress={() => navigation.replace('Details', { id: job.id })}
+          />
+          <Btn plain label={t('Not now')} onPress={navigation.goBack} />
+        </>
+      }
     >
-      <Txt kind="title">{t('Your job is live')}</Txt>
-      <Txt color={C.ink2} style={{ marginTop: 6, marginBottom: 18 }}>
-        {t('We’ll tell you when someone books. This is what people see:')}
-      </Txt>
-      <View style={{ marginHorizontal: -8 }}>
-        <HomeCard job={job} />
+      <View style={s.live}>
+        <Icon name="check" size={44} color="#fff" />
       </View>
+      <StepTitle title={t('Your job is live')} text={t('People in Beed can see it now.')} />
+      <Hint text={t('Add a photo so people trust it more. It takes a few seconds.')} />
       <Problem text={wage(job.wageWarning, t)} />
-      <Row style={{ alignItems: 'flex-start', marginTop: 8 }}>
-        <Icon name="lock" size={18} color={C.ink2} />
-        <Txt kind="small" color={C.ink2} style={{ flex: 1 }}>
-          {t(
-            'Your shop name, phone number and address are shown only to people who book with you.'
-          )}
-        </Txt>
-      </Row>
-    </Page>
+    </Step>
   );
 };
 
@@ -667,6 +666,16 @@ export const Close = ({ navigation, route }: Props<'Close'>) => {
 };
 
 const s = StyleSheet.create({
+  live: {
+    width: 88,
+    height: 88,
+    borderRadius: 44,
+    alignSelf: 'center',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: C.accent,
+    marginBottom: 24,
+  },
   foot: {
     marginHorizontal: 16,
     paddingTop: 10,

@@ -25,6 +25,9 @@ import { SvgXml } from 'react-native-svg';
 import { ICONS, IconName } from './icons';
 import { useJobs } from './JobsContext';
 
+/** For the few places that need a bare text box. */
+export const TextInput = RNTextInput;
+
 const Text = (props: TextProps) => <RNText maxFontSizeMultiplier={1.3} {...props} />;
 
 export const C = {

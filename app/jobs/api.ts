@@ -4,7 +4,7 @@ export type Mode = 'SEEKING' | 'HIRING';
 export type Lang = 'en' | 'mr' | 'hi';
 export type Kind = 'REGULAR' | 'ONE_TIME' | 'SKILLED';
 export type Urgency = 'URGENT' | 'THIS_WEEK' | 'NO_HURRY';
-export type PayUnit = 'MONTH' | 'DAY' | 'PIECE' | 'JOB';
+export type PayUnit = 'MONTH' | 'WEEK' | 'DAY' | 'PIECE' | 'JOB';
 export type Shift = 'DAY' | 'NIGHT' | 'CHANGES';
 export type JobStatus = 'LIVE' | 'HIDDEN' | 'HELD' | 'CLOSED' | 'REMOVED';
 export type BookingStatus =
@@ -253,6 +253,8 @@ export const createApi = (
       call<Booking>('POST', `/bookings/${id}/outcome`, { gotJob }).then(booking),
     dispute: (id: string) => call<Booking>('POST', `/bookings/${id}/dispute`).then(booking),
 
+    /** Job names that fit what the owner typed, also in local words. */
+    jobNames: (query: string) => call<string[]>('GET', `/job-names?q=${encodeURIComponent(query)}`),
     myJobs: () => call<Page<MyJob>>('GET', '/employer/jobs?size=50').then(p => p.content.map(card)),
     myJob: (id: string) => mine('GET', `/employer/jobs/${id}`),
     post: (job: SaveJob) => mine('POST', '/employer/jobs', job),

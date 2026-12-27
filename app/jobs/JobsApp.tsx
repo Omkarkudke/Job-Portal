@@ -7,6 +7,7 @@ import type { JobsRoutes, Props } from './routes';
 import { Book, Change } from './screens/Book';
 import { Booked, Bookings } from './screens/Bookings';
 import { AddTimes, Close, MyJobs, People, Posted } from './screens/Employer';
+import { Details } from './screens/Details';
 import { FindWork } from './screens/FindWork';
 import { Job } from './screens/Job';
 import { Near } from './screens/Near';
@@ -99,7 +100,8 @@ const Signed = () => {
       <Stack.Screen name="Report" component={Report} />
       <Stack.Screen name="Profile" component={Profile} />
       <Stack.Screen name="MyJobs" component={MyJobs} />
-      <Stack.Screen name="PostJob" component={PostJob} />
+      <Stack.Screen name="PostJob" component={PostJob} options={{ gestureEnabled: false }} />
+      <Stack.Screen name="Details" component={Details} options={{ gestureEnabled: false }} />
       <Stack.Screen name="Posted" component={Posted} />
       <Stack.Screen name="AddTimes" component={AddTimes} />
       <Stack.Screen name="People" component={People} />

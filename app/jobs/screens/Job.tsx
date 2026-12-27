@@ -24,8 +24,7 @@ import {
   Txt,
 } from '../ui';
 import { useLoad } from '../useLoad';
-
-export const DOC = 'Any one photo ID';
+import { DOC } from '../draft';
 
 export const Job = ({ navigation, route }: Props<'Job'>) => {
   const { api, t, place } = useJobs();

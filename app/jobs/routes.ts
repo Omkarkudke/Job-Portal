@@ -15,6 +15,8 @@ export type JobsRoutes = {
   /** With an id it changes that job, without one it posts a new job. */
   PostJob: { id?: string } | undefined;
   Posted: { id: string };
+  /** Part 2: photo, daily work, extras, skills and papers. */
+  Details: { id: string };
   AddTimes: { id: string };
   People: { id: string };
   Close: { id: string };

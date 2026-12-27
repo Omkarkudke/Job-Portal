@@ -22,7 +22,7 @@ import {
   Txt,
 } from '../ui';
 import { useLoad } from '../useLoad';
-import { DOC } from './Job';
+import { DOC } from '../draft';
 
 /** Pick a day, then a time. */
 const Slots = ({
