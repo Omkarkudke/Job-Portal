@@ -46,6 +46,7 @@ class JobNameTest extends TestSupport {
         post(first, "/employer/jobs", job).expect(201);
         assertThat(search(first, "xylo")).isEmpty();
         post(second, "/employer/jobs", job).expect(201);
+        clock.now = clock.now.plusSeconds(301); // the list of typed names is read again every 5 minutes
         assertThat(search(first, "xylo")).containsExactly("Xylophone tuner");
 
         post(first, "/employer/jobs", regular()).expect(201);

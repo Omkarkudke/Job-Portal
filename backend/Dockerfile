@@ -17,4 +17,4 @@ EXPOSE 8080
 
 USER 1000
 
-CMD ["java","-jar","application.jar"]
+CMD ["java","-XX:MaxRAMPercentage=40","-Djdk.nio.maxCachedBufferSize=262144","-jar","application.jar"]

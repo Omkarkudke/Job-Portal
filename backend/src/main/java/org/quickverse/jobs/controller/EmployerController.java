@@ -94,6 +94,6 @@ public class EmployerController {
     @PostMapping(value = "/photos", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     @ResponseStatus(HttpStatus.CREATED)
     public JobDTO.Photo photo(Caller caller, @RequestPart("file") MultipartFile file) throws IOException {
-        return photos.save(caller, file.getBytes());
+        return photos.save(caller, file);
     }
 }

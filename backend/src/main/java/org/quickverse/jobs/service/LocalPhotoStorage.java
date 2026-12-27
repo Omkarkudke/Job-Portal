@@ -36,6 +36,15 @@ public class LocalPhotoStorage implements PhotoStorage, WebMvcConfigurer {
     }
 
     @Override
+    public void delete(String key) {
+        try {
+            Files.deleteIfExists(FOLDER.resolve(key));
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    @Override
     public String url(String key) {
         return key == null ? null : PATH + key;
     }

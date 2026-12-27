@@ -10,6 +10,9 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.text.Normalizer;
+import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.*;
 
 /**
@@ -29,7 +32,12 @@ public class JobNameService {
     private record Entry(String name, String plain, List<String> nameWords, List<String> otherWords, int source) {
     }
 
+    private record Learned(Instant at, List<Entry> names) {
+    }
+
+    private final Clock clock;
     private final List<Entry> list = load();
+    private volatile Learned learned;
 
     public record Typed(String name, long jobs, long owners) {
     }
@@ -41,11 +49,7 @@ public class JobNameService {
             return List.of();
         }
         List<Entry> all = new ArrayList<>(list);
-        // Safe for everyone to see: the names were already public on live jobs
-        jdbc.sql("SELECT min(title) FROM job WHERE status IN ('LIVE', 'CLOSED') GROUP BY lower(title) "
-                + "HAVING count(DISTINCT employer_id) > 1 LIMIT 500").query(String.class).list()
-                .forEach(name -> all.add(entry(name, "", 1)));
-
+        all.addAll(typedByOthers());
         List<String> found = pick(all, e -> score(e, plain));
         return found.isEmpty() && plain.length() > 3 ? pick(all, e -> nearly(e, plain)) : found;
     }
@@ -59,6 +63,19 @@ public class JobNameService {
                         + "GROUP BY lower(title) ORDER BY owners DESC, jobs DESC, name LIMIT 1000")
                 .query(Typed.class).list().stream()
                 .filter(t -> !known.contains(String.join(" ", words(t.name)))).limit(200).toList();
+    }
+
+    /** Read again every 5 minutes, not on every letter someone types. */
+    private List<Entry> typedByOthers() {
+        Learned now = learned;
+        if (now == null || clock.instant().isAfter(now.at.plus(Duration.ofMinutes(5)))) {
+            // Safe for everyone to see: the names were already public on live jobs
+            now = new Learned(clock.instant(), jdbc.sql("SELECT min(title) FROM job WHERE status IN ('LIVE', 'CLOSED') "
+                            + "GROUP BY lower(title) HAVING count(DISTINCT employer_id) > 1 LIMIT 500").query(String.class).list()
+                    .stream().map(name -> entry(name, "", 1)).toList());
+            learned = now;
+        }
+        return now.names;
     }
 
     private interface Score {

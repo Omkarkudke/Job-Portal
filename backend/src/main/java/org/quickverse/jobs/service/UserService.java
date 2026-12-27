@@ -20,6 +20,8 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
 import java.util.UUID;
 
 @Service
@@ -41,6 +43,7 @@ public class UserService {
     @Transactional
     public Caller findOrCreate(LiveIdentity identity) {
         JobUser user = users.findByPhone(identity.phone()).orElseGet(() -> {
+            comeBack(identity.phone());
             jdbc.sql("INSERT INTO job_user (id, phone, name, created_at) VALUES (?, ?, ?, ?) ON CONFLICT (phone) DO NOTHING")
                     .params(UUID.randomUUID(), identity.phone(), identity.name(), clock.instant().atOffset(ZoneOffset.UTC))
                     .update();
@@ -53,6 +56,13 @@ public class UserService {
             user.setName(identity.name());
         }
         return new Caller(user.getId(), user.getPhone(), properties.isAdmin(user.getPhone()));
+    }
+
+    /** Deleted a few days ago? Then it is the same person: the limits, reports and a block still count. */
+    private void comeBack(String phone) {
+        jdbc.sql("UPDATE job_user SET phone = :phone WHERE phone LIKE 'deleted-%' AND id IN (SELECT user_id FROM deleted_profile "
+                        + "WHERE phone_hash = sha256(convert_to(CAST(user_id AS text) || CAST(:phone AS text), 'UTF8')) ORDER BY deleted_at DESC LIMIT 1)")
+                .param("phone", phone).update();
     }
 
     @Transactional(readOnly = true)
@@ -124,7 +134,15 @@ public class UserService {
     @Transactional
     public void delete(Caller caller) {
         JobUser user = users.lock(caller.id()).orElseThrow();
+        if (user.isBlocked()) {
+            throw JobsErrorEnum.BLOCKED.toException();
+        }
         endEverything(user.getId(), Job.Status.CLOSED);
+        jdbc.sql("INSERT INTO deleted_profile (user_id, phone_hash, deleted_at) "
+                        + "VALUES (:id, sha256(convert_to(CAST(:id AS text) || CAST(:phone AS text), 'UTF8')), :now) "
+                        + "ON CONFLICT (user_id) DO UPDATE SET deleted_at = EXCLUDED.deleted_at")
+                .param("id", user.getId()).param("phone", user.getPhone())
+                .param("now", clock.instant().atOffset(ZoneOffset.UTC)).update();
         jdbc.sql("DELETE FROM push_target WHERE user_id = ?").param(user.getId()).update();
         jdbc.sql("DELETE FROM notification_outbox WHERE user_id = ?").param(user.getId()).update();
         jdbc.sql("UPDATE consent_record SET withdrawn_at = ? WHERE user_id = ? AND withdrawn_at IS NULL")
@@ -140,16 +158,21 @@ public class UserService {
 
     /** Ends this person's jobs and their own bookings. The caller must hold the lock on the person. */
     void endEverything(UUID userId, Job.Status jobStatus) {
-        jobs.findIds(userId, List.of(Job.Status.LIVE, Job.Status.HIDDEN, Job.Status.HELD))
-                .forEach(id -> changes.end(jobs.lock(id).orElseThrow(), jobStatus));
-        bookings.findByWorkerIdAndStatusAndStartsAtAfter(userId, Booking.Status.BOOKED, clock.instant()).stream()
-                .map(Booking::getJobId).sorted()
-                .forEach(jobId -> {
-                    Job job = jobs.lock(jobId).orElseThrow();
-                    bookings.findByJobIdAndStatus(jobId, Booking.Status.BOOKED).stream()
-                            .filter(b -> b.getWorkerId().equals(userId))
-                            .forEach(b -> changes.cancelByWorker(job, b, Booking.CancelReason.OTHER));
-                });
+        Set<UUID> own = Set.copyOf(jobs.findIds(userId, List.of(Job.Status.LIVE, Job.Status.HIDDEN, Job.Status.HELD)));
+        // One fixed order for all jobs, so two people leaving at the same moment can't wait for each other forever
+        Set<UUID> all = new TreeSet<>(own);
+        bookings.findByWorkerIdAndStatusAndStartsAtAfter(userId, Booking.Status.BOOKED, clock.instant())
+                .forEach(b -> all.add(b.getJobId()));
+        for (UUID jobId : all) {
+            Job job = jobs.lock(jobId).orElseThrow();
+            if (own.contains(jobId)) {
+                changes.end(job, jobStatus);
+            } else {
+                bookings.findByJobIdAndStatus(jobId, Booking.Status.BOOKED).stream()
+                        .filter(b -> b.getWorkerId().equals(userId))
+                        .forEach(b -> changes.cancelByWorker(job, b, Booking.CancelReason.OTHER));
+            }
+        }
         jobs.flush();
     }
 

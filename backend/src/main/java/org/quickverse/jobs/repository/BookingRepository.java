@@ -25,6 +25,11 @@ public interface BookingRepository extends JpaRepository<Booking, UUID> {
 
     boolean existsByJobIdAndWorkerIdAndStatusIn(UUID jobId, UUID workerId, Collection<Booking.Status> statuses);
 
+    int countByWorkerIdAndCreatedAtAfter(UUID workerId, Instant after);
+
+    @Query("select b.id from Booking b where b.jobId = :jobId and b.workerId = :workerId and b.status = 'BOOKED'")
+    Optional<UUID> findActive(UUID jobId, UUID workerId);
+
     int countByJobIdAndStatus(UUID jobId, Booking.Status status);
 
     @Query("select b.noShowAt from Booking b where b.workerId = :workerId and b.status = 'NO_SHOW' "

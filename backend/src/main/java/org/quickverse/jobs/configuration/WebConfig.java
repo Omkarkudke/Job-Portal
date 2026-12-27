@@ -1,9 +1,11 @@
 package org.quickverse.jobs.configuration;
 
+import com.fasterxml.jackson.core.StreamReadConstraints;
 import lombok.RequiredArgsConstructor;
 import org.quickverse.jobs.interceptor.CallerArgumentResolver;
 import org.quickverse.jobs.interceptor.InternalCallInterceptor;
 import org.quickverse.jobs.interceptor.SessionInterceptor;
+import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
@@ -33,6 +35,13 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addArgumentResolvers(List<HandlerMethodArgumentResolver> resolvers) {
         resolvers.add(new CallerArgumentResolver());
+    }
+
+    /** The longest real request is about 20 KB. Without a limit, one huge list could fill the memory. */
+    @Bean
+    static Jackson2ObjectMapperBuilderCustomizer jsonLimit() {
+        return builder -> builder.postConfigurer(mapper -> mapper.getFactory()
+                .setStreamReadConstraints(StreamReadConstraints.builder().maxDocumentLength(256 * 1024).build()));
     }
 
     @Configuration

@@ -51,6 +51,8 @@ public class HousekeepingService {
 
         // Do not keep old data
         jdbc.sql("DELETE FROM job WHERE closed_at < ?").param(now.minusDays(180)).update();
+        jdbc.sql("DELETE FROM deleted_profile d USING job_user u WHERE u.id = d.user_id AND NOT u.blocked AND d.deleted_at < ?")
+                .param(now.minusDays(7)).update();
         jdbc.sql("DELETE FROM notification_outbox WHERE expires_at < ?").param(now.minusDays(30)).update();
         jdbc.sql("DELETE FROM contact_reveal WHERE seen_at < ?").param(now.minusYears(1)).update();
     }

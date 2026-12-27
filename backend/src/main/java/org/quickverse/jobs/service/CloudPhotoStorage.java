@@ -2,6 +2,7 @@ package org.quickverse.jobs.service;
 
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
+import com.google.cloud.storage.BlobId;
 import com.google.cloud.storage.BlobInfo;
 import com.google.cloud.storage.Storage;
 import com.google.cloud.storage.StorageOptions;
@@ -30,6 +31,12 @@ public class CloudPhotoStorage implements PhotoStorage {
     @Override
     public void save(String key, byte[] jpeg) {
         storage.create(BlobInfo.newBuilder(bucket, key).setContentType("image/jpeg").build(), jpeg);
+    }
+
+    @Override
+    public void delete(String key) {
+        storage.delete(BlobId.of(bucket, key));
+        links.invalidate(key);
     }
 
     @Override

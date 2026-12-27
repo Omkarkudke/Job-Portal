@@ -16,6 +16,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.Base64;
 import java.util.HexFormat;
+import java.util.concurrent.*;
 
 /** Remembers login checks for a short time, so the live server gets few extra calls. */
 @Service
@@ -27,7 +28,15 @@ public class IdentityService {
     private record Checked(LiveIdentity identity, JobsErrorEnum badLogin, Instant at, Instant expires) {
     }
 
-    private final Cache<String, Checked> cache = Caffeine.newBuilder().maximumSize(5000).expireAfterWrite(NORMAL).build();
+    /** At most this many questions to the live server at once, so junk logins can't flood it or block everyone else. */
+    private static final int LIVE_CALLS = 30;
+    private static final int WAIT_SECONDS = 3;
+
+    // Bad logins are remembered apart, so junk can't push real people out
+    private final Cache<String, Checked> good = Caffeine.newBuilder().maximumSize(5000).expireAfterWrite(NORMAL).build();
+    private final Cache<String, Checked> bad = Caffeine.newBuilder().maximumSize(5000).expireAfterWrite(FRESH).build();
+    private final ConcurrentMap<String, CompletableFuture<Checked>> asking = new ConcurrentHashMap<>();
+    private final Semaphore live = new Semaphore(LIVE_CALLS);
     private final IdentityProvider provider;
     private final ObjectMapper mapper;
     private final Clock clock;
@@ -42,21 +51,65 @@ public class IdentityService {
         if (sessionKey == null || sessionKey.isBlank()) {
             throw JobsErrorEnum.INVALID_LOGIN.toException();
         }
-        // compute() makes only one live call at a time for each key
-        Checked result = cache.asMap().compute(sha256(sessionKey), (key, old) -> {
-            Instant now = clock.instant();
-            if (old != null && now.isBefore(old.expires)) {
-                Duration limit = sensitive || old.badLogin != null ? FRESH : NORMAL;
-                if (now.isBefore(old.at.plus(limit))) {
-                    return old;
-                }
-            }
-            return check(sessionKey, now);
-        });
+        String key = sha256(sessionKey);
+        Instant now = clock.instant();
+        Checked result = remembered(bad.getIfPresent(key), now, FRESH);
+        if (result == null) {
+            result = remembered(good.getIfPresent(key), now, sensitive ? FRESH : NORMAL);
+        }
+        if (result == null) {
+            result = ask(key, sessionKey);
+        }
         if (result.badLogin != null) {
             throw result.badLogin.toException();
         }
         return result.identity;
+    }
+
+    private static Checked remembered(Checked old, Instant now, Duration limit) {
+        return old != null && now.isBefore(old.expires) && now.isBefore(old.at.plus(limit)) ? old : null;
+    }
+
+    /** Two calls with the same key at the same moment ask the live server once. */
+    private Checked ask(String key, String sessionKey) {
+        var mine = new CompletableFuture<Checked>();
+        var other = asking.putIfAbsent(key, mine);
+        if (other != null) {
+            try {
+                return other.join();
+            } catch (CompletionException e) {
+                if (e.getCause() instanceof JobsServiceException same) {
+                    throw same;
+                }
+                throw JobsErrorEnum.LOGIN_CHECK_UNAVAILABLE.toException();
+            }
+        }
+        boolean allowed = false;
+        try {
+            allowed = live.tryAcquire(WAIT_SECONDS, TimeUnit.SECONDS);
+            if (!allowed) {
+                throw JobsErrorEnum.LOGIN_CHECK_UNAVAILABLE.toException();
+            }
+            Checked result = check(sessionKey, clock.instant());
+            (result.badLogin == null ? good : bad).put(key, result);
+            if (result.badLogin != null) {
+                good.invalidate(key);
+            }
+            mine.complete(result);
+            return result;
+        } catch (JobsServiceException e) {
+            mine.completeExceptionally(e);
+            throw e;
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw JobsErrorEnum.LOGIN_CHECK_UNAVAILABLE.toException();
+        } finally {
+            if (allowed) {
+                live.release();
+            }
+            asking.remove(key);
+            mine.completeExceptionally(new IllegalStateException("not checked")); // does nothing after complete()
+        }
     }
 
     private Checked check(String sessionKey, Instant now) {

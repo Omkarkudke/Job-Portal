@@ -113,6 +113,8 @@ public class ReportService {
     public void remove(Caller admin, UUID jobId, String reason) {
         Job job = jobs.lock(jobId).orElseThrow(JobsErrorEnum.JOB_NOT_FOUND::toException);
         changes.end(job, Job.Status.REMOVED);
+        jobs.flush();
+        resolveAll(jobId);
         log(admin, "REMOVE_JOB", jobId, reason);
     }
 
@@ -125,8 +127,7 @@ public class ReportService {
         }
         job.setStatus(Job.Status.HIDDEN);
         jobs.flush();
-        jdbc.sql("UPDATE report SET status = 'RESOLVED', resolved_at = ? WHERE job_id = ? AND about = 'JOB' AND status = 'OPEN'")
-                .params(OutboxService.utc(clock.instant()), jobId).update();
+        resolveAll(jobId);
         log(admin, "RESTORE_JOB", jobId, reason);
     }
 
@@ -145,6 +146,11 @@ public class ReportService {
     public void unblock(Caller admin, UUID userId, String reason) {
         userRepository.lock(userId).orElseThrow(JobsErrorEnum.USER_NOT_FOUND::toException).setBlocked(false);
         log(admin, "UNBLOCK_USER", userId, reason);
+    }
+
+    private void resolveAll(UUID jobId) {
+        jdbc.sql("UPDATE report SET status = 'RESOLVED', resolved_at = ? WHERE job_id = ? AND about = 'JOB' AND status = 'OPEN'")
+                .params(OutboxService.utc(clock.instant()), jobId).update();
     }
 
     private void log(Caller admin, String action, UUID target, String reason) {

@@ -36,6 +36,10 @@ public enum JobsErrorEnum {
     BAD_WORDS(HttpStatus.UNPROCESSABLE_ENTITY, "2111", "This can't be posted. Please change the words"),
     BAD_JOB_NAME(HttpStatus.UNPROCESSABLE_ENTITY, "2112", "Type a real job name"),
 
+    ON_HOLD(HttpStatus.CONFLICT, "2113", "We are checking your job because of reports. You can post again after that"),
+    LINK_IN_TEXT(HttpStatus.UNPROCESSABLE_ENTITY, "2114", "Remove web links from the text"),
+    TOO_MANY_PHOTOS(HttpStatus.TOO_MANY_REQUESTS, "2115", "You have sent too many photos today. Try tomorrow"),
+    TOO_BUSY(HttpStatus.SERVICE_UNAVAILABLE, "2116", "Too many people are sending photos right now. Please try again"),
     BOOKING_NOT_FOUND(HttpStatus.NOT_FOUND, "2201", "Booking not found"),
     SLOT_FULL(HttpStatus.CONFLICT, "2202", "This time is full. Pick another"),
     ALREADY_BOOKED(HttpStatus.CONFLICT, "2203", "You have already booked this job"),
@@ -47,6 +51,7 @@ public enum JobsErrorEnum {
     WRONG_BOOKING_STATE(HttpStatus.CONFLICT, "2209", "This booking can't be changed that way now"),
     TOO_EARLY(HttpStatus.CONFLICT, "2210", "You can do this after the booked time"),
 
+    TOO_MANY_BOOKINGS_TODAY(HttpStatus.TOO_MANY_REQUESTS, "2211", "You have booked too many times today. Try tomorrow"),
     REPORT_NOT_FOUND(HttpStatus.NOT_FOUND, "2301", "Report not found"),
     USER_NOT_FOUND(HttpStatus.NOT_FOUND, "2302", "Person not found"),
 

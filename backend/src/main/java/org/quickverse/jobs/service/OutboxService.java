@@ -30,6 +30,9 @@ import java.util.UUID;
 public class OutboxService {
 
     private static final int BATCH = 50;
+    /** Google ends a call after 60 seconds. What is left goes in the next minute. */
+    private static final Duration WORK_FOR = Duration.ofSeconds(25);
+    private static final int PHONES_PER_PERSON = 5;
     private static final int MAX_ATTEMPTS = 5;
     private static final Duration CLAIM = Duration.ofMinutes(5);
     private static final Duration KEEP_TRYING = Duration.ofHours(12);
@@ -45,6 +48,11 @@ public class OutboxService {
     @Transactional
     public void add(UUID userId, PushType type, UUID jobId, UUID bookingId) {
         Instant now = clock.instant();
+        if (bookingId != null) {
+            // Changing the time ten times in a minute sends one push, not ten
+            jdbc.sql("DELETE FROM notification_outbox WHERE booking_id = ? AND type = ? AND status = 'PENDING'")
+                    .params(bookingId, type.name()).update();
+        }
         insert(userId, type, jobId, bookingId, now, now.plus(KEEP_TRYING));
     }
 
@@ -71,6 +79,17 @@ public class OutboxService {
 
     /** Not one transaction: rows are claimed first, so no database lock is held while talking to Firebase. */
     public int dispatch() {
+        long stop = System.nanoTime() + WORK_FOR.toNanos();
+        int handled = 0;
+        int batch;
+        do {
+            batch = dispatchBatch();
+            handled += batch;
+        } while (batch == BATCH && System.nanoTime() < stop);
+        return handled;
+    }
+
+    private int dispatchBatch() {
         OffsetDateTime now = utc(clock.instant());
         jdbc.sql("UPDATE notification_outbox SET status = CASE WHEN expires_at <= :now THEN 'SKIPPED' ELSE 'FAILED' END "
                         + "WHERE status IN ('PENDING', 'SENDING') AND (expires_at <= :now "
@@ -136,8 +155,10 @@ public class OutboxService {
     /** A phone belongs to whoever logged in on it last. */
     @Transactional
     public void register(Caller caller, OtherDTO.Device device) {
-        jdbc.sql("DELETE FROM push_target WHERE token = ? OR (app_id = ? AND device_id = ?)")
-                .params(device.token(), device.appId(), device.deviceId()).update();
+        jdbc.sql("DELETE FROM push_target WHERE token = ? OR (user_id = ? AND app_id = ? AND device_id = ?)")
+                .params(device.token(), caller.id(), device.appId(), device.deviceId()).update();
+        jdbc.sql("DELETE FROM push_target WHERE id IN (SELECT id FROM push_target WHERE user_id = ? "
+                        + "ORDER BY last_seen DESC OFFSET ?)").params(caller.id(), PHONES_PER_PERSON - 1).update();
         jdbc.sql("INSERT INTO push_target (id, user_id, app_id, device_id, token, last_seen) VALUES (?, ?, ?, ?, ?, ?) "
                         + "ON CONFLICT DO NOTHING")
                 .params(UUID.randomUUID(), caller.id(), device.appId(), device.deviceId(), device.token(),

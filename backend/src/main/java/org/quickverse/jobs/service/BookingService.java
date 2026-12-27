@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
@@ -29,6 +30,8 @@ import java.util.stream.Collectors;
 public class BookingService {
 
     private static final int MAX_ACTIVE = 2;
+    /** Booking shows a phone number, so without this one person could book and cancel to collect all numbers. */
+    private static final int BOOKINGS_PER_DAY = 10;
 
     private final BookingRepository bookings;
     private final JobRepository jobs;
@@ -65,6 +68,9 @@ public class BookingService {
             throw JobsErrorEnum.TOO_MANY_BOOKINGS.toException();
         }
         checkSameTime(active, slot);
+        if (bookings.countByWorkerIdAndCreatedAtAfter(caller.id(), clock.instant().minus(Duration.ofDays(1))) >= BOOKINGS_PER_DAY) {
+            throw JobsErrorEnum.TOO_MANY_BOOKINGS_TODAY.toException();
+        }
 
         slot.setBookedCount(slot.getBookedCount() + 1);
         Booking booking = new Booking();
@@ -154,40 +160,47 @@ public class BookingService {
         List<Booking> all = bookings.findByWorkerIdOrderByStartsAtDesc(caller.id());
         Map<UUID, Job> found = jobs.findAllById(all.stream().map(Booking::getJobId).distinct().toList()).stream()
                 .collect(Collectors.toMap(Job::getId, Function.identity()));
-        return all.stream().map(b -> view(caller, found.get(b.getJobId()), b)).toList();
+        Map<UUID, JobUser> owners = byId(found.values().stream().map(Job::getEmployerId).distinct().toList());
+        List<BookingDTO.View> views = all.stream().map(b -> {
+            Job job = found.get(b.getJobId());
+            return view(job, owners.get(job.getEmployerId()), b);
+        }).toList();
+        logReveals(caller, views.stream().filter(v -> v.contact() != null).map(BookingDTO.View::id).toList());
+        return views;
     }
 
     // ---------- Employer ----------
 
     @Transactional
     public List<BookingDTO.Person> people(Caller caller, UUID jobId) {
-        jobs.findById(jobId).filter(j -> j.getEmployerId().equals(caller.id()))
+        Job job = jobs.findById(jobId).filter(j -> j.getEmployerId().equals(caller.id()))
                 .orElseThrow(JobsErrorEnum.JOB_NOT_FOUND::toException);
         List<Booking> all = bookings.findByJobIdOrderByStartsAt(jobId);
-        Map<UUID, JobUser> found = userRepository.findAllById(all.stream().map(Booking::getWorkerId).distinct().toList())
-                .stream().collect(Collectors.toMap(JobUser::getId, Function.identity()));
-        return all.stream().map(b -> person(caller, found.get(b.getWorkerId()), b)).toList();
+        Map<UUID, JobUser> found = byId(all.stream().map(Booking::getWorkerId).distinct().toList());
+        List<BookingDTO.Person> people = all.stream().map(b -> person(job, found.get(b.getWorkerId()), b)).toList();
+        logReveals(caller, people.stream().filter(p -> p.phone() != null).map(BookingDTO.Person::id).toList());
+        return people;
     }
 
     @Transactional
     public BookingDTO.Person attendance(Caller caller, UUID bookingId, boolean came) {
-        ownJobOf(caller, bookingId);
+        Job job = ownJobOf(caller, bookingId);
         Booking booking = bookings.findById(bookingId).orElseThrow();
         requireStarted(booking);
         switch (booking.getStatus()) {
             case BOOKED, ATTENDED, NO_SHOW -> {
                 if (!came && booking.getStatus() != Booking.Status.NO_SHOW) {
-                    booking.setNoShowAt(clock.instant());
+                    // From the booked time, so an old booking marked late is not a new miss
+                    booking.setNoShowAt(booking.getStartsAt());
                 }
                 booking.setStatus(came ? Booking.Status.ATTENDED : Booking.Status.NO_SHOW);
                 if (came) {
                     booking.setNoShowAt(null);
-                    booking.setDisputed(false);
                 }
             }
             default -> throw JobsErrorEnum.WRONG_BOOKING_STATE.toException();
         }
-        return person(caller, userRepository.findById(booking.getWorkerId()).orElseThrow(), booking);
+        return person(caller, job, booking);
     }
 
     @Transactional
@@ -199,7 +212,7 @@ public class BookingService {
         booking.setStatus(Booking.Status.CANCELLED_BY_EMPLOYER);
         outbox.dropFor(bookingId);
         outbox.add(booking.getWorkerId(), PushType.JOB_BOOKING_CANCELLED, job.getId(), bookingId);
-        return person(caller, userRepository.findById(booking.getWorkerId()).orElseThrow(), booking);
+        return person(caller, job, booking);
     }
 
     // ---------- Shared ----------
@@ -256,33 +269,49 @@ public class BookingService {
         }
     }
 
+    private Map<UUID, JobUser> byId(List<UUID> ids) {
+        return userRepository.findAllById(ids).stream().collect(Collectors.toMap(JobUser::getId, Function.identity()));
+    }
+
     private BookingDTO.View view(Caller caller, Job job, Booking b) {
+        BookingDTO.View view = view(job, userRepository.findById(job.getEmployerId()).orElseThrow(), b);
+        logReveals(caller, view.contact() == null ? List.of() : List.of(b.getId()));
+        return view;
+    }
+
+    private BookingDTO.View view(Job job, JobUser owner, Booking b) {
         BookingDTO.Contact contact = null;
         if (b.getStatus().showsContact() && job.getStatus() != Job.Status.REMOVED) {
-            String phone = userRepository.findById(job.getEmployerId()).orElseThrow().getPhone();
-            contact = new BookingDTO.Contact(job.getBusinessName(), phone.startsWith("deleted-") ? null : phone,
+            contact = new BookingDTO.Contact(job.getBusinessName(), owner.showsContactFor(b.getCreatedAt()) ? owner.getPhone() : null,
                     job.getSecondPhone(), job.getAddress(), job.getLat(), job.getLng());
-            logReveal(caller, b);
         }
         return new BookingDTO.View(b.getId(), b.getReference(), b.getStatus(), b.getStartsAt(), b.isLateCancel(),
                 b.isDisputed(), jobService.card(job, null, null), contact);
     }
 
-    private BookingDTO.Person person(Caller caller, JobUser worker, Booking b) {
-        boolean show = b.getStatus().showsContact() && !worker.getPhone().startsWith("deleted-");
-        if (show) {
-            logReveal(caller, b);
-        }
-        return new BookingDTO.Person(b.getId(), b.getReference(), b.getStatus(), b.getStartsAt(), worker.getName(),
+    private BookingDTO.Person person(Caller caller, Job job, Booking b) {
+        BookingDTO.Person person = person(job, userRepository.findById(b.getWorkerId()).orElseThrow(), b);
+        logReveals(caller, person.phone() == null ? List.of() : List.of(b.getId()));
+        return person;
+    }
+
+    private BookingDTO.Person person(Job job, JobUser worker, Booking b) {
+        boolean known = worker.showsContactFor(b.getCreatedAt());
+        boolean show = known && b.getStatus().showsContact() && job.getStatus() != Job.Status.REMOVED;
+        return new BookingDTO.Person(b.getId(), b.getReference(), b.getStatus(), b.getStartsAt(), known ? worker.getName() : null,
                 show ? worker.getPhone() : null, b.isLateCancel(), b.isDisputed());
     }
 
     /** One line per person per booking per day is enough to answer "who saw this number?" */
-    private void logReveal(Caller viewer, Booking booking) {
+    private void logReveals(Caller viewer, List<UUID> shown) {
+        if (shown.isEmpty()) {
+            return;
+        }
         Instant now = clock.instant();
-        jdbc.sql("INSERT INTO contact_reveal (booking_id, viewer_id, seen_at) SELECT :booking, :viewer, :now WHERE NOT EXISTS "
-                        + "(SELECT 1 FROM contact_reveal WHERE booking_id = :booking AND viewer_id = :viewer AND seen_at > :since)")
-                .param("booking", booking.getId()).param("viewer", viewer.id()).param("now", OutboxService.utc(now))
-                .param("since", OutboxService.utc(now.minusSeconds(86_400))).update();
+        jdbc.sql("INSERT INTO contact_reveal (booking_id, viewer_id, seen_at) SELECT b, :viewer, :now "
+                        + "FROM unnest(CAST(:bookings AS uuid[])) b WHERE NOT EXISTS "
+                        + "(SELECT 1 FROM contact_reveal WHERE booking_id = b AND viewer_id = :viewer AND seen_at > :since)")
+                .param("bookings", shown.toArray(UUID[]::new)).param("viewer", viewer.id())
+                .param("now", OutboxService.utc(now)).param("since", OutboxService.utc(now.minusSeconds(86_400))).update();
     }
 }

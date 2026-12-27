@@ -12,15 +12,17 @@ Java 25, Spring Boot 3.5.16, PostgreSQL 17, Flyway, Lombok, Firebase Admin 9.1.1
 | Login | The normal QuickVerse login. The Jobs profile is created automatically |
 | Two sides | "I need a job" (`SEEKING`) or "I'm hiring" (`HIRING`). Switch any time with `PUT /me` |
 | Posting | Live at once, no approval. 5 posts a day and 10 open jobs per person. Beed only (25 km) |
-| Contact | Shop name, phones and address are sent only after booking, and stop after a cancel |
-| Booking | 2 at a time, not at the same time. Interviews open 3 days ahead. Closes 3 hours before |
+| Photos | JPG or PNG, 5 MB and 16 megapixels at most, 30 a day per person. A photo no job uses is deleted after 2 days |
+| Contact | Shop name, phones and address are sent only after booking, and stop after a cancel. Before that, the distance is measured from a rounded place, about 500 m |
+| Booking | 2 at a time, not at the same time. 10 a day, cancelled ones count too. Interviews open 3 days ahead. Closes 3 hours before |
 | Interviews | Start times from 10 AM to 5 PM, India time |
 | Misses | 2 in 30 days stops booking for 7 days. The worker can object (`/dispute`), and that miss stops counting |
 | Job names | The owner can post any job name and it is live at once. Bad words, links and phone numbers are refused (`TextRules`) |
 | Pay | Per month, week, day, piece or whole job |
 | Still open? | Asked after 3 days. No answer in 24 hours hides the job |
-| Fake jobs | 3 different people reporting a job puts it on hold until an admin decides |
+| Fake jobs | 3 different people reporting a job puts it on hold until an admin decides. Until then the owner can't post, edit or show another job |
 | Not allowed in text | Phone numbers (public text), 12-digit ID numbers, "men only" / "women only" |
+| Deleted profile | The phone and name are removed. Someone who comes back within 7 days keeps the same limits, reports and block. Only a code made from the phone is kept for that |
 | Old data | Closed jobs and their bookings are deleted after 180 days |
 
 ## Run on your computer
@@ -47,6 +49,10 @@ mvn test
 ```
 
 They start their own PostgreSQL 17 and a stand-in for the live server.
+
+## Size
+
+Set for 2 copies with 1 processor and 1 GB each, and a small database (`setup-google-cloud.sh`). Tested on a local copy with these limits: 500 people in normal use get answers in under 0.1 s. When all 500 press a button in the same second, they wait 1 to 8 s and nobody is refused. More copies need a bigger database, because each copy uses 5 connections.
 
 ## Put it online for the trial
 

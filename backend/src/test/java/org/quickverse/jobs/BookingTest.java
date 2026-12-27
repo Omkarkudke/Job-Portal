@@ -199,8 +199,12 @@ class BookingTest extends TestSupport {
             post(employer, "/employer/bookings/" + id + "/attendance", Map.of("came", false)).expect(200);
         }
         book(worker, next, 0).error(403, "2207");
-        assertThat(get(worker, "/me").str("bookingPausedUntil")).isEqualTo(at(8, 15).toString());
+        assertThat(get(worker, "/me").str("bookingPausedUntil")).isEqualTo(at(8, 14).toString());
         post(worker, "/bookings/" + ids.get(1) + "/dispute", null).expect(200);
+        // Marking it again can't wipe the objection
+        for (boolean came : new boolean[]{true, false}) {
+            post(employer, "/employer/bookings/" + ids.get(1) + "/attendance", Map.of("came", came)).expect(200);
+        }
         book(worker, next, 0).expect(201);
     }
 

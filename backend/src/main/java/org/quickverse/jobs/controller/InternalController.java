@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.quickverse.jobs.configuration.WebConfig;
 import org.quickverse.jobs.service.HousekeepingService;
 import org.quickverse.jobs.service.OutboxService;
+import org.quickverse.jobs.service.PhotoService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -18,6 +19,7 @@ public class InternalController {
 
     private final OutboxService outbox;
     private final HousekeepingService housekeeping;
+    private final PhotoService photos;
 
     @PostMapping("/dispatch")
     public Map<String, Integer> dispatch() {
@@ -27,6 +29,7 @@ public class InternalController {
     @PostMapping("/housekeeping")
     public Map<String, String> housekeeping() {
         housekeeping.run();
+        photos.cleanUp();
         return Map.of("status", "ok");
     }
 }

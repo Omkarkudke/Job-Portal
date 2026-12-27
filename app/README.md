@@ -13,6 +13,8 @@
 navigation.navigate('Jobs', { ...pushTarget(data), initial: false });
 ```
 
+The app must delete its Firebase token when someone logs out (the QuickVerse app already does). Otherwise the next person on that phone could get the last person's Jobs notifications.
+
 Jobs talks only to its own backend. It never calls the live QuickVerse server.
 
 ## Good to know

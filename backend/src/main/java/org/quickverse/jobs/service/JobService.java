@@ -9,6 +9,7 @@ import org.quickverse.jobs.interceptor.Caller;
 import org.quickverse.jobs.repository.BookingRepository;
 import org.quickverse.jobs.repository.InterviewSlotRepository;
 import org.quickverse.jobs.repository.JobRepository;
+import org.quickverse.jobs.repository.ReportRepository;
 import org.quickverse.jobs.util.Distance;
 import org.quickverse.jobs.util.IndiaTime;
 import org.quickverse.jobs.util.TextRules;
@@ -44,6 +45,7 @@ public class JobService {
     private final JobRepository jobs;
     private final InterviewSlotRepository slots;
     private final BookingRepository bookings;
+    private final ReportRepository reports;
     private final UserService users;
     private final JobChangeService changes;
     private final PhotoStorage photos;
@@ -59,11 +61,17 @@ public class JobService {
               AND EXISTS (SELECT 1 FROM interview_slot s WHERE s.job_id = j.id AND s.starts_at > :now)
               AND NOT EXISTS (SELECT 1 FROM report r WHERE r.job_id = j.id AND r.reporter_id = :me AND r.about = 'JOB')
             """;
+    /**
+     * The shop's exact place is secret until someone books. The distance is measured from a rounded place (about 500 m),
+     * otherwise a few searches from different points would give the exact one away.
+     */
+    private static final int GRID = 200;
     private static final String KM = """
-            2 * 6371 * asin(least(1, sqrt(power(sin(radians(j.lat - :lat) / 2), 2)
-              + cos(radians(:lat)) * cos(radians(j.lat)) * power(sin(radians(j.lng - :lng) / 2), 2))))""";
+            2 * 6371 * asin(least(1, sqrt(power(sin(radians(round(j.lat * 200) / 200 - :lat) / 2), 2)
+              + cos(radians(:lat)) * cos(radians(round(j.lat * 200) / 200))
+              * power(sin(radians(round(j.lng * 200) / 200 - :lng) / 2), 2))))""";
 
-    @Transactional(readOnly = true)
+    /** No transaction here: a new photo link can take a while, and it must not hold a database connection. */
     public Page<JobDTO.Card> browse(Caller caller, Job.Kind kind, Boolean indoor, Double lat, Double lng,
                                     int page, int size) {
         PageRequest pageable = PageRequest.of(Math.max(0, page), Math.clamp(size, 1, 50));
@@ -100,16 +108,13 @@ public class JobService {
         return new JobDTO.Counts(n.getOrDefault("REGULAR", 0L), n.getOrDefault("ONE_TIME", 0L), n.getOrDefault("SKILLED", 0L));
     }
 
-    @Transactional(readOnly = true)
     public JobDTO.Page view(Caller caller, UUID jobId, Double lat, Double lng) {
         Job job = jobs.findById(jobId).orElseThrow(JobsErrorEnum.JOB_NOT_FOUND::toException);
-        List<Booking> all = bookings.findByJobIdOrderByStartsAt(jobId);
-        UUID mine = all.stream().filter(b -> b.getWorkerId().equals(caller.id()) && b.getStatus() == Booking.Status.BOOKED)
-                .map(Booking::getId).findFirst().orElse(null);
+        UUID mine = bookings.findActive(jobId, caller.id()).orElse(null);
         if (job.getStatus() != Job.Status.LIVE && mine == null && !job.getEmployerId().equals(caller.id())) {
             throw JobsErrorEnum.JOB_NOT_FOUND.toException();
         }
-        int booked = (int) all.stream().filter(b -> b.getStatus() == Booking.Status.BOOKED).count();
+        int booked = bookings.countByJobIdAndStatus(jobId, Booking.Status.BOOKED);
         return new JobDTO.Page(card(job, lat, lng), job.getPayday(), job.getShift(), job.getWeeklyOff(), job.getDetails(),
                 job.getNote(), booked, slotViews(job), mine);
     }
@@ -132,6 +137,7 @@ public class JobService {
                 List.of(Job.Status.LIVE, Job.Status.HIDDEN, Job.Status.HELD)) >= OPEN_JOBS) {
             throw JobsErrorEnum.TOO_MANY_JOBS.toException();
         }
+        requireNoHold(caller);
         Job job = new Job();
         job.setId(UUID.randomUUID());
         job.setEmployerId(caller.id());
@@ -159,6 +165,7 @@ public class JobService {
     public JobDTO.Mine edit(Caller caller, UUID jobId, JobDTO.Save request) {
         Job job = lockOwn(caller, jobId);
         requireStatus(job, Job.Status.LIVE, Job.Status.HIDDEN);
+        requireNoHold(caller);
         if (job.getKind() != request.kind()) {
             throw JobsErrorEnum.WRONG_JOB_STATE.toException();
         }
@@ -213,6 +220,7 @@ public class JobService {
     public JobDTO.Mine show(Caller caller, UUID jobId) {
         Job job = lockOwn(caller, jobId);
         requireStatus(job, Job.Status.HIDDEN);
+        requireNoHold(caller);
         if (slots.findByJobIdOrderByStartsAt(jobId).stream().noneMatch(s -> s.getStartsAt().isAfter(clock.instant()))) {
             throw JobsErrorEnum.NEEDS_NEW_TIMES.toException();
         }
@@ -250,19 +258,24 @@ public class JobService {
         return mine(job);
     }
 
-    @Transactional(readOnly = true)
     public Page<JobDTO.Mine> myJobs(Caller caller, int page, int size) {
-        return jobs.findByEmployerIdOrderByPostedAtDesc(caller.id(),
+        return jobs.findOwn(caller.id(),
                 PageRequest.of(Math.max(0, page), Math.clamp(size, 1, 50))).map(this::mine);
     }
 
-    @Transactional(readOnly = true)
     public JobDTO.Mine myJob(Caller caller, UUID jobId) {
         return mine(jobs.findById(jobId).filter(j -> j.getEmployerId().equals(caller.id()))
                 .orElseThrow(JobsErrorEnum.JOB_NOT_FOUND::toException));
     }
 
     // ---------- Shared ----------
+
+    /** Posting, editing or showing another job must not get around the hold. */
+    private void requireNoHold(Caller caller) {
+        if (reports.employerOnHold(caller.id(), ReportService.HOLD_AFTER)) {
+            throw JobsErrorEnum.ON_HOLD.toException();
+        }
+    }
 
     Job lockOwn(Caller caller, UUID jobId) {
         return jobs.lock(jobId).filter(j -> j.getEmployerId().equals(caller.id()))
@@ -272,11 +285,15 @@ public class JobService {
     JobDTO.Card card(Job j, Double lat, Double lng) {
         boolean urgentOver = j.getUrgency() == Job.Urgency.URGENT && !j.getUrgentUntil().isAfter(clock.instant());
         Double km = lat == null || lng == null ? null
-                : Math.round(Distance.km(lat, lng, j.getLat(), j.getLng()) * 10) / 10.0;
+                : Math.round(Distance.km(lat, lng, rounded(j.getLat()), rounded(j.getLng())) * 10) / 10.0;
         return new JobDTO.Card(j.getId(), j.getKind(), j.getCategory(), j.getTitle(), photos.url(j.getPhotoKey()),
                 j.isIndoor(), urgentOver ? Job.Urgency.THIS_WEEK : j.getUrgency(), urgentOver ? null : j.getUrgentUntil(),
                 j.getJoinBy(), j.getPeopleNeeded(), j.getPayMin(), j.getPayMax(), j.getPayUnit(), j.getWorkFrom(),
                 j.getWorkTo(), j.getStartsAt(), j.getArea(), km, j.getPostedAt());
+    }
+
+    private static double rounded(double place) {
+        return Math.rint(place * GRID) / GRID;
     }
 
     /** Can someone book this time now? Interviews open 3 days ahead; every booking closes 3 hours before. */
@@ -309,8 +326,14 @@ public class JobService {
         if (r.payMax() < r.payMin()) {
             throw JobsErrorEnum.BAD_REQUEST.toException();
         }
-        if (r.photoKey() != null && !r.photoKey().startsWith(caller.id() + "/")) {
-            throw JobsErrorEnum.BAD_PHOTO.toException();
+        if (r.photoKey() != null && !r.photoKey().equals(job.getPhotoKey())) {
+            if (!r.photoKey().matches(caller.id() + "/[0-9a-f-]{36}\\.jpg")) {
+                throw JobsErrorEnum.BAD_PHOTO.toException();
+            }
+            // Locks the row, so the hourly clean-up can't take the photo now. Adds it if an older version saved the photo.
+            jdbc.sql("INSERT INTO photo (photo_key, user_id, created_at) VALUES (?, ?, ?) "
+                    + "ON CONFLICT (photo_key) DO UPDATE SET created_at = photo.created_at")
+                    .params(r.photoKey(), caller.id(), OutboxService.utc(clock.instant())).update();
         }
         List<JobDetail> details = r.details() == null ? List.of() : r.details();
         TextRules.checkJobName(r.title());
@@ -364,6 +387,7 @@ public class JobService {
         Instant now = clock.instant();
         Set<Instant> taken = slots.findByJobIdOrderByStartsAt(job.getId()).stream()
                 .map(InterviewSlot::getStartsAt).collect(Collectors.toCollection(HashSet::new));
+        List<String> times = new ArrayList<>();
         for (JobDTO.Slot slot : requested) {
             Instant at = slot.startsAt().truncatedTo(ChronoUnit.MINUTES);
             LocalTime time = IndiaTime.time(at);
@@ -373,9 +397,13 @@ public class JobService {
                     || !taken.add(at) || taken.size() > MAX_SLOTS) {
                 throw JobsErrorEnum.BAD_TIMES.toException();
             }
-            slots.save(new InterviewSlot(job.getId(), at, slot.capacity()));
+            times.add(at.toString());
         }
-        slots.flush();
+        // All in one go. One by one, 80 times took 160 trips to the database.
+        jdbc.sql("INSERT INTO interview_slot (id, job_id, starts_at, capacity) SELECT gen_random_uuid(), :job, t.at, t.capacity "
+                        + "FROM unnest(CAST(:times AS timestamptz[]), CAST(:capacity AS int[])) AS t(at, capacity)")
+                .param("job", job.getId()).param("times", times.toArray(String[]::new))
+                .param("capacity", requested.stream().map(JobDTO.Slot::capacity).toArray(Integer[]::new)).update();
     }
 
     private boolean hasComingBookings(Job job) {

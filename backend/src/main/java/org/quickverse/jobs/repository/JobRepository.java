@@ -23,7 +23,9 @@ public interface JobRepository extends JpaRepository<Job, UUID> {
 
     Optional<Job> findByEmployerIdAndClientRef(UUID employerId, String clientRef);
 
-    Page<Job> findByEmployerIdOrderByPostedAtDesc(UUID employerId, Pageable pageable);
+    /** Without the emptied jobs of someone who deleted their profile and came back. */
+    @Query("select j from Job j where j.employerId = :employerId and j.lat <> 0 order by j.postedAt desc")
+    Page<Job> findOwn(UUID employerId, Pageable pageable);
 
     Page<Job> findAllByOrderByPostedAtDesc(Pageable pageable);
 

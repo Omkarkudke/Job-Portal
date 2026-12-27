@@ -7,7 +7,13 @@ import java.util.regex.Pattern;
 /** Simple checks on what employers type. They catch common cases, not every case; reports catch the rest. */
 public final class TextRules {
 
-    private static final Pattern PHONE = Pattern.compile("(?<!\\d)(?:\\+?91[ -]?|0)?[6-9]\\d{4} ?\\d{5}(?!\\d)");
+    // Also 98765-43210, 987 654 3210, 9876.543.210 and 9 8 7 6 5 4 3 2 1 0
+    private static final String GAP = "[ .,/()_-]{0,3}";
+    // ₹60000-80000 and "700, 800, 1000 per day" are pay, not a phone number
+    private static final String NOT_PAY = "(?!\\d+00[ .,/()_-]{1,3}(?:\\d+00[ .,/()_-]{1,3})?\\d+00(?!\\d))";
+    private static final Pattern PHONE = Pattern.compile("(?<!\\d)(?:\\+?91|0)?" + GAP + NOT_PAY + "(?:[6-9]\\d{4}" + GAP + "\\d{5}"
+            + "|[6-9]\\d{2}" + GAP + "\\d{3}" + GAP + "\\d{4}|[6-9]\\d{3}" + GAP + "\\d{3}" + GAP + "\\d{3}"
+            + "|[6-9](?:[ .,/()_-]{1,3}\\d){9})(?!\\d)");
     private static final Pattern AADHAAR = Pattern.compile("(?<!\\d)\\d{4}[ -]?\\d{4}[ -]?\\d{4}(?!\\d)");
 
     private static final String EN = "(?:men|women|males?|females?|boys?|girls?|ladies|lady|gents?|man|woman)";
@@ -49,9 +55,16 @@ public final class TextRules {
         if (text == null) {
             return;
         }
-        String plain = westernDigits(text).replaceAll("\\s+", " ");
+        if (text.indexOf(0) >= 0) {
+            throw JobsErrorEnum.BAD_TEXT.toException(); // the database can't store it
+        }
+        // Without invisible characters, which could hide a number or a word
+        String plain = westernDigits(text).replaceAll("\\p{Cf}", "").replaceAll("[\\s\\p{Z}]+", " ");
         if (AADHAAR.matcher(plain).find() || (noPhone && PHONE.matcher(plain).find())) {
             throw JobsErrorEnum.BAD_TEXT.toException();
+        }
+        if (noPhone && LINK.matcher(plain).find()) {
+            throw JobsErrorEnum.LINK_IN_TEXT.toException();
         }
         if (BAD_WORDS.matcher(plain).find()) {
             throw JobsErrorEnum.BAD_WORDS.toException();

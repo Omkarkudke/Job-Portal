@@ -8,6 +8,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.quickverse.jobs.service.HousekeepingService;
 import org.quickverse.jobs.service.OutboxService;
+import org.quickverse.jobs.service.PhotoService;
 import org.quickverse.jobs.service.PushSender;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -167,6 +168,7 @@ abstract class TestSupport {
     @Autowired JdbcClient jdbc;
     @Autowired OutboxService outbox;
     @Autowired HousekeepingService housekeeping;
+    @Autowired PhotoService photos;
 
     static final AtomicInteger NEXT = new AtomicInteger(100);
 
