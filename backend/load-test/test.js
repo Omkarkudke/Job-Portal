@@ -334,6 +334,9 @@ const db = async (database, f) => {
   }
 };
 const dropDatabase = () => db('postgres', (c) => c.query(`DROP DATABASE IF EXISTS ${DATABASE} WITH (FORCE)`));
+const countDatabase = async () =>
+  (await db('postgres', (c) => c.query('SELECT count(*) FROM pg_database WHERE datname = $1', [DATABASE]))).rows[0]
+    .count;
 const CHECKS = {
   'times with a wrong count (must be 0)':
     "SELECT count(*) FROM interview_slot s WHERE booked_count <> (SELECT count(*) FROM booking b WHERE b.slot_id = s.id AND b.status = 'BOOKED')",
@@ -393,6 +396,7 @@ const ready = async (port) => {
 (async () => {
   let failed = false;
   try {
+    say('test database left from an earlier run: ' + (await countDatabase()));
     await dropDatabase();
     await db('postgres', (c) => c.query(`CREATE DATABASE ${DATABASE}`));
     fs.chmodSync(SHARED, 0o777); // the server is not root
@@ -436,7 +440,7 @@ const ready = async (port) => {
     }
     try {
       await dropDatabase();
-      say('test database deleted');
+      say('test databases left now: ' + (await countDatabase()));
     } catch (e) {
       say('TEST DATABASE NOT DELETED: ' + e.message);
       failed = true;

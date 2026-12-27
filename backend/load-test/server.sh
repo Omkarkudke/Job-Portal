@@ -5,5 +5,5 @@ server=$!
 while [ ! -f "$SHARED/done" ]; do sleep 1; done
 grep VmHWM "/proc/$server/status" | tr -s '\t ' ' ' > "$SHARED/memory-$PORT"
 kill $server
-wait $server
-exit 0
+# Google ends the whole job when one part stops, so stay until test.js has cleaned up and handed over the result
+while true; do sleep 5; done
